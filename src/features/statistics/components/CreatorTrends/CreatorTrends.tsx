@@ -1,5 +1,5 @@
 import { useCreatorTrends } from "../../hooks/useCreatorTrends.ts";
-import {Alert, Button, Card, ProgressBar, Spinner} from "react-bootstrap";
+import { Alert, Button, Card, Spinner } from "react-bootstrap";
 import { TrendTypeToggle } from "../CityTrends/TrendTypeToggle.tsx";
 import { GroupBySelect } from "../CityTrends/GroupBySelect.tsx";
 import { useIntersectionObserver } from "usehooks-ts";
@@ -7,13 +7,12 @@ import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
 import type { CreatorDetails } from "../../../../types/Creator.ts";
 import { CONFIG } from "../../../../config/Config.ts";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
-import { Bar } from "react-chartjs-2";
-import {
-  getFormattedTrendType,
-} from "../../helpers/trendFormat.ts";
+
+import { getFormattedTrendType } from "../../helpers/trendFormat.ts";
 
 import "../../css/TrendsChart.css";
-import {useTheme} from "../../../../hooks/useTheme.ts";
+import { useTheme } from "../../../../hooks/useTheme.ts";
+import { TrendsChart } from "../TrendsChart/TrendsChart.tsx";
 
 const DAYS_IN_MILLISECONDS = 86400000;
 
@@ -59,16 +58,16 @@ export const CreatorTrends = (
 
   let trendsBody;
 
-	const chartName = `${
-    getFormattedTrendType(trendType)
-  } per ${groupPeriod === "halfyear" ? "6 months" : groupPeriod}`;
+  const chartName = `${getFormattedTrendType(trendType)} per ${
+    groupPeriod === "halfyear" ? "6 months" : groupPeriod
+  }`;
 
   const fontColor = context.theme === "dark" ? "#fff" : "#222";
   const gridColor = context.theme === "dark" ? { color: "#3a3a3a" } : {};
 
   const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor);
 
-  const labels = trendsData ? Object.keys(trendsData) : []; 
+  const labels = trendsData ? Object.keys(trendsData) : [];
 
   const trendsDataForChart = {
     labels,
@@ -137,67 +136,14 @@ export const CreatorTrends = (
     );
   } else {
     trendsBody = (
-      <>
-        {/*{isTrendsStale && !requireLoadingStatus && (*/}
-        {/*  <Alert variant="warning" className="mt-3">*/}
-        {/*    <p className="mb-0 d-inline">*/}
-        {/*      <strong>Warning:</strong> Trends data is{" "}*/}
-        {/*      <strong>out of date</strong>.{" "}*/}
-        {/*      <Alert.Link*/}
-        {/*        as="button"*/}
-        {/*        className="bg-transparent border-0 p-0"*/}
-        {/*        onClick={() =>*/}
-        {/*          refetch()}*/}
-        {/*      >*/}
-        {/*        <span className="text-decoration-underline">*/}
-        {/*          Update trends?*/}
-        {/*        </span>*/}
-        {/*      </Alert.Link>{" "}*/}
-        {/*      (will take a while on popular creators!)*/}
-        {/*    </p>*/}
-        {/*  </Alert>*/}
-        {/*)}*/}
-        <div className="position-relative">
-          <div
-            className={`spinner-container ${
-              requireLoadingStatus && "spinner-container-active"
-            } position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center`}
-          >
-            {isProcessing
-              ? (
-                <>
-                  <ProgressBar
-                    className="w-100"
-                    id="trendProgress"
-                    now={progress}
-                  />
-                  <label htmlFor="trendProgress" className="mt-2 text-center" id="spinnerLabel">
-                    Processing stats... {Math.round(progress)}%
-                  </label>
-                </>
-              )
-              : (
-                <>
-                  <Spinner
-                    animation="border"
-                    aria-describedby="spinnerLabel"
-                    role="status"
-                  />
-                  <p className="mt-2 text-center" id="spinnerLabel">
-                    Fetching data...
-                  </p>
-                </>
-              )}
-          </div>
-          <div
-            className={`position-relative trends-chart-container ${
-              requireLoadingStatus && "trends-chart-container-processing"
-            }`}
-          >
-            <Bar data={trendsDataForChart} options={options} />
-          </div>
-        </div>
-      </>
+      <TrendsChart
+        requireLoadingStatus={requireLoadingStatus}
+        refetch={refetch}
+        isProcessing={isProcessing}
+        progress={progress}
+        trendsDataForChart={trendsDataForChart}
+        chartName={chartName}
+      />
     );
   }
 
