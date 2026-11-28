@@ -23,9 +23,7 @@ export const PlaceholderFeatModCard = () => {
           </Placeholder>
         </Card.Subtitle>
         <Placeholder animation="glow">
-          <Placeholder className="me-2" xs={1} />
-          <Placeholder className="me-2" xs={1} />
-          <Placeholder className="me-2" xs={1} />
+          <Placeholder className="me-2" xs={3} />
         </Placeholder>
         <Placeholder as={Card.Text} animation="glow">
           <Placeholder xs={7} /> <Placeholder xs={4} /> <Placeholder xs={4} />{' '}
