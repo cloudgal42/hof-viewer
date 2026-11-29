@@ -62,7 +62,7 @@ const App = () => {
             />
             <main
               id="mainContent"
-              className="mt-3 mt-lg-5 mb-3 d-flex flex-grow-1 justify-content-center"
+              className="mt-3 mt-lg-5 mb-5 d-flex flex-grow-1 justify-content-center"
             >
               <Suspense
                 key={location.pathname}
