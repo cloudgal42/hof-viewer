@@ -87,11 +87,6 @@ export const CityTrends = (
     groupPeriod === "halfyear" ? "6 months" : groupPeriod
   }`;
 
-  const fontColor = context.theme === "dark" ? "#fff" : "#222";
-  const gridColor = context.theme === "dark" ? { color: "#3a3a3a" } : {};
-
-  const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor);
-
   const labels = trendsData ? Object.keys(trendsData) : [];
 
   const trendsDataForChart = {

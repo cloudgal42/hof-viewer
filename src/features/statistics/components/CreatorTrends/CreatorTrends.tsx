@@ -5,7 +5,7 @@ import { GroupBySelect } from "../CityTrends/GroupBySelect.tsx";
 import { useIntersectionObserver } from "usehooks-ts";
 import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
 import type { CreatorDetails } from "../../../../types/Creator.ts";
-import { CONFIG } from "../../../../config/Config.ts";
+
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
 import { getFormattedTrendType } from "../../helpers/trendFormat.ts";
@@ -61,11 +61,6 @@ export const CreatorTrends = (
   const chartName = `${getFormattedTrendType(trendType)} per ${
     groupPeriod === "halfyear" ? "6 months" : groupPeriod
   }`;
-
-  const fontColor = context.theme === "dark" ? "#fff" : "#222";
-  const gridColor = context.theme === "dark" ? { color: "#3a3a3a" } : {};
-
-  const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor);
 
   const labels = trendsData ? Object.keys(trendsData) : [];
 

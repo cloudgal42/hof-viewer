@@ -1,0 +1,43 @@
+.chart-zoom-range {
+	pointer-events: none;
+}
+
+.chart-zoom-range::-webkit-slider-thumb {
+	z-index: 10;
+	width: 30px;
+	pointer-events: all;
+	cursor: pointer;
+}
+
+.chart-zoom-range::-moz-range-thumb {
+	z-index: 10;
+	width: 30px;
+	pointer-events: all;
+	cursor: pointer;
+}
+
+.chart-zoom-range:nth-child(2)::-webkit-slider-runnable-track {
+	background: linear-gradient(
+		to right,
+	  var(--bs-secondary-bg) 0 var(--start),
+    var(--track-color) var(--start) var(--end),
+    var(--bs-secondary-bg) var(--end) 100%
+	);
+}
+
+.chart-zoom-range:nth-child(2)::-moz-range-track {
+	background: linear-gradient(
+		to right,
+	  var(--bs-secondary-bg) 0 var(--start),
+    var(--track-color) var(--start) var(--end),
+    var(--bs-secondary-bg) var(--end) 100%
+	);
+}
+
+.chart-zoom-range:nth-child(1)::-webkit-slider-runnable-track {
+	background: transparent;
+}
+
+.chart-zoom-range:nth-child(1)::-moz-range-track {
+	background: transparent;
+}

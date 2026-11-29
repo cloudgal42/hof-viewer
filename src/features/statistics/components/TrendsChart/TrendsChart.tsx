@@ -1,7 +1,10 @@
-import { Alert, ProgressBar, Spinner } from "react-bootstrap";
+import { Alert, Button, ProgressBar, Spinner } from "react-bootstrap";
 import { Bar } from "react-chartjs-2";
 import { useTheme } from "../../../../hooks/useTheme";
 import { CONFIG } from "../../../../config/Config";
+
+import { ZoomRange } from "./ZoomRange";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 type DataForChart = {
   labels: string[];
@@ -31,11 +34,45 @@ export const TrendsChart = (
     chartName: string;
   },
 ) => {
-	const context = useTheme();
+  const context = useTheme();
   const fontColor = context.theme === "dark" ? "#fff" : "#222";
-  const gridColor = context.theme === "dark" ? { color: "#3a3a3a" } : {};
 
-  const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor);
+  // This is memonized to make ESLint happy
+  const gridColor = useMemo(
+    () => context.theme === "dark" ? { color: "#3a3a3a" } : {},
+    [context],
+  );
+
+  const labelCount = trendsDataForChart.labels.length;
+
+  const [zoomStart, setZoomStart] = useState(0);
+  const [zoomEnd, setZoomEnd] = useState(labelCount - 1);
+
+  const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor, {
+    min: zoomStart,
+    max: zoomEnd,
+  });
+
+  const clampAmount = labelCount < 20 ? 0 : Math.floor(Math.cbrt(labelCount));
+
+  function handleChangeZoomStart(val: number) {
+    if (val < zoomEnd - clampAmount) setZoomStart(val);
+  }
+
+  function handleChangeZoomEnd(val: number) {
+    if (val > zoomStart + clampAmount) setZoomEnd(val);
+  }
+
+  const resetZoom = useCallback(() => {
+    setZoomStart(0);
+    setZoomEnd(labelCount - 1);
+  }, [labelCount]);
+
+  // HACK: Probably not ideal, try finding a better way
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    resetZoom();
+  }, [labelCount, resetZoom]);
 
   return (
     <>
@@ -101,6 +138,36 @@ export const TrendsChart = (
         >
           <Bar data={trendsDataForChart} options={options} />
         </div>
+        <ZoomRange
+          zoomStart={zoomStart}
+          zoomEnd={zoomEnd}
+          maxZoom={labelCount - 1}
+					trackColor={trendsDataForChart.datasets[0].backgroundColor}
+          onChangeZoomStart={handleChangeZoomStart}
+          onChangeZoomEnd={handleChangeZoomEnd}
+        />
+        <div className="d-flex align-items-center">
+          <small className="text-muted">
+            Viewing trends from {trendsDataForChart.labels[zoomStart]} to{" "}
+            {trendsDataForChart.labels[zoomEnd]}
+          </small>
+          <Button variant="link" size="sm" onClick={resetZoom}>Reset</Button>
+        </div>
+        {/* <div className="d-flex gap-1"> */}
+        {/*   <FormControl */}
+        {/*     type="number" */}
+        {/*     placeholder="Min Zoom X" */}
+        {/*     value={zoomStart} */}
+        {/*     onChange={(e) => setZoomStart(Number(e.currentTarget.value))} */}
+        {/*   /> */}
+        {/*   <FormControl */}
+        {/*     type="number" */}
+        {/*     placeholder="Max Zoom X" */}
+        {/*     max={labelCount} */}
+        {/*     value={zoomEnd} */}
+        {/*     onChange={(e) => setZoomEnd(Number(e.currentTarget.value))} */}
+        {/*   /> */}
+        {/* </div> */}
       </div>
     </>
   );
