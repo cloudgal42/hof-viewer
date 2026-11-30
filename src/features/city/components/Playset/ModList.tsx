@@ -13,7 +13,7 @@ import { ModCard } from "./ModCard.tsx";
 import "./ModList.scss";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { PlaceholderModCard } from "./PlaceholderModCard.tsx";
-import { useDebounceCallback } from "usehooks-ts";
+
 import * as React from "react";
 import Fuse from "fuse.js";
 import type { City, GroupedCities } from "../../../../types/City.ts";
@@ -36,8 +36,6 @@ interface ModListProps {
 const DEFAULT_MODS_PER_PAGE = 12;
 
 export const ModList = ({ city }: ModListProps) => {
-  const [isDebouncing, setIsDebouncing] = useState<boolean>(false);
-
   const [packageType, setPackageType] = useState<ModTypes>({
     mod: false,
     map: false,
@@ -50,10 +48,6 @@ export const ModList = ({ city }: ModListProps) => {
   const [isCompactMode, setIsCompactMode] = useState<boolean>(false);
 
   const { isFetching, data, error, refetch } = useCityPlayset(city);
-  const debouncedSetSearch = useDebounceCallback((e) => {
-    setSearch(e.target.value);
-    setIsDebouncing(false);
-  }, 600);
 
   function handleSetType(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, checked } = e.currentTarget;
@@ -193,7 +187,7 @@ export const ModList = ({ city }: ModListProps) => {
         errorDetails="Double check your Internet connection and try again."
       />
     );
-  } else if (isFetching || isDebouncing || (!data && !error)) {
+  } else if (isFetching || (!data && !error)) {
     accordionBody = (
       <div className="playset-container d-flex flex-wrap gap-2">
         <PlaceholderModCard />
@@ -279,10 +273,7 @@ export const ModList = ({ city }: ModListProps) => {
                   name="modSearch"
                   aria-label="Search by name or author"
                   placeholder="Search by name or author..."
-                  onChange={(e) => {
-                    setIsDebouncing(true);
-                    debouncedSetSearch(e);
-                  }}
+                  onChange={(e) => setSearch(e.currentTarget.value)}
                 />
               </div>
               <div className="d-flex w-100 flex-column gap-1 flex-wrap">
