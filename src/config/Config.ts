@@ -1,3 +1,6 @@
+import { type ChartOptions } from "chart.js";
+import type { AnnotationPluginOptions } from "chartjs-plugin-annotation";
+
 export const CONFIG = {
   appVersion: "v1.5.2",
   defaultTranslationSettings: {
@@ -13,10 +16,21 @@ export const CONFIG = {
     chartName: string,
     fontColor: string,
     gridColor: { color?: string },
-		xBounds?: {min: number, max: number}
-  ) => ({
+    xBounds?: { min: number; max: number },
+    annotationOptns?: AnnotationPluginOptions,
+  ): ChartOptions<"bar"> => ({
     responsive: true,
     maintainAspectRatio: false,
+    animation: {
+      duration: 0,
+    },
+    transitions: {
+      active: {
+        animation: {
+          duration: 400,
+        },
+      },
+    },
     plugins: {
       legend: {
         position: "top" as const,
@@ -29,6 +43,7 @@ export const CONFIG = {
         text: chartName,
         color: fontColor,
       },
+      annotation: annotationOptns,
       // zoom: {
       //   // zoom: {
       //   //   limits: {
@@ -43,8 +58,8 @@ export const CONFIG = {
     },
     scales: {
       x: {
-				min: xBounds?.min,
-				max: xBounds?.max,
+        min: xBounds?.min,
+        max: xBounds?.max,
         ticks: { color: fontColor },
         grid: { ...gridColor },
       },
@@ -55,4 +70,3 @@ export const CONFIG = {
     },
   }),
 } as const;
-

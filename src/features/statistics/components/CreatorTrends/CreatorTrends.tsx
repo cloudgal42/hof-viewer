@@ -42,6 +42,7 @@ export const CreatorTrends = (
     useTrendsOptions(currEpoch, createdAtEpoch);
 
   const {
+    data,
     refetch,
     trendsData,
     isFetching,
@@ -62,21 +63,7 @@ export const CreatorTrends = (
     groupPeriod === "halfyear" ? "6 months" : groupPeriod
   }`;
 
-  const labels = trendsData ? Object.keys(trendsData) : [];
-
-  const trendsDataForChart = {
-    labels,
-    datasets: [
-      {
-        label: chartName,
-        data: trendsData ? Object.values(trendsData) : [],
-        backgroundColor: (trendType === "favorites")
-          ? "rgba(255, 99, 132, 0.5)"
-          : "rgba(53, 162, 235, 0.5)",
-      },
-    ],
-  };
-
+  const cityTimestamps = data ? data.cities.map((c) => c.createdAt) : undefined;
   const requireLoadingStatus = isLoading || isFetching || isProcessing;
 
   if (requireManualFetch) {
@@ -136,8 +123,10 @@ export const CreatorTrends = (
         refetch={refetch}
         isProcessing={isProcessing}
         progress={progress}
-        trendsDataForChart={trendsDataForChart}
+        trendsData={trendsData}
+        trendType={trendType}
         chartName={chartName}
+				cityTimestamps={cityTimestamps}
       />
     );
   }

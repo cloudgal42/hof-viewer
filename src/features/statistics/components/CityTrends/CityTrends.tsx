@@ -65,23 +65,11 @@ export const CityTrends = (
   const chartName = `${getFormattedTrendType(trendType)} per ${
     groupPeriod === "halfyear" ? "6 months" : groupPeriod
   }`;
-
-  const labels = trendsData ? Object.keys(trendsData) : [];
-
-  const trendsDataForChart = {
-    labels,
-    datasets: [
-      {
-        label: chartName,
-        data: trendsData ? Object.values(trendsData) : [],
-        backgroundColor: (trendType === "favorites")
-          ? "rgba(255, 99, 132, 0.5)"
-          : "rgba(53, 162, 235, 0.5)",
-      },
-    ],
-  };
-
+ 
   const requireLoadingStatus = isLoading || isFetching || isProcessing;
+	const cityTimestamps = "cities" in city 
+		? city.cities.map(c => c.createdAt)
+		: undefined
 
   if (requireManualFetch) {
     trendsBody = (
@@ -151,8 +139,10 @@ export const CityTrends = (
         refetch={refetch}
         isProcessing={isProcessing}
         progress={progress}
-        trendsDataForChart={trendsDataForChart}
+        trendsData={trendsData}
+				trendType={trendType}
         chartName={chartName}
+				cityTimestamps={cityTimestamps}
       />
     );
   }

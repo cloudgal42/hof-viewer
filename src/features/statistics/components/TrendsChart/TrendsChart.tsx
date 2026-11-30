@@ -1,20 +1,31 @@
-import { Alert, Button, ProgressBar, Spinner } from "react-bootstrap";
+import {
+  Alert,
+  Button,
+  FormCheck,
+  ProgressBar,
+  Spinner,
+} from "react-bootstrap";
 import { Bar } from "react-chartjs-2";
 import { useTheme } from "../../../../hooks/useTheme";
 import { CONFIG } from "../../../../config/Config";
 
 import { ZoomRange } from "./ZoomRange";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+
+import annotationPlugin from "chartjs-plugin-annotation";
+
 import {
   BarElement,
   CategoryScale,
   Chart as ChartJS,
+  defaults,
   Legend,
   LinearScale,
   Title,
   Tooltip,
-	defaults
 } from "chart.js";
+import type { TrendsData } from "../../types/TrendsData";
+import { useDebounceCallback } from "usehooks-ts";
 
 ChartJS.register(
   CategoryScale,
@@ -23,18 +34,10 @@ ChartJS.register(
   Title,
   Tooltip,
   Legend,
+  annotationPlugin,
 );
 
 defaults.font.family = CONFIG.chartFontFamily;
-
-type DataForChart = {
-  labels: string[];
-  datasets: {
-    label: string;
-    data: number[];
-    backgroundColor: string;
-  }[];
-};
 
 export const TrendsChart = (
   {
@@ -43,16 +46,20 @@ export const TrendsChart = (
     refetch,
     isProcessing,
     progress,
-    trendsDataForChart,
+    trendsData,
+    trendType,
     chartName,
+    cityTimestamps,
   }: {
     isTrendsStale?: boolean;
     requireLoadingStatus: boolean;
     refetch: () => void;
     isProcessing: boolean;
     progress: number;
-    trendsDataForChart: DataForChart;
+    trendsData: TrendsData | null;
+    trendType: string;
     chartName: string;
+    cityTimestamps?: string[];
   },
 ) => {
   const context = useTheme();
@@ -64,30 +71,79 @@ export const TrendsChart = (
     [context],
   );
 
+  const labels = trendsData ? Object.keys(trendsData) : [];
+  const trendEntries = useMemo(
+    () => trendsData ? Object.values(trendsData) : [],
+    [trendsData],
+  );
+
+  const trendsDataForChart = {
+    labels,
+    datasets: [
+      {
+        label: chartName,
+        data: trendEntries.map((e) => e.count),
+        backgroundColor: (trendType === "favorites")
+          ? "rgba(255, 99, 132, 0.5)"
+          : "rgba(53, 162, 235, 0.5)",
+      },
+    ],
+  };
+
   const labelCount = trendsDataForChart.labels.length;
 
-  const [zoomStart, setZoomStart] = useState(0);
-  const [zoomEnd, setZoomEnd] = useState(labelCount - 1);
+  const [enableAnnotations, setEnableAnnotations] = useState<boolean>(false);
+  const [zoomStart, setZoomStart] = useState<number>(0);
+  const [zoomEnd, setZoomEnd] = useState<number>(labelCount - 1);
+
+  const [isZooming, setIsZooming] = useState<boolean>(false);
+  const setIsNotZooming = useDebounceCallback(() => {
+    setIsZooming(false);
+  }, 200);
 
   const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor, {
     min: zoomStart,
     max: zoomEnd,
+  }, {
+    annotations: cityTimestamps && enableAnnotations && !isZooming
+      ? cityTimestamps.map((timestamp) => {
+        const axis = trendEntries.findIndex((e) =>
+          e.startEpoch <= new Date(timestamp).getTime() &&
+          new Date(timestamp).getTime() < e.endEpoch
+        );
+
+        return {
+          type: "box",
+          xMin: axis - 0.25,
+          xMax: axis + 0.25,
+          backgroundColor: "rgb(251, 171, 3, 0.1)",
+          borderWidth: 0,
+        };
+      })
+      : {},
   });
 
   const clampAmount = labelCount < 20 ? 0 : Math.floor(Math.cbrt(labelCount));
 
+  function onZoom() {
+    setIsZooming(true);
+    setIsNotZooming();
+  }
+
   function handleChangeZoomStart(val: number) {
+    onZoom();
     if (val < zoomEnd - clampAmount) setZoomStart(val);
   }
 
   function handleChangeZoomEnd(val: number) {
+    onZoom();
     if (val > zoomStart + clampAmount) setZoomEnd(val);
   }
 
-  const resetZoom = useCallback(() => {
+  function resetZoom() {
     setZoomStart(0);
     setZoomEnd(labelCount - 1);
-  }, [labelCount]);
+  }
 
   // HACK: Probably not ideal, try finding a better way
   useEffect(() => {
@@ -97,6 +153,16 @@ export const TrendsChart = (
 
   return (
     <>
+      {cityTimestamps && (
+        <FormCheck
+          type="checkbox"
+          id="enableAnnotationsCheck"
+          label="Highlight when screenshots are posted"
+          checked={enableAnnotations}
+          onChange={() => setEnableAnnotations(!enableAnnotations)}
+        />
+      )}
+
       {isTrendsStale && !requireLoadingStatus && (
         <Alert variant="warning" className="mt-3">
           <p className="mb-0 d-inline">

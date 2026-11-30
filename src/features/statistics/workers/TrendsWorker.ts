@@ -172,11 +172,16 @@ function groupData(
         type: "progress",
         payload: {
           progressPercentage: 100 * (processedCounts / totalToProcess),
-        },
+        }
       });
     }
 
-    return [formatDatesLabel(new Date(startRange), period), rangeCount];
+		// TODO: Remake this format to include epoch start and end
+    return [formatDatesLabel(new Date(startRange), period), {
+			count: rangeCount,
+			startEpoch: startRange,
+			endEpoch: endRange
+		}];
   });
   if (import.meta.env.DEV) {
     console.timeEnd(`Trends aggregation time for ${type}`);
