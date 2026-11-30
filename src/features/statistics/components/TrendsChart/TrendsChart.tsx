@@ -10,7 +10,7 @@ import { useTheme } from "../../../../hooks/useTheme";
 import { CONFIG } from "../../../../config/Config";
 
 import { ZoomRange } from "./ZoomRange";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 import annotationPlugin from "chartjs-plugin-annotation";
 
@@ -119,7 +119,7 @@ export const TrendsChart = (
           type: "box",
           xMin: axis - 0.25,
           xMax: axis + 0.25,
-          backgroundColor: "rgb(251, 171, 3, 0.1)",
+          backgroundColor: "rgb(251, 171, 3, 0.2)",
           borderWidth: 0,
         };
       })
