@@ -68,6 +68,7 @@ export const ModList = ({ city }: ModListProps) => {
     refetchOnWindowFocus: false,
     staleTime: Infinity,
     enabled: false,
+    retry: false,
   });
 
   const debouncedSetSearch = useDebounceCallback((e) => {
@@ -95,13 +96,13 @@ export const ModList = ({ city }: ModListProps) => {
 
     setSelectedCategories(copy);
   }
-  
+
   const pkgTypeAsList = Object.entries(packageType)
     .filter(([_, value]) => value === true)
     .map(([key, _]) => {
       if (key === "mod") return "code mod";
       return key;
-    })
+    });
 
   function filterPackageType(list: Mod[]) {
     if (pkgTypeAsList.length === 0) return list;
@@ -213,7 +214,7 @@ export const ModList = ({ city }: ModListProps) => {
         errorDetails="Double check your Internet connection and try again."
       />
     );
-  } else if (isFetching || isDebouncing || !data) {
+  } else if (isFetching || isDebouncing || (!data && !error)) {
     accordionBody = (
       <div className="playset-container d-flex flex-wrap gap-2">
         <PlaceholderModCard />
@@ -286,11 +287,9 @@ export const ModList = ({ city }: ModListProps) => {
     );
   } else {
     content = (
-      <Accordion>
+      <Accordion onSelect={() => !data && refetch()}>
         <Accordion.Item eventKey="0">
-          <Accordion.Header
-            onClick={() => !data && refetch()}
-          >
+          <Accordion.Header>
             {city.paradoxModIds.length} PDX mods packages
           </Accordion.Header>
           <Accordion.Body>
@@ -340,7 +339,8 @@ export const ModList = ({ city }: ModListProps) => {
                   >
                     Maps
                     <Badge className="ms-1 bg-secondary-subtle text-secondary-emphasis">
-                      {data?.filter((mod) => mod.tags.includes("Map")).length ?? "-"}
+                      {data?.filter((mod) => mod.tags.includes("Map")).length ??
+                        "-"}
                     </Badge>
                   </ToggleButton>
                   <ToggleButton
@@ -355,7 +355,8 @@ export const ModList = ({ city }: ModListProps) => {
                   >
                     Assets
                     <Badge className="ms-1 bg-secondary-subtle text-secondary-emphasis">
-                      {data?.filter((mod) => mod.tags.includes("Prefab")).length ?? "-"}
+                      {data?.filter((mod) => mod.tags.includes("Prefab"))
+                        .length ?? "-"}
                     </Badge>
                   </ToggleButton>
                 </div>
