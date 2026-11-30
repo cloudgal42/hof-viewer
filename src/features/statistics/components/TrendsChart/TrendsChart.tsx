@@ -5,6 +5,27 @@ import { CONFIG } from "../../../../config/Config";
 
 import { ZoomRange } from "./ZoomRange";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import {
+  BarElement,
+  CategoryScale,
+  Chart as ChartJS,
+  Legend,
+  LinearScale,
+  Title,
+  Tooltip,
+	defaults
+} from "chart.js";
+
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+);
+
+defaults.font.family = CONFIG.chartFontFamily;
 
 type DataForChart = {
   labels: string[];
@@ -142,13 +163,14 @@ export const TrendsChart = (
           zoomStart={zoomStart}
           zoomEnd={zoomEnd}
           maxZoom={labelCount - 1}
-					trackColor={trendsDataForChart.datasets[0].backgroundColor}
+          trackColor={trendsDataForChart.datasets[0].backgroundColor}
           onChangeZoomStart={handleChangeZoomStart}
           onChangeZoomEnd={handleChangeZoomEnd}
         />
         <div className="d-flex align-items-center">
           <small className="text-muted">
-            Viewing trends from {trendsDataForChart.labels[zoomStart] ?? "–"} to{" "}
+            Viewing trends from {trendsDataForChart.labels[zoomStart] ?? "–"} to
+            {" "}
             {trendsDataForChart.labels[zoomEnd] ?? "–"}
           </small>
           <Button variant="link" size="sm" onClick={resetZoom}>Reset</Button>

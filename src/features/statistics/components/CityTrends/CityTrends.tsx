@@ -2,37 +2,16 @@ import { Alert, Button, Card, Spinner } from "react-bootstrap";
 import type { City, GroupedCities } from "../../../../types/City.ts";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { useIntersectionObserver } from "usehooks-ts";
-import {
-  BarElement,
-  CategoryScale,
-  Chart as ChartJS,
-  defaults,
-  Legend,
-  LinearScale,
-  Title,
-  Tooltip,
-} from "chart.js";
-
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Title,
-  Tooltip,
-  Legend,
-);
 
 import "../../css/TrendsChart.css";
 import { useCityTrends } from "../../hooks/useCityTrends.ts";
 import { TrendTypeToggle } from "./TrendTypeToggle.tsx";
 import { GroupBySelect } from "./GroupBySelect.tsx";
 import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
-import { CONFIG } from "../../../../config/Config.ts";
+
 import { getFormattedTrendType } from "../../helpers/trendFormat.ts";
 import { useTheme } from "../../../../hooks/useTheme.ts";
 import { TrendsChart } from "../TrendsChart/TrendsChart.tsx";
-
-defaults.font.family = CONFIG.chartFontFamily;
 
 interface CityTrendsProps {
   city: City | GroupedCities;
