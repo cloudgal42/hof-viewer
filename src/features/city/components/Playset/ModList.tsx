@@ -19,8 +19,9 @@ import Fuse from "fuse.js";
 import type { City, GroupedCities } from "../../../../types/City.ts";
 import type { Mod } from "../../../../types/Mod.ts";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
-import { useQuery } from "@tanstack/react-query";
+
 import { assetCategoryMatches } from "../../helpers/pdxModsCategoryMatch.ts";
+import { useCityPlayset } from "../../hooks/useCityPlayset.ts";
 
 interface ModTypes {
   mod: boolean;
@@ -48,29 +49,7 @@ export const ModList = ({ city }: ModListProps) => {
   const [page, setPage] = useState<number>(1);
   const [isCompactMode, setIsCompactMode] = useState<boolean>(false);
 
-  const { isFetching, data, error, refetch } = useQuery<Mod[]>({
-    queryKey: ["playset", { city: city.id }],
-    queryFn: async () => {
-      if (city.paradoxModIds.length === 0 || !city.shareParadoxModIds) {
-        return [];
-      }
-      const res = await fetch(
-        `${import.meta.env.VITE_HOF_SERVER}/screenshots/${city.id}/playset`,
-      );
-      const data = await res.json();
-
-      if (!res.ok) {
-        return Promise.reject(new Error(`${data.statusCode}: ${data.message}`));
-      }
-
-      return data;
-    },
-    refetchOnWindowFocus: false,
-    staleTime: Infinity,
-    enabled: false,
-    retry: false,
-  });
-
+  const { isFetching, data, error, refetch } = useCityPlayset(city);
   const debouncedSetSearch = useDebounceCallback((e) => {
     setSearch(e.target.value);
     setIsDebouncing(false);
