@@ -148,8 +148,8 @@ export const TrendsChart = (
         />
         <div className="d-flex align-items-center">
           <small className="text-muted">
-            Viewing trends from {trendsDataForChart.labels[zoomStart]} to{" "}
-            {trendsDataForChart.labels[zoomEnd]}
+            Viewing trends from {trendsDataForChart.labels[zoomStart] ?? "–"} to{" "}
+            {trendsDataForChart.labels[zoomEnd] ?? "–"}
           </small>
           <Button variant="link" size="sm" onClick={resetZoom}>Reset</Button>
         </div>
