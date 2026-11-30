@@ -1,4 +1,10 @@
-import {Button, Collapse, Form, OverlayTrigger, Tooltip} from "react-bootstrap";
+import {
+  Button,
+  Collapse,
+  Form,
+  OverlayTrigger,
+  Tooltip,
+} from "react-bootstrap";
 import { SortOrderButton } from "./components/SortOrderButton/SortOrderButton.tsx";
 import { useMemo, useState } from "react";
 import { SortDropdown } from "./components/SortDropdown/SortDropdown.tsx";
@@ -15,12 +21,12 @@ import { useCreatorCities } from "../../../features/city/hooks/useCreatorCities.
 import { DefaultHelmet } from "../../../components/misc/DefaultHelmet/DefaultHelmet.tsx";
 
 import Chirper from "../../../assets/Chirper.svg";
-import { useDebounceCallback } from "usehooks-ts";
+
 import Fuse from "fuse.js";
-import {useGroupedCities} from "../../../hooks/useGroupedCities.ts";
-import {useCreator} from "../../../features/creator/hooks/useCreator.ts";
-import {PlaceholderCreatorCard} from "../../../features/creator/components/CreatorCard/PlaceholderCreatorCard.tsx";
-import {CreatorCard} from "../../../features/creator/components/CreatorCard/CreatorCard.tsx";
+import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
+import { useCreator } from "../../../features/creator/hooks/useCreator.ts";
+import { PlaceholderCreatorCard } from "../../../features/creator/components/CreatorCard/PlaceholderCreatorCard.tsx";
+import { CreatorCard } from "../../../features/creator/components/CreatorCard/CreatorCard.tsx";
 
 import "./Home.css";
 
@@ -38,18 +44,10 @@ const Home = () => {
   const searchQuery = searchParams.get("search") || "";
 
   const [search, setSearch] = useState<string>(searchQuery);
-  const [isDebouncing, setIsDebouncing] = useState<boolean>(false);
-  
-  const [isCreatorInfoOpen, setIsCreatorInfoOpen] = useState(false);
-
-  const debouncedSetSearch = useDebounceCallback((e) => {
-    setSearch(e.target.value);
-    setIsDebouncing(false);
-  }, 500);
+  const [isCreatorInfoOpen, setIsCreatorInfoOpen] = useState(false); 
 
   const { error, data, isFetching } = useCreatorCities(creator);
-  
-  const {groupCities} = useGroupedCities(creator);
+  const { groupCities } = useGroupedCities(creator);
 
   const cities = queryClient.getQueryData<City[]>([
     "detailedCities",
@@ -105,26 +103,37 @@ const Home = () => {
     if (sortOrder === "Ascending") copiedCities.reverse();
 
     return copiedCities;
-  }, [cities, creator, error, groupCities, groupStatus, isFetching, sortBy, sortOrder]);
+  }, [
+    cities,
+    creator,
+    error,
+    groupCities,
+    groupStatus,
+    isFetching,
+    sortBy,
+    sortOrder,
+  ]);
 
   const fuse = new Fuse(sortedCities, {
     threshold: 0.2,
     includeScore: false,
     keys: ["cityName", "cityNameTranslated", "cityNameLatinized"],
   });
-  
+
   const searchedCities = search
     ? fuse.search(search).map((entry) => entry.item)
     : sortedCities;
-  
+
   const paginatedCities = searchedCities.toSpliced(
     page * DEFAULT_CITIES_PER_PAGE,
   );
-  
+
   const {
-    error: creatorError, data: creatorData, isFetching: isFetchingCreator
+    error: creatorError,
+    data: creatorData,
+    isFetching: isFetchingCreator,
   } = useCreator(creator, isCreatorInfoOpen);
-  
+
   function setCreator(formData: FormData) {
     const query = formData.get("creatorId");
     const queryString = query?.toString() || "";
@@ -137,19 +146,21 @@ const Home = () => {
 
   let creatorInfo;
   let cityRow;
-  
+
   if (isFetchingCreator || !creatorData) {
-    creatorInfo = <PlaceholderCreatorCard />
+    creatorInfo = <PlaceholderCreatorCard />;
   } else if (creatorError) {
-    creatorInfo = <ErrorScreen
-      errorSummary="Failed to get creator info :("
-      errorDetails={creatorError.message}
-    />
+    creatorInfo = (
+      <ErrorScreen
+        errorSummary="Failed to get creator info :("
+        errorDetails={creatorError.message}
+      />
+    );
   } else if (creatorData) {
-    creatorInfo = <CreatorCard creator={creatorData} />
+    creatorInfo = <CreatorCard creator={creatorData} />;
   }
 
-  if (isFetching || isDebouncing) {
+  if (isFetching) {
     cityRow = (
       <div className="placeholder-feed d-flex flex-wrap gap-3">
         <PlaceholderCard />
@@ -254,23 +265,25 @@ const Home = () => {
           </Form.Text>
         </form>
       </section>
-      {creator && <section className="mb-3">
-        <div className="mb-2">
-          <h3 className="d-inline">Creator Info</h3>
-          <Button
-            variant="link"
-            size="sm"
-            onClick={() => setIsCreatorInfoOpen(!isCreatorInfoOpen)}
-          >
-            [{isCreatorInfoOpen ? "hide" : "show"}]
-          </Button>
-        </div>
-        <Collapse in={isCreatorInfoOpen}>
-          <div>
-            {creatorInfo}
+      {creator && (
+        <section className="mb-3">
+          <div className="mb-2">
+            <h3 className="d-inline">Creator Info</h3>
+            <Button
+              variant="link"
+              size="sm"
+              onClick={() => setIsCreatorInfoOpen(!isCreatorInfoOpen)}
+            >
+              [{isCreatorInfoOpen ? "hide" : "show"}]
+            </Button>
           </div>
-        </Collapse>
-      </section>}
+          <Collapse in={isCreatorInfoOpen}>
+            <div>
+              {creatorInfo}
+            </div>
+          </Collapse>
+        </section>
+      )}
       <section>
         <div className="d-flex gap-2 gap-sm-0 mb-2 align-items-md-center justify-content-between flex-column flex-md-row">
           <h3 className="mb-0">
@@ -332,10 +345,7 @@ const Home = () => {
             name="citySearch"
             aria-label="Search by city name"
             placeholder="Search by city name..."
-            onChange={(e) => {
-              setIsDebouncing(true);
-              debouncedSetSearch(e);
-            }}
+            onChange={(e) => setSearch(e.currentTarget.value)}
             defaultValue={searchQuery}
             onBlur={(e) => {
               setSearchParams(handleSetSearchParams(
