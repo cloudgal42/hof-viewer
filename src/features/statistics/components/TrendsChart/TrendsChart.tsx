@@ -94,16 +94,19 @@ export const TrendsChart = (
 
   const [enableAnnotations, setEnableAnnotations] = useState<boolean>(false);
   const [zoomStart, setZoomStart] = useState<number>(0);
-  const [zoomEnd, setZoomEnd] = useState<number>(labelCount - 1);
+  const [zoomEnd, setZoomEnd] = useState<number>(100);
 
   const [isZooming, setIsZooming] = useState<boolean>(false);
   const setIsNotZooming = useDebounceCallback(() => {
     setIsZooming(false);
   }, 200);
 
+  const actualZoomStart = (zoomStart / 100) * labelCount;
+  const actualZoomEnd = (zoomEnd / 100) * labelCount;
+
   const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor, {
-    min: zoomStart,
-    max: zoomEnd,
+    min: actualZoomStart,
+    max: actualZoomEnd,
   }, {
     annotations: cityTimestamps && enableAnnotations && !isZooming
       ? cityTimestamps.map((timestamp) => {
@@ -123,7 +126,7 @@ export const TrendsChart = (
       : {},
   });
 
-  const clampAmount = labelCount < 20 ? 0 : Math.floor(Math.cbrt(labelCount));
+  const clampAmount = 1;
 
   function onZoom() {
     setIsZooming(true);
@@ -142,14 +145,8 @@ export const TrendsChart = (
 
   function resetZoom() {
     setZoomStart(0);
-    setZoomEnd(labelCount - 1);
+    setZoomEnd(100);
   }
-
-  // HACK: Probably not ideal, try finding a better way
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    resetZoom();
-  }, [labelCount, resetZoom]);
 
   return (
     <>
@@ -228,16 +225,19 @@ export const TrendsChart = (
         <ZoomRange
           zoomStart={zoomStart}
           zoomEnd={zoomEnd}
-          maxZoom={labelCount - 1}
+          maxZoom={100}
           trackColor={trendsDataForChart.datasets[0].backgroundColor}
           onChangeZoomStart={handleChangeZoomStart}
           onChangeZoomEnd={handleChangeZoomEnd}
         />
         <div className="d-flex align-items-center">
           <small className="text-muted">
-            Viewing trends from {trendsDataForChart.labels[zoomStart] ?? "–"} to
-            {" "}
-            {trendsDataForChart.labels[zoomEnd] ?? "–"}
+            Viewing trends from{" "}
+            {trendsDataForChart
+              .labels[Math.min(Math.round(actualZoomStart), labelCount - 1)] ??
+              "–"} to {trendsDataForChart
+              .labels[Math.min(Math.round(actualZoomEnd), labelCount - 1)] ??
+              "–"}
           </small>
           <Button variant="link" size="sm" onClick={resetZoom}>Reset</Button>
         </div>
