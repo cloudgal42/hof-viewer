@@ -55,11 +55,13 @@ export const FeatModCard = ({ fetchError, showcasedMod }: ModCardProps) => {
             <People /> {formatter.format(showcasedMod.subscribersCount)} ·{" "}
             {showcasedMod.sizeFormatted}
           </Card.Text>
-          <SkyveCompatibility mod={showcasedMod} />
-          <p className="mt-1 mb-2 text-muted">
+          <p className="mt-1 mb-1 text-muted">
             {showcasedMod?.shortDescription}
           </p>
-          <ButtonGroup>
+          <div className="mb-2">
+            <SkyveCompatibility mod={showcasedMod} />
+          </div>
+          <ButtonGroup className="mt-1">
             <Button
               variant="outline-primary"
               className="d-flex gap-2 align-items-center"
