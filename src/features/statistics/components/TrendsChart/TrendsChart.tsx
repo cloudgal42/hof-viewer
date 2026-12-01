@@ -94,7 +94,9 @@ export const TrendsChart = (
         ? [{
           label: "Views",
           data: convertedData.viewsData.map((e, i) => ({ x: i, y: e.count })),
-          backgroundColor: "rgba(53, 162, 235, 0.5)",
+          backgroundColor: "rgba(53, 162, 235, 0.25)",
+          borderColor: "rgba(53, 162, 235, 0.5)",
+          borderWidth: 2,
         }]
         : []),
       ...(activeTrends["uniqueViews"]
@@ -104,7 +106,9 @@ export const TrendsChart = (
             x: i,
             y: e.count,
           })),
-          backgroundColor: "rgba(192, 121, 231, 0.5)",
+          backgroundColor: "rgba(192, 121, 231, 0.25)",
+          borderColor: "rgba(192, 121, 231, 0.5)",
+          borderWidth: 2,
         }]
         : []),
       ...(activeTrends["favorites"]
@@ -114,13 +118,13 @@ export const TrendsChart = (
             x: i,
             y: e.count,
           })),
-          backgroundColor: "rgba(255, 99, 132, 0.5)",
+          backgroundColor: "rgba(255, 99, 132, 0.25)",
+          borderColor: "rgba(255, 99, 132, 0.5)",
+          borderWidth: 2,
         }]
         : []),
     ],
   };
-
-  console.log("trends data for chart", trendsDataForChart);
 
   const labelCount = trendsDataForChart.labels.length;
 
@@ -259,7 +263,7 @@ export const TrendsChart = (
             zoomStart={zoomStart}
             zoomEnd={zoomEnd}
             maxZoom={100}
-            trackColor={trendsDataForChart.datasets[0]?.backgroundColor}
+            trackColor={trendsDataForChart.datasets[0]?.borderColor}
             onChangeZoomStart={handleChangeZoomStart}
             onChangeZoomEnd={handleChangeZoomEnd}
           />
