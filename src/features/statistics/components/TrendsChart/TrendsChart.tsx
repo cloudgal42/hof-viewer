@@ -93,21 +93,27 @@ export const TrendsChart = (
       ...(activeTrends["views"]
         ? [{
           label: "Views",
-          data: convertedData.viewsData.map((e) => e.count),
+          data: convertedData.viewsData.map((e, i) => ({ x: i, y: e.count })),
           backgroundColor: "rgba(53, 162, 235, 0.5)",
         }]
         : []),
       ...(activeTrends["uniqueViews"]
         ? [{
           label: "Unique Views",
-          data: convertedData.uniqueViewsData.map((e) => e.count),
+          data: convertedData.uniqueViewsData.map((e, i) => ({
+            x: i,
+            y: e.count,
+          })),
           backgroundColor: "rgba(192, 121, 231, 0.5)",
         }]
         : []),
       ...(activeTrends["favorites"]
         ? [{
           label: "Favorites",
-          data: convertedData.favoritesData.map((e) => e.count),
+          data: convertedData.favoritesData.map((e, i) => ({
+            x: i,
+            y: e.count,
+          })),
           backgroundColor: "rgba(255, 99, 132, 0.5)",
         }]
         : []),
