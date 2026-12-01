@@ -85,6 +85,7 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
   } else if (period === "month" || period === "halfyear") {
     while (currEpoch < endEpoch) {
       const startRange = new Date(currEpoch);
+			startRange.setDate(1);
       currEpoch = addMonths(startRange, period === "halfyear" ? 6 : 1)
         .getTime();
       const endRange = (currEpoch > endEpoch)
