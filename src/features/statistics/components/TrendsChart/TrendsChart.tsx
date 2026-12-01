@@ -170,7 +170,7 @@ export const TrendsChart = (
           xValue: useCompactMode ? i - 0.25 : i,
           yValue: (ctx) => ctx.chart.scales.y.max,
           content: useCompactMode
-            ? amount + " uploads"
+            ? amount + " posts"
             : amount.toString(),
           backgroundColor: "rgb(251, 171, 3)",
 					borderRadius: 4,
