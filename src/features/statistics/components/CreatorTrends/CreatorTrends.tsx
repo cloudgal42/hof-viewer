@@ -47,11 +47,12 @@ export const CreatorTrends = (
     trendsData,
     isFetching,
     isProcessing,
+		isTrendsStale,
     error,
     requireManualFetch,
     progress,
   } = useCreatorTrends({
-    creator: creator.creatorName,
+    creator,
     groupPeriod,
     enabled: isIntersecting,
     activeTrends,
@@ -129,6 +130,7 @@ export const CreatorTrends = (
         activeTrends={activeTrends}
         chartName={chartName}
         cityTimestamps={cityTimestamps}
+				isTrendsStale={isTrendsStale}
       />
     );
   }
