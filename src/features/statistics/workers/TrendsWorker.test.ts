@@ -12,7 +12,7 @@ describe("Trends worker - Cumulative count must be equal in length to the expect
         if (e.data.type === "calculationCompleted") {
           const {payload} = e.data;
           resolve(Object.entries(payload)
-            .reduce((acc, [k, v]) => acc + v, 0));
+            .reduce((acc, [k, v]) => acc + v.count, 0));
         }
       }
       worker.postMessage(params);
