@@ -145,19 +145,37 @@ export const TrendsChart = (
     max: actualZoomEnd,
   }, {
     annotations: cityTimestamps && enableAnnotations && !isZooming
-      ? cityTimestamps.map((timestamp) => {
-        const axis = convertedData.favoritesData.findIndex((e) =>
-          e.startEpoch <= new Date(timestamp).getTime() &&
-          new Date(timestamp).getTime() < e.endEpoch
-        );
+      ? convertedData.favoritesData.flatMap((entry, i) => {
+        const amount = cityTimestamps.filter((t) => {
+          const timestamp = new Date(t);
+          return timestamp >= new Date(entry.startEpoch) &&
+            timestamp < new Date(entry.endEpoch);
+        }).length;
 
-        return {
+        if (!amount) return [];
+
+				const useCompactMode = actualZoomEnd - actualZoomStart < 12;
+
+        return [{
           type: "box",
-          xMin: axis - 0.25,
-          xMax: axis + 0.25,
-          backgroundColor: "rgb(251, 171, 3, 0.2)",
+          xMin: i - 0.25,
+          xMax: i + 0.25,
+          backgroundColor: `rgb(251, 171, 3, ${
+            0.15 * Math.max(1, Math.sqrt(amount))
+          })`,
           borderWidth: 0,
-        };
+        }, {
+          display: actualZoomEnd - actualZoomStart < 35,
+          type: "label",
+          xValue: useCompactMode ? i - 0.25 : i,
+          yValue: (ctx) => ctx.chart.scales.y.max,
+          content: useCompactMode
+            ? amount + " uploads"
+            : amount.toString(),
+          backgroundColor: "rgb(251, 171, 3)",
+					borderRadius: 4,
+          position: {x: useCompactMode ? "start" : "center", y: "start"},
+        }];
       })
       : {},
   });
