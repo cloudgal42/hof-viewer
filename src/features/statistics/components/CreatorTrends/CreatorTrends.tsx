@@ -8,7 +8,7 @@ import type { CreatorDetails } from "../../../../types/Creator.ts";
 
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
-import { formatActiveTrends} from "../../helpers/trendFormat.ts";
+import { formatActiveTrends } from "../../helpers/trendFormat.ts";
 
 import "../../css/TrendsChart.css";
 import { useTheme } from "../../../../hooks/useTheme.ts";
@@ -82,7 +82,9 @@ export const CreatorTrends = (
         <Button
           variant="outline-warning"
           className={context.theme === "light" ? "text-reset" : ""}
-          onClick={() => !trendsData && refetch()}
+          onClick={() =>
+            !trendsData.viewsData && !trendsData.uniqueViewsData &&
+            !trendsData.favoritesData && refetch()}
           disabled={isFetching}
         >
           {isFetching
@@ -126,7 +128,7 @@ export const CreatorTrends = (
         trendsData={trendsData}
         activeTrends={activeTrends}
         chartName={chartName}
-				cityTimestamps={cityTimestamps}
+        cityTimestamps={cityTimestamps}
       />
     );
   }
