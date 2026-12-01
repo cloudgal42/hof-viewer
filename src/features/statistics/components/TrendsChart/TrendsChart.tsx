@@ -24,8 +24,10 @@ import {
   Title,
   Tooltip,
 } from "chart.js";
-import type { TrendsData } from "../../types/TrendsData";
+
 import { useDebounceCallback } from "usehooks-ts";
+import type { ActiveTrends } from "../../types/ActiveTrends";
+import type { TrendsHookData } from "../../types/TrendsHookData";
 
 ChartJS.register(
   CategoryScale,
@@ -47,7 +49,7 @@ export const TrendsChart = (
     isProcessing,
     progress,
     trendsData,
-    trendType,
+    activeTrends,
     chartName,
     cityTimestamps,
   }: {
@@ -56,8 +58,8 @@ export const TrendsChart = (
     refetch: () => void;
     isProcessing: boolean;
     progress: number;
-    trendsData: TrendsData | null;
-    trendType: string;
+    trendsData: TrendsHookData;
+    activeTrends: ActiveTrends;
     chartName: string;
     cityTimestamps?: string[];
   },
@@ -71,24 +73,48 @@ export const TrendsChart = (
     [context],
   );
 
-  const labels = trendsData ? Object.keys(trendsData) : [];
-  const trendEntries = useMemo(
-    () => trendsData ? Object.values(trendsData) : [],
-    [trendsData],
-  );
+  const labels = trendsData.favoritesData
+    ? Object.keys(trendsData.favoritesData)
+    : [];
+
+  const convertedData = {
+    viewsData: trendsData.viewsData ? Object.values(trendsData.viewsData) : [],
+    uniqueViewsData: trendsData.uniqueViewsData
+      ? Object.values(trendsData.uniqueViewsData)
+      : [],
+    favoritesData: trendsData.favoritesData
+      ? Object.values(trendsData.favoritesData)
+      : [],
+  };
 
   const trendsDataForChart = {
     labels,
     datasets: [
-      {
-        label: chartName,
-        data: trendEntries.map((e) => e.count),
-        backgroundColor: (trendType === "favorites")
-          ? "rgba(255, 99, 132, 0.5)"
-          : "rgba(53, 162, 235, 0.5)",
-      },
+      ...(activeTrends["views"]
+        ? [{
+          label: "Views",
+          data: convertedData.viewsData.map((e) => e.count),
+          backgroundColor: "rgba(53, 162, 235, 0.5)",
+        }]
+        : []),
+      ...(activeTrends["uniqueViews"]
+        ? [{
+          label: "Unique Views",
+          data: convertedData.uniqueViewsData.map((e) => e.count),
+          backgroundColor: "rgba(192, 121, 231, 0.5)",
+        }]
+        : []),
+      ...(activeTrends["favorites"]
+        ? [{
+          label: "Favorites",
+          data: convertedData.favoritesData.map((e) => e.count),
+          backgroundColor: "rgba(255, 99, 132, 0.5)",
+        }]
+        : []),
     ],
   };
+
+  console.log("trends data for chart", trendsDataForChart);
 
   const labelCount = trendsDataForChart.labels.length;
 
@@ -110,7 +136,7 @@ export const TrendsChart = (
   }, {
     annotations: cityTimestamps && enableAnnotations && !isZooming
       ? cityTimestamps.map((timestamp) => {
-        const axis = trendEntries.findIndex((e) =>
+        const axis = convertedData.favoritesData.findIndex((e) =>
           e.startEpoch <= new Date(timestamp).getTime() &&
           new Date(timestamp).getTime() < e.endEpoch
         );
@@ -222,18 +248,19 @@ export const TrendsChart = (
         >
           <Bar data={trendsDataForChart} options={options} />
         </div>
-        <ZoomRange
-          zoomStart={zoomStart}
-          zoomEnd={zoomEnd}
-          maxZoom={100}
-          trackColor={trendsDataForChart.datasets[0].backgroundColor}
-          onChangeZoomStart={handleChangeZoomStart}
-          onChangeZoomEnd={handleChangeZoomEnd}
-        />
+        {trendsDataForChart.datasets.length > 0 && (
+          <ZoomRange
+            zoomStart={zoomStart}
+            zoomEnd={zoomEnd}
+            maxZoom={100}
+            trackColor={trendsDataForChart.datasets[0]?.backgroundColor}
+            onChangeZoomStart={handleChangeZoomStart}
+            onChangeZoomEnd={handleChangeZoomEnd}
+          />
+        )}
         <div className="d-flex align-items-center">
           <small className="text-muted">
-            Viewing trends from{" "}
-            {trendsDataForChart
+            Viewing trends from {trendsDataForChart
               .labels[Math.min(Math.round(actualZoomStart), labelCount - 1)] ??
               "–"} to {trendsDataForChart
               .labels[Math.min(Math.round(actualZoomEnd), labelCount - 1)] ??

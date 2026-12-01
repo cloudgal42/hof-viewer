@@ -9,7 +9,7 @@ import { TrendTypeToggle } from "./TrendTypeToggle.tsx";
 import { GroupBySelect } from "./GroupBySelect.tsx";
 import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
 
-import { getFormattedTrendType } from "../../helpers/trendFormat.ts";
+import { formatActiveTrends } from "../../helpers/trendFormat.ts";
 import { useTheme } from "../../../../hooks/useTheme.ts";
 import { TrendsChart } from "../TrendsChart/TrendsChart.tsx";
 
@@ -34,7 +34,7 @@ export const CityTrends = (
     throw new Error("Theme context is null.");
   }
 
-  const { trendType, setTrendType, groupPeriod, setGroupPeriod } =
+  const { activeTrends, setTrendType, groupPeriod, setGroupPeriod } =
     useTrendsOptions(currEpoch, createdAtEpoch);
 
   const { isIntersecting, ref } = useIntersectionObserver({
@@ -55,21 +55,22 @@ export const CityTrends = (
   } = useCityTrends({
     enabled: isIntersecting,
     groupPeriod,
-    trendType,
+    activeTrends,
     creator: city.creator.creatorName,
     city,
   });
 
   let trendsBody;
 
-  const chartName = `${getFormattedTrendType(trendType)} per ${
+  // FIXME: Remake this function
+  const chartName = `${formatActiveTrends(activeTrends)} per ${
     groupPeriod === "halfyear" ? "6 months" : groupPeriod
   }`;
- 
+
   const requireLoadingStatus = isLoading || isFetching || isProcessing;
-	const cityTimestamps = "cities" in city 
-		? city.cities.map(c => c.createdAt)
-		: undefined
+  const cityTimestamps = "cities" in city
+    ? city.cities.map((c) => c.createdAt)
+    : undefined;
 
   if (requireManualFetch) {
     trendsBody = (
@@ -87,7 +88,9 @@ export const CityTrends = (
         <Button
           variant="outline-warning"
           className={context.theme === "light" ? "text-reset" : ""}
-          onClick={() => !trendsData && refetch()}
+          onClick={() =>
+            !trendsData.viewsData && !trendsData.favoritesData &&
+            !trendsData.uniqueViewsData && refetch()}
           disabled={isFetching}
         >
           {isFetching
@@ -134,15 +137,15 @@ export const CityTrends = (
   } else {
     trendsBody = (
       <TrendsChart
-				isTrendsStale={isTrendsStale}
+        isTrendsStale={isTrendsStale}
         requireLoadingStatus={requireLoadingStatus}
         refetch={refetch}
         isProcessing={isProcessing}
         progress={progress}
         trendsData={trendsData}
-				trendType={trendType}
+        activeTrends={activeTrends}
         chartName={chartName}
-				cityTimestamps={cityTimestamps}
+        cityTimestamps={cityTimestamps}
       />
     );
   }
@@ -156,7 +159,7 @@ export const CityTrends = (
         <section className="mb-2 d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-2">
           <div>
             <TrendTypeToggle
-              trendType={trendType}
+              trendType={activeTrends}
               setTrendType={setTrendType}
             />
           </div>

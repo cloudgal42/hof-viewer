@@ -1,37 +1,50 @@
-import {ToggleButton, ToggleButtonGroup} from "react-bootstrap";
-import type {Dispatch, SetStateAction} from "react";
+import { ButtonGroup, ToggleButton } from "react-bootstrap";
+
+import type { ActiveTrends } from "../../types/ActiveTrends";
 
 export const TrendTypeToggle = (
-  {trendType, setTrendType} : {trendType: string, setTrendType: Dispatch<SetStateAction<string>>}
+  { trendType, setTrendType }: {
+    trendType: ActiveTrends;
+    setTrendType: (val: "views" | "uniqueViews" | "favorites") => void;
+  },
 ) => (
-  <ToggleButtonGroup
-    type="radio"
+  <ButtonGroup
     className="w-100"
-    name="trendsType"
     aria-label="Data type"
-    value={trendType}
-    onChange={(value) => setTrendType(value)}
   >
     <ToggleButton
       value="views"
       id="views"
+      name="trendsType"
+      type="checkbox"
       variant="outline-primary"
+      checked={trendType["views"]}
+			onChange={() => setTrendType("views")}
     >
       Views
     </ToggleButton>
     <ToggleButton
       value="uniqueViews"
       id="uniqueViews"
+      name="trendsType"
+      type="checkbox"
       variant="outline-primary"
+      checked={trendType["uniqueViews"]}
+			onChange={() => setTrendType("uniqueViews")}
     >
       Views (Unique)
     </ToggleButton>
     <ToggleButton
       value="favorites"
       id="favorites"
+      name="trendsType"
+      type="checkbox"
       variant="outline-primary"
+      checked={trendType["favorites"]}
+			onChange={() => setTrendType("favorites")}
     >
       Favorites
     </ToggleButton>
-  </ToggleButtonGroup>
-)
+  </ButtonGroup>
+);
+

@@ -8,7 +8,7 @@ import type { CreatorDetails } from "../../../../types/Creator.ts";
 
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
-import { getFormattedTrendType } from "../../helpers/trendFormat.ts";
+import { formatActiveTrends} from "../../helpers/trendFormat.ts";
 
 import "../../css/TrendsChart.css";
 import { useTheme } from "../../../../hooks/useTheme.ts";
@@ -38,7 +38,7 @@ export const CreatorTrends = (
     throw new Error("Theme context is null.");
   }
 
-  const { trendType, setTrendType, groupPeriod, setGroupPeriod } =
+  const { activeTrends, setTrendType, groupPeriod, setGroupPeriod } =
     useTrendsOptions(currEpoch, createdAtEpoch);
 
   const {
@@ -54,12 +54,12 @@ export const CreatorTrends = (
     creator: creator.creatorName,
     groupPeriod,
     enabled: isIntersecting,
-    trendType,
+    activeTrends,
   });
 
   let trendsBody;
 
-  const chartName = `${getFormattedTrendType(trendType)} per ${
+  const chartName = `${formatActiveTrends(activeTrends)} per ${
     groupPeriod === "halfyear" ? "6 months" : groupPeriod
   }`;
 
@@ -124,7 +124,7 @@ export const CreatorTrends = (
         isProcessing={isProcessing}
         progress={progress}
         trendsData={trendsData}
-        trendType={trendType}
+        activeTrends={activeTrends}
         chartName={chartName}
 				cityTimestamps={cityTimestamps}
       />
@@ -140,7 +140,7 @@ export const CreatorTrends = (
         <section className="mb-2 d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-2">
           <div>
             <TrendTypeToggle
-              trendType={trendType}
+              trendType={activeTrends}
               setTrendType={setTrendType}
             />
           </div>

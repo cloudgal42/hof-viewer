@@ -3,13 +3,14 @@ import type {GroupedCities} from "../../../types/City.ts";
 import type {GroupPeriod, TrendsWorkerInput} from "../types/TrendsData.ts";
 import {useTrendsWorker} from "./useTrendsWorker.ts";
 import {combineAllCities} from "../helpers/combineAllCities.ts";
+import type { ActiveTrends } from "../types/ActiveTrends.ts";
 
 export const useCreatorTrends = (
-  {creator, groupPeriod, enabled, trendType} : {
+  {creator, groupPeriod, enabled, activeTrends} : {
     creator: string,
     groupPeriod: GroupPeriod;
     enabled: boolean;
-    trendType: string;
+    activeTrends: ActiveTrends;
   }
 ) => {
   const {
@@ -68,22 +69,18 @@ export const useCreatorTrends = (
       enabled: runWorker,
     });
   
-  const isProcessing = (isViewsProcessing && trendType === "views") ||
-    (isUniqueViewsProcessing && trendType === "uniqueViews") ||
-    (isFavoritesProcessing && trendType === "favorites");
-  
-  const trendsData = trendType === "favorites"
-    ? favoritesData
-    : trendType === "uniqueViews"
-      ? uniqueViewsData
-      : viewsData;
-  
-  const progress = trendType === "favorites"
-    ? favoritesProgress
-    : trendType === "uniqueViews"
-      ? uniqueViewsProgress
-      : viewsProgress;
-  
+  const isProcessing = (isViewsProcessing && activeTrends["views"]) ||
+		(isUniqueViewsProcessing && activeTrends["uniqueViews"]) ||
+		(isFavoritesProcessing && activeTrends["favorites"]);
+
+	const trendsData = { viewsData, uniqueViewsData, favoritesData };
+
+	const progress = activeTrends["views"]
+		? viewsProgress
+		: activeTrends["uniqueViews"]
+		? uniqueViewsProgress
+		: favoritesProgress;
+	
   return {
     isProcessing,
     isFetching,

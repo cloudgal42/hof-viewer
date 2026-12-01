@@ -1,6 +1,7 @@
-import type {GroupPeriod} from "../types/TrendsData.ts";
+import type { ActiveTrends } from "../types/ActiveTrends.ts";
+import type { GroupPeriod } from "../types/TrendsData.ts";
 
-export function getFormattedTrendType(trend: string) {
+function getFormattedTrendType(trend: string) {
   switch (trend) {
     case "views":
       return "Views";
@@ -11,27 +12,34 @@ export function getFormattedTrendType(trend: string) {
   }
 }
 
+export function formatActiveTrends(activeTrends: ActiveTrends) {
+  return Object.entries(activeTrends)
+    .filter(([_k, v]) => v)
+    .map(([v]) => getFormattedTrendType(v))
+		.join(", ");
+}
+
 export function formatDatesLabel(start: Date, period: GroupPeriod) {
   let options: Intl.DateTimeFormatOptions = {};
-  
+
   if (period === "day" || period === "week") {
     options = {
       day: "numeric",
       month: "numeric",
       year: "2-digit",
-    }
+    };
   } else if (period !== "year") {
     options = {
       month: "numeric",
       year: "numeric",
-    }
+    };
   } else {
     options = {
       year: "numeric",
-    }
+    };
   }
-  
-  return `${start.toLocaleString(navigator.language, options)}`
+
+  return `${start.toLocaleString(navigator.language, options)}`;
 }
 
 // export function formatChartLabels(entries: TrendsData | null, period: number) {
