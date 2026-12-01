@@ -154,7 +154,7 @@ export const TrendsChart = (
 
         if (!amount) return [];
 
-				const useCompactMode = actualZoomEnd - actualZoomStart < 12;
+        const useCompactMode = actualZoomEnd - actualZoomStart < 12;
 
         return [{
           type: "box",
@@ -169,12 +169,10 @@ export const TrendsChart = (
           type: "label",
           xValue: useCompactMode ? i - 0.25 : i,
           yValue: (ctx) => ctx.chart.scales.y.max,
-          content: useCompactMode
-            ? amount + " posts"
-            : amount.toString(),
+          content: useCompactMode ? amount + " posts" : amount.toString(),
           backgroundColor: "rgb(251, 171, 3)",
-					borderRadius: 4,
-          position: {x: useCompactMode ? "start" : "center", y: "start"},
+          borderRadius: 4,
+          position: { x: useCompactMode ? "start" : "center", y: "start" },
         }];
       })
       : {},
