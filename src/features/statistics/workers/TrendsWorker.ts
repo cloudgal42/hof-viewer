@@ -76,7 +76,7 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
     while (currEpoch < endEpoch) {
       const startRange = new Date(currEpoch);
       startRange.setHours(0, 0);
-      currEpoch += interval * DAYS_IN_MILLISECONDS;
+      currEpoch = startRange.getTime() + (interval * DAYS_IN_MILLISECONDS);
       const endRange = (currEpoch > endEpoch)
         ? new Date(endEpoch)
         : new Date(currEpoch);
