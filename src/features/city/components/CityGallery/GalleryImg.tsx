@@ -23,10 +23,12 @@ export const GalleryImg = (
   const [showTransition, setShowTransition] = useState<boolean>(false);
   
   const timerRef = useRef<number | null>(null);
-  
+ 
+	// BUG: When navigating to next screenshot right when the current image is running
+	// the fade animation, the transition does not run
   useEffect(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    if (url !== currUrl) {
+    if (url !== currUrl || showTransition) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setNextUrl(url);
       // This timeout exists since we want to only dim the stale image if
@@ -34,7 +36,6 @@ export const GalleryImg = (
       //  "flicker" problem that the older implementation always have had.
       timerRef.current = setTimeout(() => {
         if (!nextUrl) {
-          console.log("Image transition is running")
           setShowTransition(true);
         }
       }, 67);
