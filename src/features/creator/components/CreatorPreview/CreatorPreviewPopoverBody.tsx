@@ -38,7 +38,7 @@ export const CreatorPreviewPopoverBody = (
               <Heart />
               <span className="visually-hidden">Favorites</span>
               {`${data.favoritesCount.toLocaleString()} (${
-                Math.round((data.favoritesCount / data.viewsCount) * 100)
+                Math.round((data.favoritesCount / data.uniqueViewsCount) * 100)
               }% of unique views)`}
             </li>
           </ul>
