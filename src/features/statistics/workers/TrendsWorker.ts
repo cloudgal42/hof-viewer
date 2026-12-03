@@ -75,6 +75,7 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
 
     while (currEpoch < endEpoch) {
       const startRange = new Date(currEpoch);
+      startRange.setHours(0, 0);
       currEpoch += interval * DAYS_IN_MILLISECONDS;
       const endRange = (currEpoch > endEpoch)
         ? new Date(endEpoch)
@@ -85,7 +86,7 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
   } else if (period === "month" || period === "halfyear") {
     while (currEpoch < endEpoch) {
       const startRange = new Date(currEpoch);
-			startRange.setDate(1);
+      startRange.setDate(1);
       currEpoch = addMonths(startRange, period === "halfyear" ? 6 : 1)
         .getTime();
       const endRange = (currEpoch > endEpoch)
@@ -97,6 +98,8 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
   } else if (period === "year") {
     while (currEpoch < endEpoch) {
       const startRange = new Date(currEpoch);
+      startRange.setMonth(0);
+      startRange.setDate(1);
       currEpoch = addYears(startRange, 1).getTime();
       const endRange = (currEpoch > endEpoch)
         ? new Date(endEpoch)
@@ -173,16 +176,16 @@ function groupData(
         type: "progress",
         payload: {
           progressPercentage: 100 * (processedCounts / totalToProcess),
-        }
+        },
       });
     }
 
-		// TODO: Remake this format to include epoch start and end
+    // TODO: Remake this format to include epoch start and end
     return [formatDatesLabel(new Date(startRange), period), {
-			count: rangeCount,
-			startEpoch: startRange,
-			endEpoch: endRange
-		}];
+      count: rangeCount,
+      startEpoch: startRange,
+      endEpoch: endRange,
+    }];
   });
   if (import.meta.env.DEV) {
     console.timeEnd(`Trends aggregation time for ${type}`);
