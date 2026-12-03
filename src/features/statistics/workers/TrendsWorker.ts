@@ -77,11 +77,9 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
       const startRange = new Date(currEpoch);
       startRange.setHours(0, 0);
       currEpoch = startRange.getTime() + (interval * DAYS_IN_MILLISECONDS);
-      const endRange = (currEpoch > endEpoch)
-        ? new Date(endEpoch)
-        : new Date(currEpoch);
+      const endRange = Math.min(endEpoch, currEpoch);
 
-      groupedDates.push([startRange, endRange]);
+      groupedDates.push([startRange, new Date(endRange)]);
     }
   } else if (period === "month" || period === "halfyear") {
     while (currEpoch < endEpoch) {
@@ -89,11 +87,9 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
       startRange.setDate(1);
       currEpoch = addMonths(startRange, period === "halfyear" ? 6 : 1)
         .getTime();
-      const endRange = (currEpoch > endEpoch)
-        ? new Date(endEpoch)
-        : new Date(currEpoch);
+      const endRange = Math.min(endEpoch, currEpoch);
 
-      groupedDates.push([startRange, endRange]);
+      groupedDates.push([startRange, new Date(endRange)]);
     }
   } else if (period === "year") {
     while (currEpoch < endEpoch) {
@@ -101,11 +97,9 @@ function groupDates(start: Date, end: Date, period: GroupPeriod) {
       startRange.setMonth(0);
       startRange.setDate(1);
       currEpoch = addYears(startRange, 1).getTime();
-      const endRange = (currEpoch > endEpoch)
-        ? new Date(endEpoch)
-        : new Date(currEpoch);
+      const endRange = Math.min(endEpoch, currEpoch);
 
-      groupedDates.push([startRange, endRange]);
+      groupedDates.push([startRange, new Date(endRange)]);
     }
   }
   if (import.meta.env.DEV) console.timeEnd("Date range helper time taken");
@@ -127,7 +121,9 @@ function groupData(
   if (!data.views && !data.favorites) return {};
 
   // 1.5. If type is "uniqueViews", filter views to only unique view entries
-  const uniqueViews = filterUniqueViews(data.views!);
+  const uniqueViews = type === "uniqueViews"
+    ? filterUniqueViews(data.views!)
+    : [];
 
   // 2. Get grouped dates. groupedDates contain arrays of Date object with a length of 2
   // Index 0 is start, Index 1 is end
