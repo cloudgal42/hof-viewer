@@ -3,34 +3,22 @@ import { Suspense, useState } from "react";
 import { Sidebar } from "../components/navigation/Sidebar/Sidebar.tsx";
 import { Outlet, useLocation } from "react-router";
 import { ToTopBtn } from "../components/buttons/ToTopButton/ToTopBtn.tsx";
-import { useQueryClient } from "@tanstack/react-query";
-import { useRandomCityGc } from "../hooks/useRandomCityGc.ts";
+
 import { AppNavbar } from "../components/navigation/Navbar/Navbar.tsx";
 // import {Screenshots} from "./temp/screenshots.ts";
 
 export type ContextType = {
-  startGc: () => void;
-  gcCount: number;
   randomCityPage: number;
   setRandomCityPage: (page: number) => void;
 };
 
 const App = () => {
   const [isAsideOpened, setIsAsideOpened] = useState<boolean>(false);
-  const [gcCount, setGcCount] = useState<number>(0);
-
   const [randomCityPage, setRandomCityPage] = useState<number>(0);
 
-  const queryClient = useQueryClient();
   const location = useLocation();
-  // FIXME: Remove this once we switched to using useInfiniteQuery from TSQ, since this is just Bad.
-  const { startGc } = useRandomCityGc(queryClient, () => {
-    setGcCount((c) => c + 1);
-  });
 
   const contextParams = {
-    startGc,
-    gcCount,
     randomCityPage,
     setRandomCityPage,
   };

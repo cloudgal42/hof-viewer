@@ -10,6 +10,7 @@ import { CrashFallback } from "../components/errorscreen/CrashFallback/CrashFall
 import { ErrorBoundary } from "react-error-boundary";
 import { ThemeContextProvider } from "./providers/ThemeContextProvider.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { RandomCityGcProvider } from "./providers/RandomCityGcProvider.tsx";
 
 const Home = lazy(() => import("./pages/Home/Home.tsx"));
 const CityDetails = lazy(() => import("./pages/CityDetails/CityDetails.tsx"));
@@ -43,16 +44,18 @@ createRoot(document.getElementById("root")!).render(
           <GroupedCitiesOverrideSettingsProvider>
             <ThemeContextProvider>
               <BrowserRouter>
-                <Routes>
-                  <Route path="/" element={<App />}>
-                    <Route index element={<Home />} />
-                    <Route path="city/:city" element={<CityDetails />} />
-                    <Route path="creators" element={<Creators />} />
-                    <Route path="random" element={<RandomCity />} />
-                    <Route path="settings" element={<Settings />} />
-                    <Route path="about" element={<About />} />
-                  </Route>
-                </Routes>
+                <RandomCityGcProvider>
+                  <Routes>
+                    <Route path="/" element={<App />}>
+                      <Route index element={<Home />} />
+                      <Route path="city/:city" element={<CityDetails />} />
+                      <Route path="creators" element={<Creators />} />
+                      <Route path="random" element={<RandomCity />} />
+                      <Route path="settings" element={<Settings />} />
+                      <Route path="about" element={<About />} />
+                    </Route>
+                  </Routes>
+                </RandomCityGcProvider>
               </BrowserRouter>
             </ThemeContextProvider>
           </GroupedCitiesOverrideSettingsProvider>
