@@ -24,13 +24,16 @@ self.onmessage = ({ data }: { data: WorkerParams }) => {
 };
 
 function filterUniqueViews(views: Views[]) {
+  if (import.meta.env.DEV) console.time("Filtering unique views took");
   const uniqueIdPair: (string)[] = [];
-  return views.filter((entry) => {
+  const result = views.filter((entry) => {
     const isUnique =
       !(uniqueIdPair.includes(entry.creatorId + entry.screenshotId));
     uniqueIdPair.push(entry.creatorId + entry.screenshotId);
     return isUnique;
   });
+  if (import.meta.env.DEV) console.timeEnd("Filtering unique views took");
+	return result;
 }
 
 function addMonths(date: Date, months: number) {
@@ -111,9 +114,6 @@ function groupData(
   period: GroupPeriod,
   type: string,
 ): TrendsData {
-  if (import.meta.env.DEV) {
-    console.time(`Trends aggregation time for ${type}`);
-  }
   // 1. Get the current date and the date posted in ms since the UNIX epoch
   const currDate = new Date();
   const datePosted = new Date(data.createdAt);
@@ -139,6 +139,9 @@ function groupData(
 
   const progressInterval = Math.ceil(Math.log2(groupedDates.length));
 
+  if (import.meta.env.DEV) {
+    console.time(`Trends aggregation time for ${type}`);
+  }
   // 3. Loop through groupedDates. Within this array, loop through the views/favorites entries
   const groupedData = groupedDates.map((range, i) => {
     const startRange = range[0].getTime();
