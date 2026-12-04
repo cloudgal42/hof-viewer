@@ -14,7 +14,7 @@ import {
   type DragStartEvent,
 } from "@dnd-kit/react";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
-import { GroupedSettingsContext } from "../../../../context/GroupedSettingsContext.ts";
+import { GroupedSettingsContext } from "../../context/GroupedSettingsContext.ts";
 import { useGroupedCitiesSettings } from "../../hooks/useGroupedCitiesSettings.ts";
 
 import type { GroupCandidate } from "../../../../types/GroupCandidate.ts";
