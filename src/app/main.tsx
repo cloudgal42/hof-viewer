@@ -8,7 +8,8 @@ import { GroupedCitiesOverrideSettingsProvider } from "./providers/GroupedCities
 import { HelmetProvider } from "@dr.pogodin/react-helmet";
 import { CrashFallback } from "../components/errorscreen/CrashFallback/CrashFallback.tsx";
 import { ErrorBoundary } from "react-error-boundary";
-import {ThemeContextProvider} from "./providers/ThemeContextProvider.tsx";
+import { ThemeContextProvider } from "./providers/ThemeContextProvider.tsx";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const Home = lazy(() => import("./pages/Home/Home.tsx"));
 const CityDetails = lazy(() => import("./pages/CityDetails/CityDetails.tsx"));
@@ -16,6 +17,18 @@ const Creators = lazy(() => import("./pages/Creators/Creators.tsx"));
 const RandomCity = lazy(() => import("./pages/RandomCity/RandomCity.tsx"));
 const Settings = lazy(() => import("./pages/Settings/Settings.tsx"));
 const About = lazy(() => import("./pages/About/About.tsx"));
+
+const queryClient = new QueryClient();
+
+declare global {
+  interface Window {
+    __TANSTACK_QUERY_CLIENT__: import("@tanstack/query-core").QueryClient;
+  }
+}
+
+if (import.meta.env.DEV) {
+  window.__TANSTACK_QUERY_CLIENT__ = queryClient;
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -26,22 +39,24 @@ createRoot(document.getElementById("root")!).render(
       }}
     >
       <HelmetProvider>
-        <GroupedCitiesOverrideSettingsProvider>
-          <ThemeContextProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route path="/" element={<App />}>
-                  <Route index element={<Home />} />
-                  <Route path="city/:city" element={<CityDetails />} />
-                  <Route path="creators" element={<Creators />} />
-                  <Route path="random" element={<RandomCity />} />
-                  <Route path="settings" element={<Settings />} />
-                  <Route path="about" element={<About />} />
-                </Route>
-              </Routes>
-            </BrowserRouter>
-          </ThemeContextProvider>
-        </GroupedCitiesOverrideSettingsProvider>
+        <QueryClientProvider client={queryClient}>
+          <GroupedCitiesOverrideSettingsProvider>
+            <ThemeContextProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path="/" element={<App />}>
+                    <Route index element={<Home />} />
+                    <Route path="city/:city" element={<CityDetails />} />
+                    <Route path="creators" element={<Creators />} />
+                    <Route path="random" element={<RandomCity />} />
+                    <Route path="settings" element={<Settings />} />
+                    <Route path="about" element={<About />} />
+                  </Route>
+                </Routes>
+              </BrowserRouter>
+            </ThemeContextProvider>
+          </GroupedCitiesOverrideSettingsProvider>
+        </QueryClientProvider>
       </HelmetProvider>
     </ErrorBoundary>
   </StrictMode>,
