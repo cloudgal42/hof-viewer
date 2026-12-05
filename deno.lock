@@ -31,6 +31,7 @@
         "npm:@netlify/vite-plugin@^3.0.1",
         "npm:@popperjs/core@^2.11.8",
         "npm:@tanstack/react-query@^5.90.20",
+        "npm:@tanstack/react-virtual@^3.14.32",
         "npm:@types/node@^24.10.1",
         "npm:@types/react-dom@^19.2.3",
         "npm:@types/react-lazy-load-image-component@^1.6.5",
