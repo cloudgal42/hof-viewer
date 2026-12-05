@@ -28,12 +28,14 @@ import type { ContextType } from "../../App.tsx";
 import { useTranslation } from "../../../hooks/useTranslation.ts";
 import { useUnmount } from "usehooks-ts";
 import { useRandomCity } from "../../../features/city/hooks/useRandomCity.ts";
+import { useRandomAlgoSettings } from "../../../features/settings/hooks/useRandomAlgoSettings.ts";
 
 const RandomCity = () => {
   const { dynamicCityName, creatorName } = useTranslation();
 
   const { randomCityPage, setRandomCityPage } = useOutletContext<ContextType>();
   const [controlsDebounced, setControlsDebounced] = useState(false);
+	const [randomAlgoSettings] = useRandomAlgoSettings(); 
 
   const debounceTimerRef = useRef<number | null>(null);
 
@@ -43,6 +45,7 @@ const RandomCity = () => {
 
   const { data, isFetching, error } = useRandomCity(
     randomCityPage,
+		randomAlgoSettings,
     () => setRandomCityPage(0),
   );
 

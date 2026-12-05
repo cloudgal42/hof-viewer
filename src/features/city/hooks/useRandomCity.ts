@@ -1,11 +1,12 @@
 import { useContext, useEffect } from "react";
 import { RandomCityGcContext } from "../../../context/RandomCityGcContext";
-import { useRandomAlgoSettings } from "../../settings/hooks/useRandomAlgoSettings";
+
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import type { City } from "../../../types/City";
+import type { RandomAlgoSettings } from "../../../types/RandomAlgoSettings";
 
 export const useRandomCity = (
-	randomCityPage: number, onGcCleanup: () => void
+	randomCityPage: number, randomAlgoSettings: RandomAlgoSettings, onGcCleanup: () => void
 ) => {
   const context = useContext(RandomCityGcContext);
 
@@ -14,7 +15,6 @@ export const useRandomCity = (
   }
 
   const { startGc, gcCount } = context;
-  const [randomAlgoSettings] = useRandomAlgoSettings();
 	const queryClient = useQueryClient();
 
   // Restart garbage collector countdown when
