@@ -1,0 +1,40 @@
+import { useVirtualizer, Virtualizer } from "@tanstack/react-virtual";
+import { useRef, type ReactNode } from "react";
+import { Accordion } from "react-bootstrap";
+import type { InsightData } from "../../types/InsightData";
+
+export const InsightListContainer = (
+  { paginatedCities, rankItemSlot }: {
+    paginatedCities: InsightData[];
+    rankItemSlot: (
+      c: InsightData[],
+      v: Virtualizer<HTMLDivElement, Element>,
+    ) => ReactNode;
+  },
+) => {
+  const parentRef = useRef<HTMLDivElement>(null);
+
+  const virtualizer = useVirtualizer({
+    count: paginatedCities.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => 130,
+    directDomUpdates: true,
+  });
+
+  return (
+    <div
+      ref={parentRef}
+      className="position-relative overflow-y-scroll"
+      style={{ maxHeight: "650px" }}
+    >
+      <Accordion
+        ref={virtualizer.containerRef}
+        as="ul"
+        className="list-unstyled position-relative"
+				flush
+      >
+        {rankItemSlot(paginatedCities, virtualizer)}
+      </Accordion>
+    </div>
+  );
+};

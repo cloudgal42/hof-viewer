@@ -1,33 +1,36 @@
-import {Badge, Button, OverlayTrigger, Tooltip} from "react-bootstrap";
-import {NavLink, useParams, useSearchParams} from "react-router";
-import {ChevronDown, InfoCircle, Share} from "react-bootstrap-icons";
-import {lazy, Suspense, useState} from "react";
-import {DEFAULT_IMAGES_PER_PAGE} from "../../../features/city/components/CityGallery/CityGallery.tsx";
+import { Badge, Button, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { NavLink, useParams, useSearchParams } from "react-router";
+import { ChevronDown, InfoCircle, Share } from "react-bootstrap-icons";
+import { lazy, Suspense, useState } from "react";
+import { DEFAULT_IMAGES_PER_PAGE } from "../../../features/city/components/CityGallery/CityGallery.tsx";
 
-import PlaceholderImg from "../../../assets/placeholder.svg"
-import {PlaceholderDetails} from "../../../features/city/components/Details/PlaceholderDetails.tsx";
-import {CityTrends} from "../../../features/statistics/components/CityTrends/CityTrends.tsx";
-import {ErrorScreen} from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
+import PlaceholderImg from "../../../assets/placeholder.svg";
+import { PlaceholderDetails } from "../../../features/city/components/Details/PlaceholderDetails.tsx";
+import { CityTrends } from "../../../features/statistics/components/CityTrends/CityTrends.tsx";
+import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
-import {CityInsights} from "../../../features/statistics/components/CityInsights/CityInsights.tsx";
+import { CityInsights } from "../../../features/statistics/components/CityInsights/CityInsights.tsx";
 
-import {AdaptiveHeader} from "../../../components/navigation/AdaptiveHeader/AdaptiveHeader.tsx";
-import {Details} from "../../../features/city/components/Details/Details.tsx";
-import {BackButton} from "../../../components/buttons/BackButton/BackButton.tsx";
-import {CreatorPreviewTrigger} from "../../../features/creator/components/CreatorPreview/CreatorPreviewTrigger.tsx";
-import {PlaceholderDetailsHeader} from "../../../features/city/components/Details/PlaceholderDetailsHeader.tsx";
-import {shareContent} from "../../../features/city/helpers/shareContent.ts";
-import {useScrollToTop} from "../../../hooks/useScrollToTop.ts";
-import {Helmet} from "@dr.pogodin/react-helmet";
+import { AdaptiveHeader } from "../../../components/navigation/AdaptiveHeader/AdaptiveHeader.tsx";
+import { Details } from "../../../features/city/components/Details/Details.tsx";
+import { BackButton } from "../../../components/buttons/BackButton/BackButton.tsx";
+import { CreatorPreviewTrigger } from "../../../features/creator/components/CreatorPreview/CreatorPreviewTrigger.tsx";
+import { PlaceholderDetailsHeader } from "../../../features/city/components/Details/PlaceholderDetailsHeader.tsx";
+import { shareContent } from "../../../features/city/helpers/shareContent.ts";
+import { useScrollToTop } from "../../../hooks/useScrollToTop.ts";
+import { Helmet } from "@dr.pogodin/react-helmet";
 
-import {PlaceholderGallery} from "../../../features/city/components/CityGallery/PlaceholderGallery.tsx";
-import {useTranslation} from "../../../hooks/useTranslation.ts";
+import { PlaceholderGallery } from "../../../features/city/components/CityGallery/PlaceholderGallery.tsx";
+import { useTranslation } from "../../../hooks/useTranslation.ts";
 
-import '../../../features/city/components/CityGallery/CityGallery.scss';
+import "../../../features/city/components/CityGallery/CityGallery.scss";
 import "./CityDetails.css";
 import { useCityDetails } from "../../../features/city/hooks/useCityDetails.ts";
+import { ScreenshotRankItem } from "../../../features/city/components/ScreenshotRankItem/ScreenshotRankItem.tsx";
 
-const CityGallery = lazy(() => import("../../../features/city/components/CityGallery/CityGallery.tsx"));
+const CityGallery = lazy(() =>
+  import("../../../features/city/components/CityGallery/CityGallery.tsx")
+);
 
 const CityDetails = () => {
   const [page, setPage] = useState<number>(1);
@@ -35,29 +38,29 @@ const CityDetails = () => {
 
   const [searchParams] = useSearchParams();
   const cityParam = useParams().city;
-  
+
   const {
     titleCityName,
     subCityName,
     creatorName,
   } = useTranslation();
-  
+
   // Checking for prerender environment is guesswork atp
   // const isInPrerenderEnv = window.navigator.userAgent.includes("Prerender")
   //   || window.navigator.userAgent.includes("HeadlessChrome");
 
   const isCitiesGrouped = searchParams.get("groupStatus") === "on";
   const cityCreator = searchParams.get("creator") || "";
-  
+
   // Scrolls to top whenever the city details page is loaded
   useScrollToTop();
 
-  const {fetchError, cityDetails, isFetching} = useCityDetails({
-		isCitiesGrouped,
-		cityCreator,
-		cityParam,
-	})  
-  
+  const { fetchError, cityDetails, isFetching } = useCityDetails({
+    isCitiesGrouped,
+    cityCreator,
+    cityParam,
+  });
+
   if (!cityDetails) {
     if (!navigator.onLine) {
       return (
@@ -65,7 +68,7 @@ const CityDetails = () => {
           errorSummary="You are offline :("
           errorDetails="Double check your Internet connection and try again."
         />
-      )
+      );
     } else if (fetchError) {
       return (
         <ErrorScreen
@@ -73,17 +76,18 @@ const CityDetails = () => {
           errorDetails={
             <>
               <p className="mb-1">
-                {fetchError.message}. Try searching in <NavLink to="/">Browse by Creator ID</NavLink>?
+                {fetchError.message}. Try searching in{" "}
+                <NavLink to="/">Browse by Creator ID</NavLink>?
               </p>
             </>
           }
         />
-      )
+      );
     } else if (isFetching) {
       return (
         <div className="main-wrapper flex-grow-1 ms-sm-5 me-sm-5">
-          <PlaceholderDetailsHeader/>
-          <PlaceholderDetails isGroupedCities={isCitiesGrouped}/>
+          <PlaceholderDetailsHeader />
+          <PlaceholderDetails isGroupedCities={isCitiesGrouped} />
         </div>
       );
     } else {
@@ -94,8 +98,9 @@ const CityDetails = () => {
           errorDetails={
             <>
               <p className="mb-1">
-                Cannot find city with the name "{cityParam}" by creator "{cityCreator}". Try searching in <NavLink
-                to="/">Browse by Creator ID</NavLink>?
+                Cannot find city with the name "{cityParam}" by creator
+                "{cityCreator}". Try searching in{" "}
+                <NavLink to="/">Browse by Creator ID</NavLink>?
               </p>
             </>
           }
@@ -104,14 +109,17 @@ const CityDetails = () => {
     }
   }
 
-  const imageUrlFHD = !Array.isArray(cityDetails.imageUrlFHD) ? [cityDetails.imageUrlFHD] : cityDetails.imageUrlFHD;
-  const isLastPage = (Math.ceil(imageUrlFHD.length / DEFAULT_IMAGES_PER_PAGE) - page) === 0;
+  const imageUrlFHD = !Array.isArray(cityDetails.imageUrlFHD)
+    ? [cityDetails.imageUrlFHD]
+    : cityDetails.imageUrlFHD;
+  const isLastPage =
+    (Math.ceil(imageUrlFHD.length / DEFAULT_IMAGES_PER_PAGE) - page) === 0;
   // Used for embeds via OpenGraph meta tags
-  const bestImageUrls = ("cities" in cityDetails) ?
-    cityDetails.cities
+  const bestImageUrls = ("cities" in cityDetails)
+    ? cityDetails.cities
       .sort((a, b) => b.favoritesCount - a.favoritesCount)
       .toSpliced(4)
-      .map(entry => entry.imageUrlFHD)
+      .map((entry) => entry.imageUrlFHD)
     : imageUrlFHD;
 
   return (
@@ -119,108 +127,128 @@ const CityDetails = () => {
       {cityDetails && (
         <Helmet>
           <title>{`${cityDetails.cityName} - Hall of Fame Viewer`}</title>
-          <meta name="twitter:card" content="summary_large_image"/>
+          <meta name="twitter:card" content="summary_large_image" />
           <meta
             property="twitter:description"
-            content={`${cityDetails.description ?? ""}\n\n👤 ${cityDetails.cityPopulation.toLocaleString()}  ♥️ ${cityDetails.favoritesCount.toLocaleString()}  👁️ ${cityDetails.uniqueViewsCount.toLocaleString()}`}
+            content={`${
+              cityDetails.description ?? ""
+            }\n\n👤 ${cityDetails.cityPopulation.toLocaleString()}  ♥️ ${cityDetails.favoritesCount.toLocaleString()}  👁️ ${cityDetails.uniqueViewsCount.toLocaleString()}`}
           />
           <meta
             property="og:title"
             content={`${cityDetails.cityName} by ${cityDetails.creator.creatorName}`}
           />
-          <meta property="og:type" content="article"/>
+          <meta property="og:type" content="article" />
           <meta
             property="og:description"
-            content={`${cityDetails.description ?? ""}\n\n👤 ${cityDetails.cityPopulation.toLocaleString()}  ♥️ ${cityDetails.favoritesCount.toLocaleString()}  👁️ ${cityDetails.uniqueViewsCount.toLocaleString()}`}
+            content={`${
+              cityDetails.description ?? ""
+            }\n\n👤 ${cityDetails.cityPopulation.toLocaleString()}  ♥️ ${cityDetails.favoritesCount.toLocaleString()}  👁️ ${cityDetails.uniqueViewsCount.toLocaleString()}`}
           />
-          {bestImageUrls.map(url => (
+          {bestImageUrls.map((url) => (
             <>
-              <meta property="og:image" content={url}/>
-              <meta property="twitter:image" content={url}/>
+              <meta property="og:image" content={url} />
+              <meta property="twitter:image" content={url} />
             </>
           ))}
-          <meta property="article:published_time" content={cityDetails.createdAt}/>
-          <meta property="profile:username" content={cityDetails.creator.creatorName}/>
-          <meta property="og:url" content={window.location.href}/>
+          <meta
+            property="article:published_time"
+            content={cityDetails.createdAt}
+          />
+          <meta
+            property="profile:username"
+            content={cityDetails.creator.creatorName}
+          />
+          <meta property="og:url" content={window.location.href} />
 
           <script>window.prerenderReady = true;</script>
         </Helmet>
       )}
-        <AdaptiveHeader minY={50} className="d-flex justify-content-between align-items-center">
-          <div className="header-collapsed-body gap-0 d-flex flex-wrap">
-            <div className="me-2 h2-container d-flex align-items-center">
-              <BackButton/>
-              <h2 className="mb-0">
-                {titleCityName(cityDetails)}{subCityName(cityDetails) && `(${subCityName(cityDetails)})`}
-              </h2>
-            </div>
-            <div className="d-flex align-items-center flex-wrap row-gap-1">
-              <CreatorPreviewTrigger
-                creator={cityDetails.creator}
-                creatorName={creatorName(cityDetails.creator)}
-                showLinks={true}
-              >
-                <h3 className="me-2 mb-0 text-muted">by {creatorName(cityDetails.creator)}</h3>
-              </CreatorPreviewTrigger>
-              {"isUsingCustomOverrideSettings" in cityDetails
-                && cityDetails.isUsingCustomOverrideSettings &&
-                <OverlayTrigger placement="bottom" overlay={
-                  <Tooltip>
-                    This city uses your custom grouped city override presets.
-                    {" "}When this link is shared, others may not see the same
-                    {" "}screenshots as you.
-                  </Tooltip>
-                }>
+      <AdaptiveHeader
+        minY={50}
+        className="d-flex justify-content-between align-items-center"
+      >
+        <div className="header-collapsed-body gap-0 d-flex flex-wrap">
+          <div className="me-2 h2-container d-flex align-items-center">
+            <BackButton />
+            <h2 className="mb-0">
+              {titleCityName(cityDetails)}
+              {subCityName(cityDetails) && `(${subCityName(cityDetails)})`}
+            </h2>
+          </div>
+          <div className="d-flex align-items-center flex-wrap row-gap-1">
+            <CreatorPreviewTrigger
+              creator={cityDetails.creator}
+              creatorName={creatorName(cityDetails.creator)}
+              showLinks={true}
+            >
+              <h3 className="me-2 mb-0 text-muted">
+                by {creatorName(cityDetails.creator)}
+              </h3>
+            </CreatorPreviewTrigger>
+            {"isUsingCustomOverrideSettings" in cityDetails &&
+              cityDetails.isUsingCustomOverrideSettings &&
+              (
+                <OverlayTrigger
+                  placement="bottom"
+                  overlay={
+                    <Tooltip>
+                      This city uses your custom grouped city override presets.
+                      {" "}
+                      When this link is shared, others may not see the same{" "}
+                      screenshots as you.
+                    </Tooltip>
+                  }
+                >
                   <Badge className="mt-1 border border-info bg-info-subtle fw-normal text-info-emphasis">
-                    <InfoCircle/> Using custom override presets
+                    <InfoCircle /> Using custom override presets
                   </Badge>
                 </OverlayTrigger>
-              }
-            </div>
+              )}
           </div>
-          {cityDetails && (
-            <OverlayTrigger overlay={
-              <Tooltip>Share</Tooltip>
-            }>
-              <Button
-                variant="outline"
-                className="d-inline"
-                onClick={() => shareContent({
+        </div>
+        {cityDetails && (
+          <OverlayTrigger overlay={<Tooltip>Share</Tooltip>}>
+            <Button
+              variant="outline"
+              className="d-inline"
+              onClick={() =>
+                shareContent({
                   title: cityDetails.cityName,
-                  url: ("cities" in cityDetails) ?
-                    `${window.location.origin}/city/${cityDetails.cityName}?groupStatus=on&creator=${cityDetails.creator.creatorName}`
-                    : `${window.location.origin}/city/${cityDetails.id}?groupStatus=off`
+                  url: ("cities" in cityDetails)
+                    ? `${window.location.origin}/city/${cityDetails.cityName}?groupStatus=on&creator=${cityDetails.creator.creatorName}`
+                    : `${window.location.origin}/city/${cityDetails.id}?groupStatus=off`,
                 })}
-              >
-                <span className="visually-hidden">Share</span>
-                <Share/>
-              </Button>
-            </OverlayTrigger>
-          )}
-        </AdaptiveHeader>
+            >
+              <span className="visually-hidden">Share</span>
+              <Share />
+            </Button>
+          </OverlayTrigger>
+        )}
+      </AdaptiveHeader>
       <div className="main-wrapper m-auto">
         <section id="gallery" className="mt-3 position-relative">
-          <Suspense fallback={
-            <>
-              {("cities" in cityDetails) ? (
-                <PlaceholderGallery/>
-              ) : (
-                <img
-                  src={PlaceholderImg}
-                  alt=""
-                  className="w-100"
-                  style={{aspectRatio: "16/9"}}
-                />
-              )}
-            </>
-          }>
-            <CityGallery page={page} city={cityDetails}/>
+          <Suspense
+            fallback={
+              <>
+                {("cities" in cityDetails) ? <PlaceholderGallery /> : (
+                  <img
+                    src={PlaceholderImg}
+                    alt=""
+                    className="w-100"
+                    style={{ aspectRatio: "16/9" }}
+                  />
+                )}
+              </>
+            }
+          >
+            <CityGallery page={page} city={cityDetails} />
           </Suspense>
           {/* TODO: Move this button to the CityGallery component. Research React's useContext hook */}
           {!isLastPage && (
             <Button
               variant="outline"
-              style={{border: "none", backgroundColor: "transparent"}}
+              style={{ border: "none", backgroundColor: "transparent" }}
               className="p-0 d-flex justify-content-center position-relative m-auto mt-3"
               id="loadMoreBtn"
               onClick={() => setPage(page + 1)}
@@ -230,13 +258,15 @@ const CityDetails = () => {
               onMouseLeave={() => setIsLoadMoreHovered(false)}
             >
               <p className="mb-0">Load More</p>
-              <ChevronDown width="24" height="24"/>
+              <ChevronDown width="24" height="24" />
             </Button>
           )}
         </section>
         <section
           id="details"
-          className={`mt-3 position-relative ${(isLoadMoreHovered && !isLastPage) && "load-more-hovered"}`}
+          className={`mt-3 position-relative ${
+            (isLoadMoreHovered && !isLastPage) && "load-more-hovered"
+          }`}
         >
           <Details
             cityDetails={cityDetails}
@@ -247,23 +277,50 @@ const CityDetails = () => {
         </section>
         <section
           id="trends"
-          className={`mt-3 position-relative ${(isLoadMoreHovered && !isLastPage) && "load-more-hovered"}`}
+          className={`mt-3 position-relative ${
+            (isLoadMoreHovered && !isLastPage) && "load-more-hovered"
+          }`}
         >
-          <CityTrends city={cityDetails} isLoading={isFetching} fetchError={fetchError}/>
+          <CityTrends
+            city={cityDetails}
+            isLoading={isFetching}
+            fetchError={fetchError}
+          />
         </section>
         {/* City insights only available for grouped screenshots */}
         {("cities" in cityDetails) && (
           <section
             id="insights"
-            className={`mt-3 position-relative ${(isLoadMoreHovered && !isLastPage) && "load-more-hovered"}`}
+            className={`mt-3 position-relative ${
+              (isLoadMoreHovered && !isLastPage) && "load-more-hovered"
+            }`}
           >
-            <CityInsights city={cityDetails}/>
+            <CityInsights
+              city={cityDetails}
+              rankItemSlot={(cities, virtualizer) =>
+                virtualizer.getVirtualItems().map((item) => {
+                  const c = cities[item.index];
+                  return (
+                    <div
+                      key={item.index}
+                      ref={virtualizer.measureElement}
+                      data-index={item.index}
+                      style={{ position: "absolute", top: 0, left: 0 }}
+                      className="w-100 accordion-item-wrapper"
+                    >
+                      <ScreenshotRankItem
+                        city={c}
+                        index={item.index}
+                        partOfTotal={c.partOfTotal}
+                      />
+                    </div>
+                  );
+                })}
+            />
           </section>
         )}
       </div>
     </div>
-  )
-
-}
-export default CityDetails
-
+  );
+};
+export default CityDetails;
