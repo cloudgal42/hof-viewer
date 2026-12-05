@@ -20,7 +20,7 @@ import type { City, GroupedCities } from "../../../../types/City.ts";
 import { GalleryImg } from "./GalleryImg.tsx";
 import { Eye, Heart } from "react-bootstrap-icons";
 import { isEmptyObject } from "../../../../utils/isEmptyObject.ts";
-import { fromDecimalTime } from "../../helpers/timeFormat.ts";
+import { fromDecimalTime } from "../../../../utils/timeFormat.ts";
 
 interface GalleryProps {
   city: City | GroupedCities;

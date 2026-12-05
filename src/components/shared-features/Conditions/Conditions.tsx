@@ -9,7 +9,7 @@ export const Conditions = (
   if (isEmptyObject(renderConditions)) return <p>No conditions found.</p>;
   
   return (
-    <div className="mt-3 d-flex align-items-center gap-2">
+    <div className="d-flex align-items-center gap-2">
       {renderConditions["climate.weather"] === "Clear"
         ? renderConditions["light.dayPhase"] ===
         "Night"
