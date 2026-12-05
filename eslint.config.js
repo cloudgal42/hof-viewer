@@ -31,7 +31,7 @@ export default defineConfig([
       "import/resolver": {
         typescript: {
           alwaysTryTypes: true,
-          project: ["./tsconfig.app.json", "./tsconfig.node.json"],
+          project: "./tsconfig.app.json",
         },
       },
     },
