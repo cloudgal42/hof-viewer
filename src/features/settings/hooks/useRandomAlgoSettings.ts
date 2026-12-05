@@ -1,6 +1,6 @@
 import {useLocalStorage} from "usehooks-ts";
-import type {RandomAlgoSettings} from "../types/RandomAlgoSettings.ts";
 import type {Dispatch, SetStateAction} from "react";
+import type { RandomAlgoSettings } from "../../../types/RandomAlgoSettings";
 
 type useRandomAlgoSettingsReturnType = [
   RandomAlgoSettings,

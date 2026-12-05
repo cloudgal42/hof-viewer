@@ -12,12 +12,12 @@ import { BoxArrowUpRight, Eye, Heart, People } from "react-bootstrap-icons";
 import { useTranslation } from "../../../../hooks/useTranslation";
 import { NavLink } from "react-router";
 import Markdown from "react-markdown";
-import { Conditions } from "../../../../components/shared-features/Conditions/Conditions";
 import { isEmptyObject } from "../../../../utils/isEmptyObject";
 // import CityGallery from "../CityGallery/CityGallery";
 import { lazy, Suspense, useContext } from "react";
 
 import PlaceholderImg from "../../../../assets/placeholder.svg";
+import { Conditions } from "../Conditions/Conditions";
 
 const CityGallery = lazy(() => import("../CityGallery/CityGallery"));
 

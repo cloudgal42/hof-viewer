@@ -1,7 +1,7 @@
 import {Fragment} from "react";
 import type {City, GroupedCities} from "../../../../types/City.ts";
 import {CircleFill} from "react-bootstrap-icons";
-import {Conditions} from "../../../../components/shared-features/Conditions/Conditions.tsx";
+import {Conditions} from "../Conditions/Conditions.tsx";
 import {isEmptyObject} from "../../../../utils/isEmptyObject.ts";
 
 import "./RenderSettings.css";
