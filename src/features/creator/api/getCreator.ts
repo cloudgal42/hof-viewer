@@ -7,8 +7,8 @@ import type {
 
 export async function getCreator(creator: string): Promise<CreatorDetails> {
   const [main, stats] = await Promise.all([
-    API.get<Creator>(`/creators/${creator}`),
-    API.get<CreatorStats>(`/creators/${creator}/stats`),
+    API.get<Creator>(`/v1/creators/${creator}`),
+    API.get<CreatorStats>(`/v1/creators/${creator}/stats`),
   ]);
 
   return { ...main, ...stats };

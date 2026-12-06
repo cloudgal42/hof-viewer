@@ -14,7 +14,7 @@ export function getScreenshot(
     favorites: options.favorites.toString(),
     views: options.favorites.toString(),
   };
-  return API.get<City>(`/screenshots/${id}`, o);
+  return API.get<City>(`/v1/screenshots/${id}`, o);
 }
 
 export const useCityDetails = (

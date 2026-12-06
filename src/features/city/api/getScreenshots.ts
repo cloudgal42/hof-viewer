@@ -3,7 +3,7 @@ import { API } from "../../../lib/apiClient";
 import type { City } from "../../../types/City";
 
 export function getScreenshots(creatorId: string): Promise<City[]> {
-	return API.get<City[]>("/screenshots", {creatorId})
+	return API.get<City[]>("/v1/screenshots", {creatorId})
 }
 
 export const useCreatorCities = (creator: string | null) => {

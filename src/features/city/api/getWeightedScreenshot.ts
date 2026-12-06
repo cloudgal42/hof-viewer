@@ -8,7 +8,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 export async function getWeightedScreenshot(
   query: Record<string, string>,
 ): Promise<City> {
-  return API.get<City>(`/screenshots/weighted`, query);
+  return API.get<City>(`/v1/screenshots/weighted`, query);
 }
 
 function getQueryOpts(query: Record<string, string>, page: number) {
