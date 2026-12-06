@@ -17,7 +17,7 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import type { City, GroupedCities } from "../../../types/City.ts";
 import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { useQueryClient } from "@tanstack/react-query";
-import { useCreatorCities } from "../../../features/city/hooks/useCreatorCities.ts";
+
 import { DefaultHelmet } from "../../../components/misc/DefaultHelmet/DefaultHelmet.tsx";
 
 import Chirper from "../../../assets/Chirper.svg";
@@ -29,6 +29,7 @@ import { PlaceholderCreatorCard } from "../../../features/creator/components/Cre
 import { CreatorCard } from "../../../features/creator/components/CreatorCard/CreatorCard.tsx";
 
 import "./Home.css";
+import { useCreatorCities } from "../../../features/city/api/getScreenshots.ts";
 
 const DEFAULT_CITIES_PER_PAGE = 18;
 

@@ -25,8 +25,8 @@ import { useTranslation } from "../../../hooks/useTranslation.ts";
 
 import "../../../features/city/components/CityGallery/CityGallery.scss";
 import "./CityDetails.css";
-import { useCityDetails } from "../../../features/city/hooks/useCityDetails.ts";
 import { ScreenshotRankItem } from "../../../features/city/components/ScreenshotRankItem/ScreenshotRankItem.tsx";
+import { useCityDetails } from "../../../features/city/api/getScreenshot.ts";
 
 const CityGallery = lazy(() =>
   import("../../../features/city/components/CityGallery/CityGallery.tsx")

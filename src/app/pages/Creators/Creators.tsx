@@ -7,11 +7,12 @@ import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorSc
 import { useCreator } from "../../../features/creator/hooks/useCreator.ts";
 import { DefaultHelmet } from "../../../components/misc/DefaultHelmet/DefaultHelmet.tsx";
 import Chirper from "../../../assets/Chirper.svg";
-import { useCreatorCities } from "../../../features/city/hooks/useCreatorCities.ts";
+
 import { CreatorInsights } from "../../../features/statistics/components/CreatorInsights/CreatorInsights.tsx";
 import { PlaceholderInsights } from "../../../features/statistics/components/CreatorInsights/PlaceholderInsights.tsx";
-import {CreatorTrends} from "../../../features/statistics/components/CreatorTrends/CreatorTrends.tsx";
-import {useGroupedCities} from "../../../hooks/useGroupedCities.ts";
+import { CreatorTrends } from "../../../features/statistics/components/CreatorTrends/CreatorTrends.tsx";
+import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
+import { useCreatorCities } from "../../../features/city/api/getScreenshots.ts";
 
 const Creators = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -20,8 +21,8 @@ const Creators = () => {
   // const [creatorDetails, setCreatorDetails] = useState<CreatorDetails | null>();
   // const [isCreatorLoading, setIsCreatorLoading] = useState<boolean>(false);
   const creator = searchParams.get("creator") || "";
-  
-  const {groupCities} = useGroupedCities(creator);
+
+  const { groupCities } = useGroupedCities(creator);
 
   const { error, data, isFetching } = useCreator(creator);
   const {
@@ -91,16 +92,17 @@ const Creators = () => {
   } else if (creatorCities && creatorCities.length > 0) {
     insightsContent = <CreatorInsights cities={groupCities(creatorCities)} />;
   }
-  
+
   let creatorTrendsContent;
-  
+
   if (creatorDetails) {
-    creatorTrendsContent =
+    creatorTrendsContent = (
       <CreatorTrends
         creator={creatorDetails}
         isLoading={isFetching}
         fetchError={error}
       />
+    );
   }
 
   return (
