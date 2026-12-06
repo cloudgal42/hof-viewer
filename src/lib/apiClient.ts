@@ -16,7 +16,7 @@ class ApiClient {
     headers?: object,
   ) {
     const queryStr = query ? new URLSearchParams(query).toString() : "";
-    const res = await fetch(`${this.baseUrl}/${endpoint}${queryStr}`, {
+    const res = await fetch(`${this.baseUrl}${endpoint}?${queryStr}`, {
       method,
       headers: {
         ...headers,
@@ -44,4 +44,4 @@ class ApiClient {
   }
 }
 
-export const API = new ApiClient(import.meta.env.BASE_URL);
+export const API = new ApiClient(import.meta.env.VITE_HOF_SERVER);
