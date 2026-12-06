@@ -1,7 +1,8 @@
 import { Placeholder, Popover } from "react-bootstrap";
 import { ArrowUpRight, Eye, Heart, Images } from "react-bootstrap-icons";
-import { useCreator } from "../../hooks/useCreator.ts";
+
 import type { Creator } from "../../../../types/Creator.ts";
+import { useCreator } from "../../api/getCreator.ts";
 
 export const CreatorPreviewPopoverBody = (
   { creator, creatorName, showLinks }: {

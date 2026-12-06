@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { API } from "../../../lib/apiClient";
 import type {
   Creator,
@@ -12,4 +13,15 @@ export async function getCreator(creator: string): Promise<CreatorDetails> {
   ]);
 
   return { ...main, ...stats };
+}
+
+export const useCreator = (creator: string | null, enabled: boolean = true) => {
+  return useQuery<CreatorDetails | undefined>({
+    queryKey: ["creator", creator],
+    queryFn: async () => creator ? getCreator(creator) : undefined,
+    staleTime: 30 * 60 * 1000,
+    refetchOnWindowFocus: false,
+    retry: false,
+    enabled: enabled && Boolean(creator),
+  });
 }

@@ -4,7 +4,7 @@ import { PlaceholderCreatorCard } from "../../../features/creator/components/Cre
 import { NavLink, useSearchParams } from "react-router";
 import { handleSetSearchParams } from "../../../utils/searchParamHandlers.ts";
 import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
-import { useCreator } from "../../../features/creator/hooks/useCreator.ts";
+
 import { DefaultHelmet } from "../../../components/misc/DefaultHelmet/DefaultHelmet.tsx";
 import Chirper from "../../../assets/Chirper.svg";
 
@@ -13,6 +13,7 @@ import { PlaceholderInsights } from "../../../features/statistics/components/Cre
 import { CreatorTrends } from "../../../features/statistics/components/CreatorTrends/CreatorTrends.tsx";
 import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
 import { useCreatorCities } from "../../../features/city/api/getScreenshots.ts";
+import { useCreator } from "../../../features/creator/api/getCreator.ts";
 
 const Creators = () => {
   const [searchParams, setSearchParams] = useSearchParams();

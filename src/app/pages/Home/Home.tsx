@@ -24,12 +24,13 @@ import Chirper from "../../../assets/Chirper.svg";
 
 import Fuse from "fuse.js";
 import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
-import { useCreator } from "../../../features/creator/hooks/useCreator.ts";
+
 import { PlaceholderCreatorCard } from "../../../features/creator/components/CreatorCard/PlaceholderCreatorCard.tsx";
 import { CreatorCard } from "../../../features/creator/components/CreatorCard/CreatorCard.tsx";
 
 import "./Home.css";
 import { useCreatorCities } from "../../../features/city/api/getScreenshots.ts";
+import { useCreator } from "../../../features/creator/api/getCreator.ts";
 
 const DEFAULT_CITIES_PER_PAGE = 18;
 
