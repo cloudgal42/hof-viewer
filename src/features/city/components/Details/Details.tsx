@@ -1,7 +1,9 @@
-import type {City, GroupedCities, ScreenshotRank} from "../../../../types/City.ts";
+import type {
+  City,
+  GroupedCities,
+  ScreenshotRank,
+} from "../../../../types/City.ts";
 import { Card, OverlayTrigger, Tooltip } from "react-bootstrap";
-import { PlaceholderFeatModCard } from "../FeatModCard/PlaceholderFeatModCard.tsx";
-import { FeatModCard } from "../FeatModCard/FeatModCard.tsx";
 import {
   BoxArrowUpRight,
   Eye,
@@ -9,11 +11,11 @@ import {
   Person,
   Trophy,
 } from "react-bootstrap-icons";
-import { ModList } from "../Playset/ModList.tsx";
 import { RenderSettings } from "../RenderSettings/RenderSettings.tsx";
 import Markdown from "react-markdown";
-import {ScreenshotRankBadge} from "../ScreenshotRankBadge/ScreenshotRankBadge.tsx";
-import {getRankColor} from "../../helpers/rankColor.ts";
+import { ScreenshotRankBadge } from "../ScreenshotRankBadge/ScreenshotRankBadge.tsx";
+import { getRankColor } from "../../helpers/rankColor.ts";
+import type { ReactNode } from "react";
 
 const cityMilestones = [
   "Tiny Village",
@@ -48,10 +50,10 @@ function rankTopPercent(rank: ScreenshotRank) {
 }
 
 export const Details = (
-  { cityDetails, isFetching, error, hideRank }: {
+  { cityDetails, hideRank, featModSlot, children }: {
     cityDetails: City | GroupedCities;
-    isFetching: boolean;
-    error: Error | null;
+    featModSlot: ReactNode;
+    children: ReactNode;
     hideRank?: boolean;
   },
 ) => {
@@ -66,8 +68,12 @@ export const Details = (
             <div className="d-flex align-items-center gap-2">
               <ScreenshotRankBadge rank={cityDetails.rank} size={36} />
               <div>
-                <p className="fw-bold mb-0" style={{color: getRankColor(cityDetails.rank)}}>
-                  {cityDetails.rank.charAt(0).toUpperCase() + cityDetails.rank.slice(1, cityDetails.rank.length)}
+                <p
+                  className="fw-bold mb-0"
+                  style={{ color: getRankColor(cityDetails.rank) }}
+                >
+                  {cityDetails.rank.charAt(0).toUpperCase() +
+                    cityDetails.rank.slice(1, cityDetails.rank.length)}
                 </p>
                 <small className="mb-0 text-secondary-emphasis">
                   {rankTopPercent(cityDetails.rank)} of ranked screenshots.{" "}
@@ -76,24 +82,10 @@ export const Details = (
             </div>
           </section>
         )}
-        {cityDetails.showcasedModId && (
-          <section className="mb-3">
-            <h3>
-              <Card.Title>Showcased Asset/Map</Card.Title>
-            </h3>
-            {isFetching && !cityDetails.showcasedMod
-              ? <PlaceholderFeatModCard />
-              : cityDetails.showcasedMod && (
-                <FeatModCard
-                  fetchError={error}
-                  showcasedMod={cityDetails.showcasedMod}
-                />
-              )}
-            {/*<a href={`https://mods.paradoxplaza.com/mods/${city.showcasedModId}/Windows`} target="_blank">*/}
-            {/*  {city.showcasedModId}*/}
-            {/*</a>*/}
-          </section>
-        )}
+        {featModSlot}
+        {/*<a href={`https://mods.paradoxplaza.com/mods/${city.showcasedModId}/Windows`} target="_blank">*/}
+        {/*  {city.showcasedModId}*/}
+        {/*</a>*/}
         <section className="mb-3">
           <h3>
             <Card.Title>Stats</Card.Title>
@@ -170,7 +162,7 @@ export const Details = (
           <h3>
             <Card.Title>Playset</Card.Title>
           </h3>
-          <ModList city={cityDetails} />
+          {children}
         </section>
         {/* Avoid displaying render settings for grouped cities */}
         {!Array.isArray(cityDetails?.imageUrlFHD) && (

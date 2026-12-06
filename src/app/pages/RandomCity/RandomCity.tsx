@@ -14,7 +14,7 @@ import {
 import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { PlaceholderDetails } from "../../../features/city/components/Details/PlaceholderDetails.tsx";
 import PlaceholderImg from "../../../assets/placeholder.svg";
-import { Details } from "../../../features/city/components/Details/Details.tsx";
+
 import CityGallery from "../../../features/city/components/CityGallery/CityGallery.tsx";
 import { CreatorPreviewTrigger } from "../../../features/creator/components/CreatorPreview/CreatorPreviewTrigger.tsx";
 import {
@@ -30,6 +30,7 @@ import { useUnmount } from "usehooks-ts";
 
 import { useRandomAlgoSettings } from "../../../features/settings/hooks/useRandomAlgoSettings.ts";
 import { useRandomCity } from "../../../features/city/api/getWeightedScreenshot.ts";
+import { CombinedDetails } from "../../layouts/CombinedDetails.tsx";
 
 const RandomCity = () => {
   const { dynamicCityName, creatorName } = useTranslation();
@@ -204,7 +205,7 @@ const RandomCity = () => {
           id="details"
           className={`mt-3 position-relative`}
         >
-          <Details
+          <CombinedDetails
             key={data.id}
             cityDetails={data}
             error={error}

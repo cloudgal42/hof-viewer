@@ -12,7 +12,7 @@ import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorSc
 import { CityInsights } from "../../../features/statistics/components/CityInsights/CityInsights.tsx";
 
 import { AdaptiveHeader } from "../../../components/navigation/AdaptiveHeader/AdaptiveHeader.tsx";
-import { Details } from "../../../features/city/components/Details/Details.tsx";
+
 import { BackButton } from "../../../components/buttons/BackButton/BackButton.tsx";
 import { CreatorPreviewTrigger } from "../../../features/creator/components/CreatorPreview/CreatorPreviewTrigger.tsx";
 import { PlaceholderDetailsHeader } from "../../../features/city/components/Details/PlaceholderDetailsHeader.tsx";
@@ -27,6 +27,7 @@ import "../../../features/city/components/CityGallery/CityGallery.scss";
 import "./CityDetails.css";
 import { ScreenshotRankItem } from "../../../features/city/components/ScreenshotRankItem/ScreenshotRankItem.tsx";
 import { useCityDetails } from "../../../features/city/api/getScreenshot.ts";
+import { CombinedDetails } from "../../layouts/CombinedDetails.tsx";
 
 const CityGallery = lazy(() =>
   import("../../../features/city/components/CityGallery/CityGallery.tsx")
@@ -268,7 +269,7 @@ const CityDetails = () => {
             (isLoadMoreHovered && !isLastPage) && "load-more-hovered"
           }`}
         >
-          <Details
+          <CombinedDetails
             cityDetails={cityDetails}
             error={fetchError}
             isFetching={isFetching}

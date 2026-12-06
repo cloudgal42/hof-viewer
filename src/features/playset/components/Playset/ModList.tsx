@@ -20,8 +20,8 @@ import type { City, GroupedCities } from "../../../../types/City.ts";
 import type { Mod } from "../../../../types/Mod.ts";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
-import { assetCategoryMatches } from "../../helpers/pdxModsCategoryMatch.ts";
-import { useCityPlayset } from "../../hooks/useCityPlayset.ts";
+import { assetCategoryMatches } from "../../../city/helpers/pdxModsCategoryMatch.ts";
+import { useCityPlayset } from "../../../city/hooks/useCityPlayset.ts";
 
 interface ModTypes {
   mod: boolean;
