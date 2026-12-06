@@ -15,7 +15,7 @@ export interface Creator {
   socials: SocialPlatform[];
 }
 
-export interface CreatorDetails extends Creator {
+export interface CreatorStats {
   // Stats (stats starting with all will not be used)
   allCreatorsCount: number;
   allScreenshotsCount: number;
@@ -25,3 +25,5 @@ export interface CreatorDetails extends Creator {
   uniqueViewsCount: number;
   favoritesCount: number;
 }
+
+export type CreatorDetails = Creator & CreatorStats;
