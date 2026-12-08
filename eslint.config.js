@@ -77,6 +77,12 @@ export default defineConfig([
               message: "Cross-feature imports are not allowed.",
             },
             {
+              target: "./src/features/playset",
+              from: "./src/features",
+              except: ["./playset"],
+              message: "Cross-feature imports are not allowed.",
+            },
+            {
               target: ["./src/app", "./src/features"],
               from: "./src/utils/GroupCities.ts",
               message:
