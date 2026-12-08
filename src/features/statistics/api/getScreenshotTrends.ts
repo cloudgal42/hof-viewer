@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { API } from "../../../lib/apiClient";
 import type { City, GroupedCities } from "../../../types/City";
-import type { HofTrendsRes, GroupPeriod } from "../types/TrendsData";
+import type { GroupPeriod, HofTrendsRes } from "../types/TrendsData";
 
 import { toTrendsData } from "../helpers/toTrendsData";
 import { formatDateLabels } from "../helpers/trendFormat";
@@ -38,12 +38,7 @@ export const useCityTrends = (
   >({
     queryKey: ["cityTrends", screenshotIds.toString() + groupPeriod],
     queryFn: async () => getScreenshotsTrends(screenshotIds, groupPeriod),
-    select: (res) => ({
-      labels: res.buckets,
-      viewsData: res.series[0].views,
-      uniqueViewsData: res.series[0].uniqueViews,
-      favoritesData: res.series[0].favorites,
-    }),
+    select: toTrendsData,
     enabled,
     staleTime: 1000 * 60 * 30,
     refetchOnWindowFocus: false,

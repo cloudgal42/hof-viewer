@@ -1,17 +1,10 @@
-export function toTrendsData(
-  buckets: string[],
-  values: number[],
-) {
-  return buckets.map((bucket, i) => {
-    const startEpoch = new Date(`${bucket} 00:00:00`).getTime();
-    const endEpoch = buckets[i + 1]
-      ? new Date(`${buckets[i + 1]} 00:00:00`).getTime() - 1
-      : new Date().getTime();
+import type { HofTrendsRes } from "../types/TrendsData";
 
-    return {
-      startEpoch,
-      endEpoch,
-      count: values[i],
-    };
-  });
+export function toTrendsData(data: HofTrendsRes) {
+  return {
+    labels: data.buckets,
+    viewsData: data.series[0].views,
+    uniqueViewsData: data.series[0].uniqueViews,
+    favoritesData: data.series[0].favorites,
+  };
 }
