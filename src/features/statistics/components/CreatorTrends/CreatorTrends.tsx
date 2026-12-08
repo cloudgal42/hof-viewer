@@ -1,4 +1,4 @@
-import { useCreatorTrends } from "../../hooks/useCreatorTrends.ts";
+import { useLegacyCreatorTrends } from "../../hooks/useCreatorTrends.ts";
 import { Alert, Button, Card, Spinner } from "react-bootstrap";
 import { TrendTypeToggle } from "../CityTrends/TrendTypeToggle.tsx";
 import { GroupBySelect } from "../CityTrends/GroupBySelect.tsx";
@@ -51,7 +51,7 @@ export const CreatorTrends = (
     error,
     requireManualFetch,
     progress,
-  } = useCreatorTrends({
+  } = useLegacyCreatorTrends({
     creator,
     groupPeriod,
     enabled: isIntersecting,

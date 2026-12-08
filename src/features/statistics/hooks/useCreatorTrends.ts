@@ -6,7 +6,10 @@ import { combineAllCities } from "../helpers/combineAllCities.ts";
 import type { ActiveTrends } from "../types/ActiveTrends.ts";
 import type { CreatorDetails } from "../../../types/Creator.ts";
 
-export const useCreatorTrends = (
+/**
+	* @deprecated Use useCreatorTrends from /api instead
+	*/
+export const useLegacyCreatorTrends = (
   { creator, groupPeriod, enabled, activeTrends }: {
     creator: CreatorDetails;
     groupPeriod: GroupPeriod;
