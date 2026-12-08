@@ -73,18 +73,14 @@ export const TrendsChart = (
     [context],
   );
 
-  const labels = trendsData.favoritesData
-    ? Object.keys(trendsData.favoritesData)
-    : [];
+  const labels = trendsData.labels;
 
   const convertedData = {
-    viewsData: trendsData.viewsData ? Object.values(trendsData.viewsData) : [],
+    viewsData: trendsData.viewsData ? trendsData.viewsData : [],
     uniqueViewsData: trendsData.uniqueViewsData
-      ? Object.values(trendsData.uniqueViewsData)
+      ? trendsData.uniqueViewsData
       : [],
-    favoritesData: trendsData.favoritesData
-      ? Object.values(trendsData.favoritesData)
-      : [],
+    favoritesData: trendsData.favoritesData ? trendsData.favoritesData : [],
   };
 
   const trendsDataForChart = {
@@ -140,6 +136,9 @@ export const TrendsChart = (
   const actualZoomStart = (zoomStart / 100) * labelCount;
   const actualZoomEnd = (zoomEnd / 100) * labelCount;
 
+  // TODO: Place annotation processing within a worker to solve performance issues
+  
+	// console.time("Init config and create annotations took");
   const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor, {
     min: actualZoomStart,
     max: actualZoomEnd,
@@ -177,7 +176,7 @@ export const TrendsChart = (
       })
       : {},
   });
-
+  // console.timeEnd("Init config and create annotations took");
   const clampAmount = 1;
 
   function onZoom() {

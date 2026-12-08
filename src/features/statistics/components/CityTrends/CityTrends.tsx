@@ -4,7 +4,7 @@ import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/Erro
 import { useIntersectionObserver } from "usehooks-ts";
 
 import "../../css/TrendsChart.css";
-import { useCityTrends } from "../../hooks/useCityTrends.ts";
+import { useLegacyCityTrends } from "../../hooks/useCityTrends.ts";
 import { TrendTypeToggle } from "./TrendTypeToggle.tsx";
 import { GroupBySelect } from "./GroupBySelect.tsx";
 import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
@@ -12,6 +12,7 @@ import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
 import { formatActiveTrends } from "../../helpers/trendFormat.ts";
 import { useTheme } from "../../../../hooks/useTheme.ts";
 import { TrendsChart } from "../TrendsChart/TrendsChart.tsx";
+import { useCityTrends } from "../../api/getScreenshotTrends.ts";
 
 interface CityTrendsProps {
   city: City | GroupedCities;
@@ -42,23 +43,40 @@ export const CityTrends = (
     freezeOnceVisible: true,
   });
 
+  // const {
+  //   error,
+  //   workerError,
+  //   trendsData,
+  //   isFetching,
+  //   progress,
+  //   isProcessing,
+  //   isTrendsStale,
+  //   refetch,
+  //   requireManualFetch,
+  // } = useLegacyCityTrends({
+  //   enabled: isIntersecting,
+  //   groupPeriod,
+  //   activeTrends,
+  //   creator: city.creator.creatorName,
+  //   city,
+  // });
+
   const {
     error,
-    workerError,
-    trendsData,
+		trendsData,
     isFetching,
-    progress,
-    isProcessing,
-    isTrendsStale,
     refetch,
-    requireManualFetch,
   } = useCityTrends({
     enabled: isIntersecting,
     groupPeriod,
-    activeTrends,
     creator: city.creator.creatorName,
     city,
   });
+
+	const requireManualFetch = false;
+	const isProcessing = false;
+	const workerError = null;
+	const progress = 100;
 
   let trendsBody;
 
@@ -137,7 +155,6 @@ export const CityTrends = (
   } else {
     trendsBody = (
       <TrendsChart
-        isTrendsStale={isTrendsStale}
         requireLoadingStatus={requireLoadingStatus}
         refetch={refetch}
         isProcessing={isProcessing}

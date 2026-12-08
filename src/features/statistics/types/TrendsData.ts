@@ -6,10 +6,11 @@ export interface TrendsEntry {
   endEpoch: number;
 }
 
-export interface TrendsData {
+export interface TrendsData_Legacy {
   [key: string]: TrendsEntry;
 }
 
+// TODO: Remove "halfyear" from options
 export type GroupPeriod = "day" | "week" | "month" | "halfyear" | "year";
 
 export interface WorkerParams {
@@ -29,5 +30,26 @@ export type WorkerMsg = {
   payload: { progressPercentage: number };
 } | {
   type: "calculationCompleted";
-  payload: TrendsData;
+  payload: TrendsData_Legacy;
 };
+
+interface SeriesCityData {
+	name: string;
+	creator: string;
+	screenshots: string[];
+}
+
+export interface TrendsSeries {
+	city?: SeriesCityData;
+	views: number[];
+	uniqueViews: number[];
+	favorites: number[];
+}
+
+export interface CityTrendsRes {
+	asOf: string;
+	timezone: string;
+	bucket: GroupPeriod;
+	buckets: string[];
+	series: TrendsSeries[]
+}

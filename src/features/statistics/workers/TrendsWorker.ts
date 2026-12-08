@@ -2,7 +2,7 @@ import type { Views } from "../../../types/City.ts";
 import { formatDatesLabel } from "../helpers/trendFormat.ts";
 import type {
   GroupPeriod,
-  TrendsData,
+  TrendsData_Legacy,
   TrendsWorkerInput,
   WorkerMsg,
   WorkerParams,
@@ -113,7 +113,7 @@ function groupData(
   data: TrendsWorkerInput,
   period: GroupPeriod,
   type: string,
-): TrendsData {
+): TrendsData_Legacy {
   // 1. Get the current date and the date posted in ms since the UNIX epoch
   const currDate = new Date();
   const datePosted = new Date(data.createdAt);

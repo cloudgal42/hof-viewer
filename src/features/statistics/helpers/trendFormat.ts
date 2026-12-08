@@ -42,6 +42,10 @@ export function formatDatesLabel(start: Date, period: GroupPeriod) {
   return `${start.toLocaleString(navigator.language, options)}`;
 }
 
+export function formatDateLabels(timestamps: string[], period: GroupPeriod) {
+	return timestamps.map(t => formatDatesLabel(new Date(t), period));
+}
+
 // export function formatChartLabels(entries: TrendsData | null, period: number) {
 //   if (!entries) return [""];
 //

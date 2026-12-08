@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type {
   GroupPeriod,
-  TrendsData,
+  TrendsData_Legacy,
   TrendsWorkerInput,
   WorkerMsg,
   WorkerParams,
@@ -20,7 +20,7 @@ export const useTrendsWorker = (
     enabled: boolean;
   },
 ) => {
-  const [groupedCounts, setGroupedCounts] = useState<TrendsData | null>(null);
+  const [groupedCounts, setGroupedCounts] = useState<TrendsData_Legacy | null>(null);
 
   const [error, setError] = useState<Error | null>(null);
   const [progress, setProgress] = useState<number>(0);

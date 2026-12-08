@@ -5,7 +5,10 @@ import type { GroupPeriod, TrendsWorkerInput } from "../types/TrendsData.ts";
 import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
 import type { ActiveTrends } from "../types/ActiveTrends.ts";
 
-export const useCityTrends = (
+/**
+	* @deprecated Use the new useCityTrends hook instead, which will perform better than this implementation
+	*/
+export const useLegacyCityTrends = (
   { creator, city, groupPeriod, enabled, activeTrends }: {
     creator: string;
     city: City | GroupedCities;
