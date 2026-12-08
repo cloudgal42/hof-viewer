@@ -49,7 +49,7 @@ export interface TrendsSeries {
 	favorites: number[];
 }
 
-export interface CityTrendsRes {
+export interface HofTrendsRes {
 	asOf: string;
 	timezone: string;
 	bucket: GroupPeriod;

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { API } from "../../../lib/apiClient";
 import type { City, GroupedCities } from "../../../types/City";
-import type { CityTrendsRes, GroupPeriod } from "../types/TrendsData";
+import type { HofTrendsRes, GroupPeriod } from "../types/TrendsData";
 
 import { toTrendsData } from "../helpers/toTrendsData";
 import { formatDateLabels } from "../helpers/trendFormat";
@@ -12,8 +12,8 @@ import type { TrendsHookData } from "../types/TrendsHookData";
 export async function getScreenshotsTrends(
   screenshotIds: string[],
   groupPeriod: GroupPeriod,
-): Promise<CityTrendsRes> {
-  return API.get<CityTrendsRes>("/stats/v1/series", {
+): Promise<HofTrendsRes> {
+  return API.get<HofTrendsRes>("/stats/v1/series", {
     screenshots: screenshotIds.toString(),
     bucket: groupPeriod,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
@@ -32,7 +32,7 @@ export const useCityTrends = (
     ? city.cities.map((c) => c.id)
     : [city.id];
   const { data, error, isFetching, refetch } = useQuery<
-    CityTrendsRes,
+    HofTrendsRes,
     FetchError,
     TrendsHookData
   >({
