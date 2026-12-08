@@ -6,6 +6,8 @@ import type { CityTrendsRes, GroupPeriod } from "../types/TrendsData";
 import { toTrendsData } from "../helpers/toTrendsData";
 import { formatDateLabels } from "../helpers/trendFormat";
 import { useMemo } from "react";
+import type { FetchError } from "../../../types/FetchError";
+import type { TrendsHookData } from "../types/TrendsHookData";
 
 export async function getScreenshotsTrends(
   screenshotIds: string[],
@@ -29,46 +31,32 @@ export const useCityTrends = (
   const screenshotIds = "cities" in city
     ? city.cities.map((c) => c.id)
     : [city.id];
-  const { data, error, isFetching, refetch } = useQuery<CityTrendsRes>({
+  const { data, error, isFetching, refetch } = useQuery<
+    CityTrendsRes,
+    FetchError,
+    TrendsHookData
+  >({
     queryKey: ["cityTrends", screenshotIds.toString() + groupPeriod],
     queryFn: async () => getScreenshotsTrends(screenshotIds, groupPeriod),
+    select: (res) => ({
+      labels: res.buckets,
+      viewsData: res.series[0].views,
+      uniqueViewsData: res.series[0].uniqueViews,
+      favoritesData: res.series[0].favorites,
+    }),
     enabled,
     staleTime: 1000 * 60 * 30,
-		refetchOnWindowFocus: false,
+    refetchOnWindowFocus: false,
     retry: false,
   });
 
-	// TODO: Offload this to a separate worker
-  const trendsData = useMemo(() => {
-    if (!data) {
-      return {
-        labels: [],
-        viewsData: [],
-        uniqueViewsData: [],
-        favoritesData: [],
-      };
-    }
-    console.time("Transforming trends data to include start/end epoch took");
-    const d = {
-      labels: formatDateLabels(data.buckets, groupPeriod),
-      viewsData: toTrendsData(data.buckets, data.series[0].views),
-      uniqueViewsData: toTrendsData(
-        data.buckets,
-        data.series[0].uniqueViews,
-      ),
-      favoritesData: toTrendsData(
-        data.buckets,
-        data.series[0].favorites,
-      ),
-    };
-    console.timeEnd(
-      "Transforming trends data to include start/end epoch took",
-    );
-    return d;
-  }, [data, groupPeriod]);
-
   return {
-    trendsData,
+    trendsData: data ?? {
+      labels: [],
+      viewsData: [],
+      uniqueViewsData: [],
+      favoritesData: [],
+    },
     error,
     isFetching,
     refetch,

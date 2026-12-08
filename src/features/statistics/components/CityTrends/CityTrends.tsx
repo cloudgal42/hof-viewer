@@ -161,6 +161,7 @@ export const CityTrends = (
         progress={progress}
         trendsData={trendsData}
         activeTrends={activeTrends}
+				groupPeriod={groupPeriod}
         chartName={chartName}
         cityTimestamps={cityTimestamps}
       />

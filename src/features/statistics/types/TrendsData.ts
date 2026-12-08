@@ -1,5 +1,8 @@
 import type { Favorites, Views } from "../../../types/City.ts";
 
+/**
+	* @deprecated No longer used on new TrendsHookData
+	*/
 export interface TrendsEntry {
   count: number;
   startEpoch: number;

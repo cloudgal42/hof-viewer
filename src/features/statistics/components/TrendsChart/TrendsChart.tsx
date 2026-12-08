@@ -28,6 +28,8 @@ import {
 import { useDebounceCallback } from "usehooks-ts";
 import type { ActiveTrends } from "../../types/ActiveTrends";
 import type { TrendsHookData } from "../../types/TrendsHookData";
+import { formatDateLabels } from "../../helpers/trendFormat";
+import type { GroupPeriod } from "../../types/TrendsData";
 
 ChartJS.register(
   CategoryScale,
@@ -51,6 +53,7 @@ export const TrendsChart = (
     trendsData,
     activeTrends,
     chartName,
+    groupPeriod,
     cityTimestamps,
   }: {
     isTrendsStale?: boolean;
@@ -60,6 +63,7 @@ export const TrendsChart = (
     progress: number;
     trendsData: TrendsHookData;
     activeTrends: ActiveTrends;
+    groupPeriod: GroupPeriod;
     chartName: string;
     cityTimestamps?: string[];
   },
@@ -73,23 +77,15 @@ export const TrendsChart = (
     [context],
   );
 
-  const labels = trendsData.labels;
-
-  const convertedData = {
-    viewsData: trendsData.viewsData ? trendsData.viewsData : [],
-    uniqueViewsData: trendsData.uniqueViewsData
-      ? trendsData.uniqueViewsData
-      : [],
-    favoritesData: trendsData.favoritesData ? trendsData.favoritesData : [],
-  };
+  const buckets = trendsData.labels;
 
   const trendsDataForChart = {
-    labels,
+    labels: formatDateLabels(buckets, groupPeriod),
     datasets: [
       ...(activeTrends["views"]
         ? [{
           label: "Views",
-          data: convertedData.viewsData.map((e, i) => ({ x: i, y: e.count })),
+          data: trendsData.viewsData.map((e, i) => ({ x: i, y: e })),
           backgroundColor: "rgba(53, 162, 235, 0.25)",
           borderColor: "rgba(53, 162, 235, 0.5)",
           borderWidth: 2,
@@ -98,10 +94,7 @@ export const TrendsChart = (
       ...(activeTrends["uniqueViews"]
         ? [{
           label: "Unique Views",
-          data: convertedData.uniqueViewsData.map((e, i) => ({
-            x: i,
-            y: e.count,
-          })),
+          data: trendsData.uniqueViewsData.map((e, i) => ({ x: i, y: e })),
           backgroundColor: "rgba(192, 121, 231, 0.25)",
           borderColor: "rgba(192, 121, 231, 0.5)",
           borderWidth: 2,
@@ -110,10 +103,7 @@ export const TrendsChart = (
       ...(activeTrends["favorites"]
         ? [{
           label: "Favorites",
-          data: convertedData.favoritesData.map((e, i) => ({
-            x: i,
-            y: e.count,
-          })),
+          data: trendsData.favoritesData.map((e, i) => ({ x: i, y: e })),
           backgroundColor: "rgba(255, 99, 132, 0.25)",
           borderColor: "rgba(255, 99, 132, 0.5)",
           borderWidth: 2,
@@ -137,18 +127,24 @@ export const TrendsChart = (
   const actualZoomEnd = (zoomEnd / 100) * labelCount;
 
   // TODO: Place annotation processing within a worker to solve performance issues
-  
-	// console.time("Init config and create annotations took");
   const options = CONFIG.trendsChartOptions(chartName, fontColor, gridColor, {
     min: actualZoomStart,
     max: actualZoomEnd,
   }, {
     annotations: cityTimestamps && enableAnnotations && !isZooming
-      ? convertedData.favoritesData.flatMap((entry, i) => {
+      ? buckets.flatMap((bucket, i, bucketArr) => {
+        const start = new Date(bucket);
+        start.setHours(0, 0, 0, 0);
+
+        const endEpoch = bucketArr[i + 1]
+          ? new Date(bucketArr[i + 1]).getTime()
+          : new Date().getTime();
+
         const amount = cityTimestamps.filter((t) => {
-          const timestamp = new Date(t);
-          return timestamp >= new Date(entry.startEpoch) &&
-            timestamp < new Date(entry.endEpoch);
+          const timestampEpoch = new Date(t).getTime();
+
+          return timestampEpoch >= start.getTime() &&
+            timestampEpoch < endEpoch;
         }).length;
 
         if (!amount) return [];
@@ -176,7 +172,6 @@ export const TrendsChart = (
       })
       : {},
   });
-  // console.timeEnd("Init config and create annotations took");
   const clampAmount = 1;
 
   function onZoom() {
