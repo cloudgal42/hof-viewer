@@ -1,4 +1,3 @@
-import { useLegacyCreatorTrends } from "../../hooks/useCreatorTrends.ts";
 import { Alert, Button, Card, Spinner } from "react-bootstrap";
 import { TrendTypeToggle } from "../CityTrends/TrendTypeToggle.tsx";
 import { GroupBySelect } from "../CityTrends/GroupBySelect.tsx";
@@ -13,14 +12,17 @@ import { formatActiveTrends } from "../../helpers/trendFormat.ts";
 import "../../css/TrendsChart.css";
 import { useTheme } from "../../../../hooks/useTheme.ts";
 import { TrendsChart } from "../TrendsChart/TrendsChart.tsx";
+import { useCreatorTrends } from "../../api/getCreatorTrends.ts";
+import type { City } from "../../../../types/City.ts";
 
 const DAYS_IN_MILLISECONDS = 86400000;
 
 export const CreatorTrends = (
-  { creator, isLoading, fetchError }: {
+  { creator, isLoading, fetchError, creatorCities }: {
     creator: CreatorDetails;
     isLoading: boolean;
     fetchError: Error | null;
+    creatorCities: City[];
   },
 ) => {
   const createdAtEpoch = creator?.createdAt
@@ -42,20 +44,14 @@ export const CreatorTrends = (
     useTrendsOptions(currEpoch, createdAtEpoch);
 
   const {
-    data,
     refetch,
     trendsData,
     isFetching,
-    isProcessing,
-		isTrendsStale,
     error,
-    requireManualFetch,
-    progress,
-  } = useLegacyCreatorTrends({
+  } = useCreatorTrends({
     creator,
     groupPeriod,
     enabled: isIntersecting,
-    activeTrends,
   });
 
   let trendsBody;
@@ -64,8 +60,14 @@ export const CreatorTrends = (
     groupPeriod === "halfyear" ? "6 months" : groupPeriod
   }`;
 
-  const cityTimestamps = data ? data.cities.map((c) => c.createdAt) : undefined;
-  const requireLoadingStatus = isLoading || isFetching || isProcessing;
+  const requireManualFetch = false;
+  const isProcessing = false;
+  const progress = 100;
+
+  const cityTimestamps = creatorCities
+    ? creatorCities.map((c) => c.createdAt)
+    : undefined;
+  const requireLoadingStatus = isLoading || isFetching;
 
   if (requireManualFetch) {
     trendsBody = (
@@ -130,7 +132,7 @@ export const CreatorTrends = (
         activeTrends={activeTrends}
         chartName={chartName}
         cityTimestamps={cityTimestamps}
-				isTrendsStale={isTrendsStale}
+        groupPeriod={groupPeriod}
       />
     );
   }

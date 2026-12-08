@@ -96,12 +96,13 @@ const Creators = () => {
 
   let creatorTrendsContent;
 
-  if (creatorDetails) {
+  if (creatorDetails && creatorCities) {
     creatorTrendsContent = (
       <CreatorTrends
         creator={creatorDetails}
         isLoading={isFetching}
         fetchError={error}
+				creatorCities={creatorCities}
       />
     );
   }
