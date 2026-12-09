@@ -4,8 +4,6 @@ import type { City, GroupedCities } from "../../../types/City";
 import type { GroupPeriod, HofTrendsRes } from "../types/TrendsData";
 
 import { toTrendsData } from "../helpers/toTrendsData";
-import { formatDateLabels } from "../helpers/trendFormat";
-import { useMemo } from "react";
 import type { FetchError } from "../../../types/FetchError";
 import type { TrendsHookData } from "../types/TrendsHookData";
 

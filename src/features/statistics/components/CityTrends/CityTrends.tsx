@@ -4,7 +4,6 @@ import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/Erro
 import { useIntersectionObserver } from "usehooks-ts";
 
 import "../../css/TrendsChart.css";
-import { useLegacyCityTrends } from "../../hooks/useCityTrends.ts";
 import { TrendTypeToggle } from "./TrendTypeToggle.tsx";
 import { GroupBySelect } from "./GroupBySelect.tsx";
 import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
@@ -63,7 +62,7 @@ export const CityTrends = (
 
   const {
     error,
-		trendsData,
+    trendsData,
     isFetching,
     refetch,
   } = useCityTrends({
@@ -73,10 +72,10 @@ export const CityTrends = (
     city,
   });
 
-	const requireManualFetch = false;
-	const isProcessing = false;
-	const workerError = null;
-	const progress = 100;
+  const requireManualFetch = false;
+  const isProcessing = false;
+  const workerError = null;
+  const progress = 100;
 
   let trendsBody;
 
@@ -139,13 +138,6 @@ export const CityTrends = (
         errorDetails={fetchError?.message || error?.message}
       />
     );
-  } else if (workerError) {
-    trendsBody = (
-      <ErrorScreen
-        errorSummary="Failed to load trends of this city :("
-        errorDetails={workerError.message}
-      />
-    );
   } else if (currEpoch - createdAtEpoch < DAYS_IN_MILLISECONDS) {
     trendsBody = (
       <p className="text-center text-muted my-5 py-5">
@@ -161,7 +153,7 @@ export const CityTrends = (
         progress={progress}
         trendsData={trendsData}
         activeTrends={activeTrends}
-				groupPeriod={groupPeriod}
+        groupPeriod={groupPeriod}
         chartName={chartName}
         cityTimestamps={cityTimestamps}
       />
