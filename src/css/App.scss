@@ -203,6 +203,10 @@ input[type="range"] {
   .accordion-button:not(.collapsed) {
     background-color: var(--bs-primary);
     color: black;
+
+    .text-body-secondary {
+      color: $gray-900 !important;
+    }
   }
 
   .nav-link.active, .dropdown-item:active, .dropdown-item.active {
