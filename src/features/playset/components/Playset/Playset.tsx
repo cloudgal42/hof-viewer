@@ -1,11 +1,9 @@
 import { type ChangeEvent, useState } from "react";
 import {
   Accordion,
-  Badge,
   Form,
   InputGroup,
   OverlayTrigger,
-  ToggleButton,
   Tooltip,
 } from "react-bootstrap";
 import { ModCard } from "../ModCard/ModCard.tsx";
@@ -21,6 +19,7 @@ import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/Erro
 import { useCityPlayset } from "../../api/getScreenshotPlayset.ts";
 import { useFuse } from "../../../../hooks/useFuse.ts";
 import { usePlaysetFilters } from "../../hooks/usePlaysetFilters.ts";
+import { FilterButton } from "../FilterButton/FilterButton.tsx";
 
 interface ModListProps {
   city: City | GroupedCities;
@@ -163,77 +162,57 @@ export const Playset = ({ city }: ModListProps) => {
               <div className="d-flex w-100 flex-column gap-1 flex-wrap">
                 <div className="d-inline-flex flex-wrap align-items-center gap-1">
                   <strong className="">Type:</strong>
-                  <ToggleButton
-                    size="sm"
-                    variant="outline-primary"
-                    type="checkbox"
+                  <FilterButton
                     name="mod"
                     id="mod"
                     value="mod"
                     checked={packageType.mod}
                     onChange={handleSetType}
+                    count={data?.filter((mod) =>
+                      mod.tags.includes("Code Mod") &&
+                      !mod.tags.includes("Prefab")
+                    ).length}
                   >
                     Mods
-                    <Badge className="bg-secondary-subtle text-secondary-emphasis ms-1">
-                      {data?.filter((mod) =>
-                        mod.tags.includes("Code Mod") &&
-                        !mod.tags.includes("Prefab")
-                      ).length ?? "-"}
-                    </Badge>
-                  </ToggleButton>
-                  <ToggleButton
-                    size="sm"
-                    variant="outline-primary"
-                    type="checkbox"
+                  </FilterButton>
+                  <FilterButton
                     name="map"
                     id="map"
                     value="map"
                     checked={packageType.map}
                     onChange={handleSetType}
+                    count={data?.filter((mod) => mod.tags.includes("Map"))
+                      .length}
                   >
                     Maps
-                    <Badge className="ms-1 bg-secondary-subtle text-secondary-emphasis">
-                      {data?.filter((mod) => mod.tags.includes("Map")).length ??
-                        "-"}
-                    </Badge>
-                  </ToggleButton>
-                  <ToggleButton
-                    size="sm"
-                    variant="outline-primary"
-                    type="checkbox"
+                  </FilterButton>
+                  <FilterButton
                     name="prefab"
                     id="prefab"
                     value="prefab"
                     checked={packageType.prefab}
                     onChange={handleSetType}
+                    count={data?.filter((mod) => mod.tags.includes("Prefab"))
+                      .length}
                   >
                     Assets
-                    <Badge className="ms-1 bg-secondary-subtle text-secondary-emphasis">
-                      {data?.filter((mod) => mod.tags.includes("Prefab"))
-                        .length ?? "-"}
-                    </Badge>
-                  </ToggleButton>
+                  </FilterButton>
                 </div>
                 {(pkgTypeAsList.length === 0 || packageType.prefab) && (
                   <div className="d-inline-flex flex-wrap align-items-center gap-1">
                     <strong className="">Categories:</strong>
                     {categoriesCount.map((category) => (
-                      <ToggleButton
+                      <FilterButton
                         key={category.categoryName}
-                        size="sm"
-                        variant="outline-primary"
-                        type="checkbox"
                         value={category.value}
                         name={category.value}
                         id={category.value}
                         checked={selectedCategories.includes(category.value)}
                         onChange={handleSetCategory}
+                        count={category.count}
                       >
                         {category.categoryName}
-                        <Badge className="bg-secondary-subtle text-secondary-emphasis ms-1">
-                          {category.count}
-                        </Badge>
-                      </ToggleButton>
+                      </FilterButton>
                     ))}
                   </div>
                 )}
