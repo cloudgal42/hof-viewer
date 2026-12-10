@@ -124,13 +124,13 @@ export const ScreenshotRankItem = (
             )}
             <div className="row gy-2">
               {!isEmptyObject(city.renderConditions) && (
-                <section className="col-12 col-md-4">
+                <section className="col-12 col-md-5">
                   <Conditions renderConditions={city.renderConditions} />
                 </section>
               )}
               <section
                 className={`col-12 ${
-                  !isEmptyObject(city.renderConditions) && "col-md-8"
+                  !isEmptyObject(city.renderConditions) && "col-md-7"
                 }`}
               >
                 <ul className="list-unstyled d-flex flex-wrap align-items-center column-gap-3">
