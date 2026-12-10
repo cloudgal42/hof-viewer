@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ChangeEvent, useState } from "react";
 import {
   Accordion,
   Badge,
@@ -14,7 +14,6 @@ import "./Playset.scss";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { PlaceholderModCard } from "../ModCard/PlaceholderModCard.tsx";
 
-import * as React from "react";
 import Fuse from "fuse.js";
 import type { City, GroupedCities } from "../../../../types/City.ts";
 import type { Mod } from "../../../../types/Mod.ts";
@@ -49,15 +48,16 @@ export const Playset = ({ city }: ModListProps) => {
 
   const { isFetching, data, error, refetch } = useCityPlayset(city);
 
-  function handleSetType(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleSetType(e: ChangeEvent<HTMLInputElement>) {
     const { name, checked } = e.currentTarget;
 
     setPackageType((a) => {
       return { ...a, [name]: checked };
     });
+    setPage(2);
   }
 
-  function handleSetCategory(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleSetCategory(e: ChangeEvent<HTMLInputElement>) {
     const copy = [...selectedCategories];
     const { name, checked } = e.currentTarget;
 
@@ -67,7 +67,15 @@ export const Playset = ({ city }: ModListProps) => {
       copy.push(name);
     }
 
+    // Change page to lower value to avoid performance issues from
+    // committing up to 1000+ components to DOM
+    setPage(2);
     setSelectedCategories(copy);
+  }
+
+  function onSearch(e: ChangeEvent<HTMLInputElement>) {
+    setSearch(e.currentTarget.value);
+    setPage(2);
   }
 
   const pkgTypeAsList = Object.entries(packageType)
@@ -273,7 +281,7 @@ export const Playset = ({ city }: ModListProps) => {
                   name="modSearch"
                   aria-label="Search by name or author"
                   placeholder="Search by name or author..."
-                  onChange={(e) => setSearch(e.currentTarget.value)}
+                  onChange={onSearch}
                 />
               </div>
               <div className="d-flex w-100 flex-column gap-1 flex-wrap">
