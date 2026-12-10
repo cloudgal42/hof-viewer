@@ -22,18 +22,18 @@ export const CityInsights = (
   );
   const [showAll, setShowAll] = useState(false);
 
-  const cities: InsightData[] = insightType === "favorites"
-    ? city.cities
-      .toSorted((a, b) => b.favoritesCount - a.favoritesCount)
-      .map((c) => ({
+  const cities: InsightData[] = city.cities
+    .toSorted((a, b) => b[`${insightType}Count`] - a[`${insightType}Count`])
+    .map((c) => {
+      const rawPartOfTotal = 100 *
+        (c[`${insightType}Count`] / city[`${insightType}Count`]);
+      return {
         ...c,
-        partOfTotal: Math.round(100 * (c.favoritesCount / city.favoritesCount)),
-      }))
-    : city.cities
-      .toSorted((a, b) => b.viewsCount - a.viewsCount).map((c) => ({
-        ...c,
-        partOfTotal: Math.round(100 * (c.viewsCount / city.viewsCount)),
-      }));
+        partOfTotal: rawPartOfTotal < 1
+          ? "< 1"
+          : Math.round(rawPartOfTotal).toLocaleString(),
+      };
+    });
 
   const paginatedCities = showAll ? cities : cities.toSpliced(5);
 
