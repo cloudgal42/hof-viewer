@@ -31,7 +31,7 @@ export const ScreenshotRankItem = (
   { city, index, partOfTotal }: {
     city: City;
     index: number;
-    partOfTotal: number;
+    partOfTotal: string;
     ref?: (e: Element | null) => void;
   },
 ) => {
