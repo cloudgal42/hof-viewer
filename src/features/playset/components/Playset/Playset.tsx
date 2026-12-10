@@ -14,13 +14,13 @@ import "./Playset.scss";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { PlaceholderModCard } from "../ModCard/PlaceholderModCard.tsx";
 
-import Fuse from "fuse.js";
 import type { City, GroupedCities } from "../../../../types/City.ts";
 import type { Mod } from "../../../../types/Mod.ts";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
 import { assetCategoryMatches } from "../../helpers/pdxModsCategoryMatch.ts";
 import { useCityPlayset } from "../../api/getScreenshotPlayset.ts";
+import { useFuse } from "../../../../hooks/useFuse.ts";
 
 interface ModTypes {
   mod: boolean;
@@ -113,18 +113,11 @@ export const Playset = ({ city }: ModListProps) => {
 
   const filteredModList = filterAssetCategories(filterPackageType(data || []));
 
-  const fuse = new Fuse(filteredModList, {
+  const searchedModList = useFuse(filteredModList, search, {
     threshold: 0.2,
     includeScore: false,
     keys: ["name", "authorName"],
   });
-
-  const searchedModList = search
-    ? fuse.search(search)
-    : filteredModList.map((mod) => {
-      return { item: { ...mod } };
-    });
-
   const paginatedModList = searchedModList.toSpliced(
     page * DEFAULT_MODS_PER_PAGE,
   );
@@ -243,9 +236,9 @@ export const Playset = ({ city }: ModListProps) => {
       >
         {paginatedModList.map((entry) => (
           <ModCard
-            key={entry.item.id}
+            key={entry.id}
             isCompactMode={isCompactMode}
-            mod={entry.item}
+            mod={entry}
           />
         ))}
       </InfiniteScroll>

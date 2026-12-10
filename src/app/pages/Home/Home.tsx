@@ -22,7 +22,6 @@ import { DefaultHelmet } from "../../../components/misc/DefaultHelmet/DefaultHel
 
 import Chirper from "../../../assets/Chirper.svg";
 
-import Fuse from "fuse.js";
 import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
 
 import { PlaceholderCreatorCard } from "../../../features/creator/components/CreatorCard/PlaceholderCreatorCard.tsx";
@@ -31,6 +30,7 @@ import { CreatorCard } from "../../../features/creator/components/CreatorCard/Cr
 import "./Home.css";
 import { useCreatorCities } from "../../../features/city/api/getScreenshots.ts";
 import { useCreator } from "../../../features/creator/api/getCreator.ts";
+import { useFuse } from "../../../hooks/useFuse.ts";
 
 const DEFAULT_CITIES_PER_PAGE = 18;
 
@@ -46,7 +46,7 @@ const Home = () => {
   const searchQuery = searchParams.get("search") || "";
 
   const [search, setSearch] = useState<string>(searchQuery);
-  const [isCreatorInfoOpen, setIsCreatorInfoOpen] = useState(false); 
+  const [isCreatorInfoOpen, setIsCreatorInfoOpen] = useState(false);
 
   const { error, data, isFetching } = useCreatorCities(creator);
   const { groupCities } = useGroupedCities(creator);
@@ -116,15 +116,11 @@ const Home = () => {
     sortOrder,
   ]);
 
-  const fuse = new Fuse(sortedCities, {
+  const searchedCities = useFuse(sortedCities, search, {
     threshold: 0.2,
     includeScore: false,
     keys: ["cityName", "cityNameTranslated", "cityNameLatinized"],
   });
-
-  const searchedCities = search
-    ? fuse.search(search).map((entry) => entry.item)
-    : sortedCities;
 
   const paginatedCities = searchedCities.toSpliced(
     page * DEFAULT_CITIES_PER_PAGE,
