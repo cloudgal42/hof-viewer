@@ -15,18 +15,12 @@ import InfiniteScroll from "react-infinite-scroll-component";
 import { PlaceholderModCard } from "../ModCard/PlaceholderModCard.tsx";
 
 import type { City, GroupedCities } from "../../../../types/City.ts";
-import type { Mod } from "../../../../types/Mod.ts";
+
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
-import { assetCategoryMatches } from "../../helpers/pdxModsCategoryMatch.ts";
 import { useCityPlayset } from "../../api/getScreenshotPlayset.ts";
 import { useFuse } from "../../../../hooks/useFuse.ts";
-
-interface ModTypes {
-  mod: boolean;
-  map: boolean;
-  prefab: boolean;
-}
+import { usePlaysetFilters } from "../../hooks/usePlaysetFilters.ts";
 
 interface ModListProps {
   city: City | GroupedCities;
@@ -35,83 +29,28 @@ interface ModListProps {
 const DEFAULT_MODS_PER_PAGE = 12;
 
 export const Playset = ({ city }: ModListProps) => {
-  const [packageType, setPackageType] = useState<ModTypes>({
-    mod: false,
-    map: false,
-    prefab: false,
-  });
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-
   const [search, setSearch] = useState<string>("");
   const [page, setPage] = useState<number>(1);
   const [isCompactMode, setIsCompactMode] = useState<boolean>(false);
 
   const { isFetching, data, error, refetch } = useCityPlayset(city);
-
-  function handleSetType(e: ChangeEvent<HTMLInputElement>) {
-    const { name, checked } = e.currentTarget;
-
-    setPackageType((a) => {
-      return { ...a, [name]: checked };
-    });
-    setPage(2);
-  }
-
-  function handleSetCategory(e: ChangeEvent<HTMLInputElement>) {
-    const copy = [...selectedCategories];
-    const { name, checked } = e.currentTarget;
-
-    if (!checked) {
-      copy.splice(selectedCategories.indexOf(name), 1);
-    } else {
-      copy.push(name);
-    }
-
-    // Change page to lower value to avoid performance issues from
-    // committing up to 1000+ components to DOM
-    setPage(2);
-    setSelectedCategories(copy);
-  }
+  // Change page to lower value to avoid performance issues from
+  // committing up to 1000+ components to DOM
+  const {
+    filteredModList,
+    isPlaysetFiltered,
+    handleSetCategory,
+    handleSetType,
+    packageType,
+    pkgTypeAsList,
+    selectedCategories,
+    categoriesCount,
+  } = usePlaysetFilters(data, () => setPage(2));
 
   function onSearch(e: ChangeEvent<HTMLInputElement>) {
     setSearch(e.currentTarget.value);
     setPage(2);
   }
-
-  const pkgTypeAsList = Object.entries(packageType)
-    .filter(([_, value]) => value === true)
-    .map(([key, _]) => {
-      if (key === "mod") return "code mod";
-      return key;
-    });
-
-  function filterPackageType(list: Mod[]) {
-    if (pkgTypeAsList.length === 0) return list;
-
-    return list.filter((mod) => {
-      // Filters out any assets that are labelled as "Code Mods"
-      // due to using old way of importing assets/EAI
-      // Some assets will still be included due to lack of a "Prefab" tag
-      if (
-        pkgTypeAsList.includes("code mod") &&
-        !pkgTypeAsList.includes("prefab") &&
-        mod.tags.includes("prefab")
-      ) return false;
-      return mod.tags.some((tag) => pkgTypeAsList.includes(tag.toLowerCase()));
-    });
-  }
-
-  function filterAssetCategories(list: Mod[]) {
-    if (selectedCategories.length === 0) return list;
-
-    return list.filter((item) =>
-      selectedCategories.some((category) =>
-        assetCategoryMatches[category](item.tags)
-      )
-    );
-  }
-
-  const filteredModList = filterAssetCategories(filterPackageType(data || []));
 
   const searchedModList = useFuse(filteredModList, search, {
     threshold: 0.2,
@@ -121,62 +60,6 @@ export const Playset = ({ city }: ModListProps) => {
   const paginatedModList = searchedModList.toSpliced(
     page * DEFAULT_MODS_PER_PAGE,
   );
-  const isPlaysetFiltered = Object.values(packageType).some((value) =>
-    value === true
-  );
-
-  const categoriesCount = [
-    {
-      categoryName: "Buildings",
-      value: "buildings",
-      count: data?.filter((mod) => assetCategoryMatches.buildings(mod.tags))
-        .length ?? 0,
-    },
-    {
-      categoryName: "Props",
-      value: "props",
-      count:
-        data?.filter((mod) => assetCategoryMatches.props(mod.tags)).length ?? 0,
-    },
-    {
-      categoryName: "Vehicles",
-      value: "vehicles",
-      count:
-        data?.filter((mod) => assetCategoryMatches.vehicles(mod.tags)).length ??
-          0,
-    },
-    {
-      categoryName: "Roads",
-      value: "roads",
-      count:
-        data?.filter((mod) => assetCategoryMatches.roads(mod.tags)).length ?? 0,
-    },
-    {
-      categoryName: "Vegetation",
-      value: "vegetation",
-      count: data?.filter((mod) => assetCategoryMatches.vegetation(mod.tags))
-        .length ?? 0,
-    },
-    {
-      categoryName: "Surfaces",
-      value: "surfaces",
-      count:
-        data?.filter((mod) => assetCategoryMatches.surfaces(mod.tags)).length ??
-          0,
-    },
-    {
-      categoryName: "Creatures",
-      value: "creatures",
-      count: data?.filter((mod) => assetCategoryMatches.creatures(mod.tags))
-        .length ?? 0,
-    },
-    {
-      categoryName: "Asset Packs",
-      value: "assetPacks",
-      count: data?.filter((mod) => assetCategoryMatches.assetPacks(mod.tags))
-        .length ?? 0,
-    },
-  ].filter((entry) => entry.count !== 0);
 
   let content;
   let accordionBody;
