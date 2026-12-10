@@ -6,7 +6,7 @@ import pdxModsIcon from "../../assets/pdx-mods.webp";
 import skyveIcon from "../../assets/skyve.webp";
 import 'react-lazy-load-image-component/src/effects/black-and-white.css';
 import {CardImg} from "../../../../components/misc/CardImg/CardImg.tsx";
-import {SkyveCompatibility} from "./SkyveCompatibility.tsx";
+import {SkyveCompatibility} from "../SkyveCompatibility/SkyveCompatibility.tsx";
 
 interface ModListProps {
   mod: Mod;

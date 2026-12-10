@@ -3,7 +3,7 @@ import { ErrorScreen } from "../../components/errorscreen/ErrorScreen/ErrorScree
 import { Details } from "../../features/city/components/Details/Details";
 import { FeatModCard } from "../../features/playset/components/FeatModCard/FeatModCard";
 import { PlaceholderFeatModCard } from "../../features/playset/components/FeatModCard/PlaceholderFeatModCard";
-import { ModList } from "../../features/playset/components/Playset/ModList";
+import { Playset } from "../../features/playset/components/Playset/Playset";
 import type { City, GroupedCities } from "../../types/City";
 
 export const CombinedDetails = (
@@ -42,7 +42,7 @@ export const CombinedDetails = (
       featModSlot={featModSlot}
 			hideRank={hideRank}
     >
-      <ModList city={cityDetails} />
+      <Playset city={cityDetails} />
     </Details>
   );
 };

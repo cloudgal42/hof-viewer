@@ -6,7 +6,7 @@ import type { Mod } from "../../../../types/Mod.ts";
 import pdxModsIcon from "../../assets/pdx-mods.webp";
 import skyveIcon from "../../assets/skyve.webp";
 import { CardImg } from "../../../../components/misc/CardImg/CardImg.tsx";
-import { SkyveCompatibility } from "../Playset/SkyveCompatibility.tsx";
+import { SkyveCompatibility } from "../SkyveCompatibility/SkyveCompatibility.tsx";
 
 interface ModCardProps {
   fetchError?: Error | null;

@@ -8,11 +8,11 @@ import {
   ToggleButton,
   Tooltip,
 } from "react-bootstrap";
-import { ModCard } from "./ModCard.tsx";
+import { ModCard } from "../ModCard/ModCard.tsx";
 
-import "./ModList.scss";
+import "./Playset.scss";
 import InfiniteScroll from "react-infinite-scroll-component";
-import { PlaceholderModCard } from "./PlaceholderModCard.tsx";
+import { PlaceholderModCard } from "../ModCard/PlaceholderModCard.tsx";
 
 import * as React from "react";
 import Fuse from "fuse.js";
@@ -35,7 +35,7 @@ interface ModListProps {
 
 const DEFAULT_MODS_PER_PAGE = 12;
 
-export const ModList = ({ city }: ModListProps) => {
+export const Playset = ({ city }: ModListProps) => {
   const [packageType, setPackageType] = useState<ModTypes>({
     mod: false,
     map: false,
