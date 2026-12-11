@@ -77,7 +77,7 @@ export const useGroupedScreenshotsSettings = (
       if (!creator) return [];
 
       const res = await fetch(
-        `${import.meta.env.VITE_HOF_SERVER}/screenshots?creatorId=${creator}`,
+        `${import.meta.env.VITE_HOF_SERVER}/v1/screenshots?creatorId=${creator}`,
       );
       const data = await res.json();
 
