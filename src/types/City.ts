@@ -5,7 +5,6 @@ export interface Views {
   id: string;
   viewedAt: string;
   creatorId: string;
-  creator: Creator;
   screenshotId: string;
 }
 
@@ -13,7 +12,6 @@ export interface Favorites {
   id: string;
   favoritedAt: string;
   creatorId: string;
-  creator: Creator;
   screenshotId: string;
 }
 
