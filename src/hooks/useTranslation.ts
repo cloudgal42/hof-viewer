@@ -2,7 +2,7 @@ import type { Creator } from "../types/Creator.ts";
 import { useLocalStorage } from "usehooks-ts";
 import type { TranslationSettings } from "../types/TranslationSettings.ts";
 import { CONFIG } from "../config/Config.ts";
-import type { City, GroupedCities } from "../types/City.ts";
+import type { Screenshot, City } from "../types/City.ts";
 
 // TODO: Consider making translationSettings a context instead
 export const useTranslation = () => {
@@ -11,7 +11,7 @@ export const useTranslation = () => {
     CONFIG.defaultTranslationSettings,
   );
 
-  function titleCityName(city: City | GroupedCities) {
+  function titleCityName(city: Screenshot | City) {
     if (translationSettings.displayCityNames === "translated") {
       return dynamicCityName(city);
     }
@@ -19,7 +19,7 @@ export const useTranslation = () => {
     return city.cityName;
   }
 
-  function dynamicCityName(city: City | GroupedCities) {
+  function dynamicCityName(city: Screenshot | City) {
     if (translationSettings.translateCityType === "transliterate") {
       return city.cityNameLatinized ?? city.cityName;
     } else if (translationSettings.translateCityType === "translate") {
@@ -38,7 +38,7 @@ export const useTranslation = () => {
     return creator.creatorName;
   }
 
-  function subCityName(city: City | GroupedCities) {
+  function subCityName(city: Screenshot | City) {
     const name = dynamicCityName(city);
     return name === titleCityName(city) ||
         translationSettings.displayCityNames !== "both"

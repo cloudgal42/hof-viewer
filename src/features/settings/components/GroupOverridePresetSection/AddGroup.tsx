@@ -1,0 +1,61 @@
+import { Button } from "react-bootstrap";
+import { Ban, Plus } from "react-bootstrap-icons";
+import { useContext } from "react";
+import { useDroppable } from "@dnd-kit/react";
+import { GroupingOverrideSettingsContext } from "../../context/GroupedSettingsContext.ts";
+import type { GroupCandidate } from "../../../../types/GroupCandidate.ts";
+
+export const AddGroup = ({
+  onAdd,
+  position,
+  currCandidate,
+}: {
+  onAdd: (position: "top" | "bottom") => void;
+  position: "top" | "bottom";
+  currCandidate: GroupCandidate | null;
+}) => {
+  const { ref, isDropTarget } = useDroppable({
+    id: "addGroup" + position,
+  });
+  const { isRowAlreadyExists } = useContext(GroupingOverrideSettingsContext);
+  const isInvalid = Boolean(
+    currCandidate && isRowAlreadyExists(currCandidate?.name),
+  );
+
+  return (
+    <div
+      className="mt-3 d-flex align-items-center"
+      ref={ref}
+    >
+      <Button
+        className="w-100"
+        variant={isDropTarget
+          ? isInvalid ? "danger" : "primary"
+          : "outline-primary"}
+        onClick={() => onAdd(position)}
+        disabled={isInvalid && isDropTarget}
+      >
+        {isDropTarget && !isInvalid
+          ? (
+            <>
+              <Plus />
+              Drop here to create a new group with this name
+            </>
+          )
+          : isDropTarget && isInvalid
+          ? (
+            <>
+              <Ban className="me-2" />
+              Creation of duplicated groups are not allowed
+            </>
+          )
+          : (
+            <>
+              <Plus />
+              Add new group entry
+            </>
+          )}
+      </Button>
+    </div>
+  );
+};

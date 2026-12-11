@@ -1,14 +1,14 @@
 import { Card } from "react-bootstrap";
 import { ErrorScreen } from "../../components/errorscreen/ErrorScreen/ErrorScreen";
-import { Details } from "../../features/city/components/Details/Details";
+import { Details } from "../../features/screenshots/components/Details/Details";
 import { FeatModCard } from "../../features/playset/components/FeatModCard/FeatModCard";
 import { PlaceholderFeatModCard } from "../../features/playset/components/FeatModCard/PlaceholderFeatModCard";
 import { Playset } from "../../features/playset/components/Playset/Playset";
-import type { City, GroupedCities } from "../../types/City";
+import type { Screenshot, City } from "../../types/City";
 
 export const CombinedDetails = (
   { cityDetails, isFetching, error, hideRank }: {
-    cityDetails: City | GroupedCities;
+    cityDetails: Screenshot | City;
     isFetching: boolean;
     error: Error | null;
 		hideRank?: boolean

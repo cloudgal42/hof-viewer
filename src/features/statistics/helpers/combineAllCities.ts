@@ -1,8 +1,8 @@
-import type {City} from "../../../types/City.ts";
-import {groupCities} from "../../../utils/groupCities.ts";
+import type {Screenshot} from "../../../types/City.ts";
+import {groupScreenshots} from "../../../utils/groupScreenshots.ts";
 
-export function combineAllCities(citiesToCombine: City[]) {
-  return groupCities(citiesToCombine, [{
+export function combineAllCities(citiesToCombine: Screenshot[]) {
+  return groupScreenshots(citiesToCombine, [{
     groupCandidates: [...new Set(citiesToCombine.map(city => city.cityName))].map(entry => ({
       name: entry,
       isEditable: false,

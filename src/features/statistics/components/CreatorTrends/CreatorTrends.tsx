@@ -1,6 +1,6 @@
 import { Alert, Button, Card, Spinner } from "react-bootstrap";
-import { TrendTypeToggle } from "../CityTrends/TrendTypeToggle.tsx";
-import { GroupBySelect } from "../CityTrends/GroupBySelect.tsx";
+import { TrendTypeToggle } from "../ScreenshotTrends/TrendTypeToggle.tsx";
+import { GroupBySelect } from "../ScreenshotTrends/GroupBySelect.tsx";
 import { useIntersectionObserver } from "usehooks-ts";
 import { useTrendsOptions } from "../../hooks/useTrendsOptions.ts";
 import type { CreatorDetails } from "../../../../types/Creator.ts";
@@ -13,7 +13,7 @@ import "../../css/TrendsChart.css";
 import { useTheme } from "../../../../hooks/useTheme.ts";
 import { TrendsChart } from "../TrendsChart/TrendsChart.tsx";
 import { useCreatorTrends } from "../../api/getCreatorTrends.ts";
-import type { City } from "../../../../types/City.ts";
+import type { Screenshot } from "../../../../types/City.ts";
 
 const DAYS_IN_MILLISECONDS = 86400000;
 
@@ -22,7 +22,7 @@ export const CreatorTrends = (
     creator: CreatorDetails;
     isLoading: boolean;
     fetchError: Error | null;
-    creatorCities: City[];
+    creatorCities: Screenshot[];
   },
 ) => {
   const createdAtEpoch = creator?.createdAt

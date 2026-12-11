@@ -1,5 +1,5 @@
 import { Button, Card, ToggleButton, ToggleButtonGroup } from "react-bootstrap";
-import type { GroupedCities } from "../../../../types/City.ts";
+import type { City } from "../../../../types/City.ts";
 import { type ReactNode, useState } from "react";
 import type { InsightData } from "../../types/InsightData.ts";
 
@@ -7,7 +7,7 @@ import { Virtualizer } from "@tanstack/react-virtual";
 import { InsightListContainer } from "./InsightListContainer.tsx";
 
 interface CityInsightsProps {
-  city: GroupedCities;
+  city: City;
   rankItemSlot: (
     c: InsightData[],
     virtualizer: Virtualizer<HTMLDivElement, Element>,
@@ -22,7 +22,7 @@ export const CityInsights = (
   );
   const [showAll, setShowAll] = useState(false);
 
-  const cities: InsightData[] = city.cities
+  const screenshots: InsightData[] = city.screenshots
     .toSorted((a, b) => b[`${insightType}Count`] - a[`${insightType}Count`])
     .map((c) => {
       const rawPartOfTotal = 100 *
@@ -35,7 +35,7 @@ export const CityInsights = (
       };
     });
 
-  const paginatedCities = showAll ? cities : cities.toSpliced(5);
+  const paginatedScreenshots = showAll ? screenshots : screenshots.toSpliced(5);
 
   return (
     <Card>
@@ -67,7 +67,7 @@ export const CityInsights = (
         </ToggleButtonGroup>
         <div className="mt-2 mb-2">
           <InsightListContainer
-            paginatedCities={paginatedCities}
+            paginatedScreenshots={paginatedScreenshots}
             rankItemSlot={rankItemSlot}
           />
           {!showAll && (
@@ -77,7 +77,7 @@ export const CityInsights = (
               variant="outline-primary"
               onClick={() => setShowAll(true)}
             >
-              Show all entries ({cities.length - paginatedCities.length}{" "}
+              Show all entries ({screenshots.length - paginatedScreenshots.length}{" "}
               to load)
             </Button>
           )}

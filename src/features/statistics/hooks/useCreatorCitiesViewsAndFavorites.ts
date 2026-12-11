@@ -1,10 +1,10 @@
-import type {City} from "../../../types/City.ts";
+import type {Screenshot} from "../../../types/City.ts";
 import {useQuery} from "@tanstack/react-query";
 
 export const useCreatorCitiesViewsAndFavorites = <T>(
-  creator: string, select: (trendsData: City[]) => T
+  creator: string, select: (trendsData: Screenshot[]) => T
 )=> {
-  return useQuery<City[], Error, T>({
+  return useQuery<Screenshot[], Error, T>({
     queryKey: ["trendsData", creator],
     queryFn: async () => {
       if (!creator) return [];

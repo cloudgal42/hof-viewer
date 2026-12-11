@@ -17,7 +17,7 @@ export interface Favorites {
 
 // TODO: Make a new AnyCity type
 
-export interface City {
+export interface Screenshot {
   id: string;
   isApproved: boolean;
   isReported: boolean;
@@ -110,13 +110,13 @@ export type RenderConditions = {
 } | Record<string, never>
 
 
-export interface GroupedCities extends Omit<
-  City, "imageUrlFHD" | "imageUrl4K" | "imageUrlThumbnail" | "rank"
+export interface City extends Omit<
+  Screenshot, "imageUrlFHD" | "imageUrl4K" | "imageUrlThumbnail" | "rank"
 > {
   imageUrlFHD: string[];
   imageUrl4K: string[];
   imageUrlThumbnail: string[];
-  cities: City[];
+  screenshots: Screenshot[];
   isUsingCustomOverrideSettings: boolean;
   // For now rank is unavailable for grouped cities
   rank: null;

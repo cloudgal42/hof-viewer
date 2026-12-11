@@ -1,8 +1,8 @@
-import type { City, GroupedCities } from "../../../types/City.ts";
+import type { Screenshot, City } from "../../../types/City.ts";
 import { useTrendsWorker } from "./useTrendsWorker.ts";
 import { useCreatorCitiesViewsAndFavorites } from "./useCreatorCitiesViewsAndFavorites.ts";
 import type { GroupPeriod, TrendsWorkerInput } from "../types/TrendsData.ts";
-import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
+import { useGroupedScreenshots } from "../../../hooks/useGroupedScreenshots.ts";
 import type { ActiveTrends } from "../types/ActiveTrends.ts";
 
 /**
@@ -11,16 +11,16 @@ import type { ActiveTrends } from "../types/ActiveTrends.ts";
 export const useLegacyCityTrends = (
   { creator, city, groupPeriod, enabled, activeTrends }: {
     creator: string;
-    city: City | GroupedCities;
+    city: Screenshot | City;
     groupPeriod: GroupPeriod;
     enabled: boolean;
     activeTrends: ActiveTrends;
   },
 ) => {
-  const { groupCities } = useGroupedCities(creator);
+  const { groupScreenshots: groupCities } = useGroupedScreenshots(creator);
 
   const { data, isFetching, error, refetch } =
-    useCreatorCitiesViewsAndFavorites<GroupedCities | undefined>(
+    useCreatorCitiesViewsAndFavorites<City | undefined>(
       creator,
       (trendsData) =>
         groupCities(trendsData)

@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { API } from "../../../lib/apiClient";
 import type { Mod } from "../../../types/Mod";
-import type { City, GroupedCities } from "../../../types/City";
+import type { Screenshot, City } from "../../../types/City";
 
 export function getScreenshotPlayset(screenshotId: string): Promise<Mod[]> {
   return API.get<Mod[]>(`/v1/screenshots/${screenshotId}/playset`);
 }
 
-export const useCityPlayset = (
-  city: City | GroupedCities,
+export const useScreenshotPlayset = (
+  city: Screenshot | City,
 ) => {
   return useQuery<Mod[]>({
     queryKey: ["playset", { city: city.id }],

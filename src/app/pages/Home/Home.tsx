@@ -8,13 +8,13 @@ import {
 import { SortOrderButton } from "./components/SortOrderButton/SortOrderButton.tsx";
 import { useMemo, useState } from "react";
 import { SortDropdown } from "./components/SortDropdown/SortDropdown.tsx";
-import { CityCard } from "../../../features/city/components/CityCard/CityCard.tsx";
-import { PlaceholderCard } from "../../../features/city/components/CityCard/PlaceholderCard.tsx";
+import { ScreenshotCard } from "../../../features/screenshots/components/ScreenshotCard/ScreenshotCard.tsx";
+import { PlaceholderCard } from "../../../features/screenshots/components/ScreenshotCard/PlaceholderCard.tsx";
 import { NavLink, useSearchParams } from "react-router";
 import { handleSetSearchParams } from "../../../utils/searchParamHandlers.ts";
 import InfiniteScroll from "react-infinite-scroll-component";
 
-import type { City, GroupedCities } from "../../../types/City.ts";
+import type { Screenshot, City } from "../../../types/City.ts";
 import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -22,13 +22,13 @@ import { DefaultHelmet } from "../../../components/misc/DefaultHelmet/DefaultHel
 
 import Chirper from "../../../assets/Chirper.svg";
 
-import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
+import { useGroupedScreenshots } from "../../../hooks/useGroupedScreenshots.ts";
 
 import { PlaceholderCreatorCard } from "../../../features/creator/components/CreatorCard/PlaceholderCreatorCard.tsx";
 import { CreatorCard } from "../../../features/creator/components/CreatorCard/CreatorCard.tsx";
 
 import "./Home.css";
-import { useCreatorCities } from "../../../features/city/api/getScreenshots.ts";
+import { useCreatorScreenshots } from "../../../features/screenshots/api/getScreenshots.ts";
 import { useCreator } from "../../../features/creator/api/getCreator.ts";
 import { useFuse } from "../../../hooks/useFuse.ts";
 
@@ -48,52 +48,52 @@ const Home = () => {
   const [search, setSearch] = useState<string>(searchQuery);
   const [isCreatorInfoOpen, setIsCreatorInfoOpen] = useState(false);
 
-  const { error, data, isFetching } = useCreatorCities(creator);
-  const { groupCities } = useGroupedCities(creator);
+  const { error, data, isFetching } = useCreatorScreenshots(creator);
+  const { groupScreenshots: groupCities } = useGroupedScreenshots(creator);
 
-  const cities = queryClient.getQueryData<City[]>([
+  const screenshots = queryClient.getQueryData<Screenshot[]>([
     "detailedCities",
     data && data[0]?.creatorId,
   ]) ||
-    queryClient.getQueryData<City[]>(["detailedCities", creator]) ||
+    queryClient.getQueryData<Screenshot[]>(["detailedCities", creator]) ||
     data;
   const sortedCities = useMemo(() => {
-    if (!creator || isFetching || error || !cities) return [];
+    if (!creator || isFetching || error || !screenshots) return [];
 
     // console.log(cities);
 
-    const citiesToSort: City[] | GroupedCities[] = groupStatus === "on"
-      ? groupCities(cities)
-      : cities;
-    const copiedCities = [...citiesToSort];
+    const screenshotsToSort: Screenshot[] | City[] = groupStatus === "on"
+      ? groupCities(screenshots)
+      : screenshots;
+    const copiedScreenshots = [...screenshotsToSort];
 
     switch (sortBy) {
       // Sort descending by default
       case "date":
-        copiedCities.sort((a, b) => {
+        copiedScreenshots.sort((a, b) => {
           const cityADate = new Date(a.createdAt).getTime();
           const cityBDate = new Date(b.createdAt).getTime();
           return cityBDate - cityADate;
         });
         break;
       case "name":
-        copiedCities.sort((a, b) => {
+        copiedScreenshots.sort((a, b) => {
           const cityAName = a.cityNameLatinized || a.cityName;
           const cityBName = b.cityNameLatinized || b.cityName;
           return cityBName.localeCompare(cityAName);
         });
         break;
       case "population":
-        copiedCities.sort((a, b) => b.cityPopulation - a.cityPopulation);
+        copiedScreenshots.sort((a, b) => b.cityPopulation - a.cityPopulation);
         break;
       case "views":
-        copiedCities.sort((a, b) => b.viewsCount - a.viewsCount);
+        copiedScreenshots.sort((a, b) => b.viewsCount - a.viewsCount);
         break;
       case "favorites":
-        copiedCities.sort((a, b) => b.favoritesCount - a.favoritesCount);
+        copiedScreenshots.sort((a, b) => b.favoritesCount - a.favoritesCount);
         break;
       case "favoritesRatio":
-        copiedCities.sort((a, b) => {
+        copiedScreenshots.sort((a, b) => {
           const cityAFavRatio = a.favoritesCount / a.uniqueViewsCount;
           const cityBFavRatio = b.favoritesCount / b.uniqueViewsCount;
 
@@ -102,11 +102,11 @@ const Home = () => {
         break;
     }
 
-    if (sortOrder === "Ascending") copiedCities.reverse();
+    if (sortOrder === "Ascending") copiedScreenshots.reverse();
 
-    return copiedCities;
+    return copiedScreenshots;
   }, [
-    cities,
+    screenshots,
     creator,
     error,
     groupCities,
@@ -216,7 +216,7 @@ const Home = () => {
         dataLength={paginatedCities.length}
       >
         {paginatedCities.map((city) => (
-          <CityCard
+          <ScreenshotCard
             key={city.id}
             city={city}
           />

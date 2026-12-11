@@ -12,17 +12,17 @@ import "./Playset.scss";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { PlaceholderModCard } from "../ModCard/PlaceholderModCard.tsx";
 
-import type { City, GroupedCities } from "../../../../types/City.ts";
+import type { Screenshot, City } from "../../../../types/City.ts";
 
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 
-import { useCityPlayset } from "../../api/getScreenshotPlayset.ts";
+import { useScreenshotPlayset } from "../../api/getScreenshotPlayset.ts";
 import { useFuse } from "../../../../hooks/useFuse.ts";
 import { usePlaysetFilters } from "../../hooks/usePlaysetFilters.ts";
 import { FilterButton } from "../FilterButton/FilterButton.tsx";
 
 interface ModListProps {
-  city: City | GroupedCities;
+  city: Screenshot | City;
 }
 
 const DEFAULT_MODS_PER_PAGE = 12;
@@ -32,7 +32,7 @@ export const Playset = ({ city }: ModListProps) => {
   const [page, setPage] = useState<number>(1);
   const [isCompactMode, setIsCompactMode] = useState<boolean>(false);
 
-  const { isFetching, data, error, refetch } = useCityPlayset(city);
+  const { isFetching, data, error, refetch } = useScreenshotPlayset(city);
   // Change page to lower value to avoid performance issues from
   // committing up to 1000+ components to DOM
   const {

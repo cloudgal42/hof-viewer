@@ -1,9 +1,9 @@
 import { Card } from "react-bootstrap";
 import { StackedChart } from "./StackedChart.tsx";
-import type { GroupedCities } from "../../../../types/City.ts";
+import type { City } from "../../../../types/City.ts";
 import { getRandomColor } from "../../../../utils/randomColor.ts";
 
-export const CreatorInsights = ({ cities }: { cities: GroupedCities[] }) => {
+export const CreatorInsights = ({ cities }: { cities: City[] }) => {
   const totalFavorites = cities.reduce((accumulator, currVal) => {
     return accumulator + currVal.favoritesCount;
   }, 0);

@@ -1,5 +1,5 @@
-import type { City } from "../../../types/City";
+import type { Screenshot } from "../../../types/City";
 
-export interface InsightData extends City {
+export interface InsightData extends Screenshot {
 	partOfTotal: string;
 }

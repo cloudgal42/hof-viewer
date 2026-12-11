@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { API } from "../../../lib/apiClient";
-import type { City, GroupedCities } from "../../../types/City";
+import type { Screenshot, City } from "../../../types/City";
 import type { GroupPeriod, HofTrendsRes } from "../types/TrendsData";
 
 import { toTrendsData } from "../helpers/toTrendsData";
@@ -18,16 +18,16 @@ export async function getScreenshotsTrends(
   });
 }
 
-export const useCityTrends = (
+export const useScreenshotTrends = (
   { city, groupPeriod, enabled }: {
     creator: string;
-    city: City | GroupedCities;
+    city: Screenshot | City;
     groupPeriod: GroupPeriod;
     enabled: boolean;
   },
 ) => {
-  const screenshotIds = "cities" in city
-    ? city.cities.map((c) => c.id)
+  const screenshotIds = "screenshots" in city
+    ? city.screenshots.map((c) => c.id)
     : [city.id];
   const { data, error, isFetching, refetch } = useQuery<
     HofTrendsRes,

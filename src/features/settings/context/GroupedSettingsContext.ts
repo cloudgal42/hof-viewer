@@ -10,7 +10,7 @@ export interface GroupedSettingsFns {
   isRowAlreadyExists: (name: string) => boolean;
 }
 
-export const GroupedSettingsContext = createContext<GroupedSettingsFns>({
+export const GroupingOverrideSettingsContext = createContext<GroupedSettingsFns>({
   onAdd: (name: string) => {},
   onRemoveGroupCandidate: (ownerId: string, id: string) => {
   },

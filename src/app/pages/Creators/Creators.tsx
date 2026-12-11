@@ -11,8 +11,8 @@ import Chirper from "../../../assets/Chirper.svg";
 import { CreatorInsights } from "../../../features/statistics/components/CreatorInsights/CreatorInsights.tsx";
 import { PlaceholderInsights } from "../../../features/statistics/components/CreatorInsights/PlaceholderInsights.tsx";
 import { CreatorTrends } from "../../../features/statistics/components/CreatorTrends/CreatorTrends.tsx";
-import { useGroupedCities } from "../../../hooks/useGroupedCities.ts";
-import { useCreatorCities } from "../../../features/city/api/getScreenshots.ts";
+import { useGroupedScreenshots } from "../../../hooks/useGroupedScreenshots.ts";
+import { useCreatorScreenshots } from "../../../features/screenshots/api/getScreenshots.ts";
 import { useCreator } from "../../../features/creator/api/getCreator.ts";
 
 const Creators = () => {
@@ -23,14 +23,14 @@ const Creators = () => {
   // const [isCreatorLoading, setIsCreatorLoading] = useState<boolean>(false);
   const creator = searchParams.get("creator") || "";
 
-  const { groupCities } = useGroupedCities(creator);
+  const { groupScreenshots: groupCities } = useGroupedScreenshots(creator);
 
   const { error, data, isFetching } = useCreator(creator);
   const {
     error: cityFetchErr,
     data: creatorCities,
     isFetching: isFetchingCities,
-  } = useCreatorCities(creator);
+  } = useCreatorScreenshots(creator);
 
   const creatorDetails = data;
 

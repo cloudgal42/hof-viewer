@@ -2,8 +2,8 @@ import type { Config, Context } from "@netlify/edge-functions";
 import * as React from "https://esm.sh/react";
 import { renderToReadableStream } from "https://esm.sh/react-dom/server";
 import { HofErrorRes } from "../../src/types/HofErrorRes.ts";
-import { City } from "../../src/types/City.ts";
-import { groupCities } from "../../src/utils/groupCities.ts";
+import { Screenshot } from "../../src/types/City.ts";
+import { groupScreenshots } from "../../src/utils/groupScreenshots.ts";
 import { FetchError } from "../../src/types/FetchError.ts";
 
 const EMBED_CRAWLER_LIST = [
@@ -61,20 +61,20 @@ export default async function serveSkeletonPage(
       console.log(
         `User-Agent: ${userAgent}, IP: ${context.ip} requesting for city name of ${decodedCityId} by creator ${creator}`,
       );
-      data = await fetchCity<City[]>(
+      data = await fetchCity<Screenshot[]>(
         `https://halloffame.cs2.mtq.io/api/v1/screenshots?creatorId=${creator}`,
       );
     } else {
       console.log(
         `User-Agent: ${userAgent}, IP: ${context.ip} requesting for screenshot of ID ${decodedCityId}`,
       );
-      data = await fetchCity<City>(
+      data = await fetchCity<Screenshot>(
         `https://halloffame.cs2.mtq.io/api/v1/screenshots/${decodedCityId}`,
       );
     }
 
     const city = (Array.isArray(data))
-      ? groupCities(data).find((entry) =>
+      ? groupScreenshots(data).find((entry) =>
         entry.cityName.toLowerCase() === decodedCityId.toLowerCase()
       )
       : data;
@@ -83,9 +83,10 @@ export default async function serveSkeletonPage(
       console.log(
         `SUCCESS: Found ${city.cityName} by creator ${city.creator.creatorName}`,
       );
+
       status = 200;
-      const bestImageUrls = ("cities" in city)
-        ? city.cities
+      const bestImageUrls = ("screenshots" in city)
+        ? city.screenshots
           .sort((a, b) => b.favoritesCount - a.favoritesCount)
           .toSpliced(4)
           .map((entry) => entry.imageUrlFHD)

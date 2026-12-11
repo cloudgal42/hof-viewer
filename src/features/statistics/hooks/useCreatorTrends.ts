@@ -1,5 +1,5 @@
 import { useCreatorCitiesViewsAndFavorites } from "./useCreatorCitiesViewsAndFavorites.ts";
-import type { GroupedCities } from "../../../types/City.ts";
+import type { City } from "../../../types/City.ts";
 import type { GroupPeriod, TrendsWorkerInput } from "../types/TrendsData.ts";
 import { useTrendsWorker } from "./useTrendsWorker.ts";
 import { combineAllCities } from "../helpers/combineAllCities.ts";
@@ -22,7 +22,7 @@ export const useLegacyCreatorTrends = (
     isFetching,
     error,
     refetch,
-  } = useCreatorCitiesViewsAndFavorites<GroupedCities | undefined>(
+  } = useCreatorCitiesViewsAndFavorites<City | undefined>(
     creator.creatorName,
     (trendsData) => combineAllCities(trendsData),
   );

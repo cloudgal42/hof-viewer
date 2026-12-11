@@ -4,8 +4,8 @@ import { Accordion } from "react-bootstrap";
 import type { InsightData } from "../../types/InsightData";
 
 export const InsightListContainer = (
-  { paginatedCities, rankItemSlot }: {
-    paginatedCities: InsightData[];
+  { paginatedScreenshots, rankItemSlot }: {
+    paginatedScreenshots: InsightData[];
     rankItemSlot: (
       c: InsightData[],
       v: Virtualizer<HTMLDivElement, Element>,
@@ -15,7 +15,7 @@ export const InsightListContainer = (
   const parentRef = useRef<HTMLDivElement>(null);
 
   const virtualizer = useVirtualizer({
-    count: paginatedCities.length,
+    count: paginatedScreenshots.length,
     getScrollElement: () => parentRef.current,
     estimateSize: () => 130,
     directDomUpdates: true,
@@ -33,7 +33,7 @@ export const InsightListContainer = (
         className="list-unstyled position-relative"
 				flush
       >
-        {rankItemSlot(paginatedCities, virtualizer)}
+        {rankItemSlot(paginatedScreenshots, virtualizer)}
       </Accordion>
     </div>
   );

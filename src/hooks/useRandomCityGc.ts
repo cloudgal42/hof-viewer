@@ -6,7 +6,7 @@ import type {QueryClient} from "@tanstack/react-query";
 // 30 min
 const DEFAULT_GC_TIME = 1000 * 60 * 30;
 
-export const useRandomCityGc =
+export const useRandomScreenshotGc =
   (queryClient: QueryClient, callback?: () => void) => {
     const [isGcArmed, setIsGcArmed] = useState<boolean>(false);
     const [isAppFocused, setIsAppFocused]
