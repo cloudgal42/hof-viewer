@@ -1,10 +1,12 @@
 import { Badge, Button, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { NavLink, useParams, useSearchParams } from "react-router";
 import { ChevronDown, InfoCircle, Share } from "react-bootstrap-icons";
-import { lazy, Suspense, useState } from "react";
-import { DEFAULT_IMAGES_PER_PAGE } from "../../../features/screenshots/components/ScreenshotGallery/ScreenshotGallery.tsx";
+import { useState } from "react";
+import {
+  DEFAULT_IMAGES_PER_PAGE,
+  ScreenshotGallery,
+} from "../../../features/screenshots/components/ScreenshotGallery/ScreenshotGallery.tsx";
 
-import PlaceholderImg from "../../../assets/placeholder.svg";
 import { PlaceholderDetails } from "../../../features/screenshots/components/Details/PlaceholderDetails.tsx";
 import { CityTrends } from "../../../features/statistics/components/ScreenshotTrends/ScreenshotTrends.tsx";
 import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
@@ -20,7 +22,6 @@ import { shareContent } from "../../../features/screenshots/helpers/shareContent
 import { useScrollToTop } from "../../../hooks/useScrollToTop.ts";
 import { Helmet } from "@dr.pogodin/react-helmet";
 
-import { PlaceholderGallery } from "../../../features/screenshots/components/ScreenshotGallery/PlaceholderGallery.tsx";
 import { useTranslation } from "../../../hooks/useTranslation.ts";
 
 import "../../../features/screenshots/components/ScreenshotGallery/ScreenshotGallery.scss";
@@ -28,12 +29,6 @@ import "./ScreenshotDetails.css";
 import { ScreenshotRankItem } from "../../../features/screenshots/components/ScreenshotRankItem/ScreenshotRankItem.tsx";
 import { useScreenshotDetails } from "../../../features/screenshots/api/getScreenshot.ts";
 import { CombinedDetails } from "../../layouts/CombinedDetails.tsx";
-
-const ScreenshotGallery = lazy(() =>
-  import(
-    "../../../features/screenshots/components/ScreenshotGallery/ScreenshotGallery.tsx"
-  )
-);
 
 const ScreenshotDetails = () => {
   const [page, setPage] = useState<number>(1);
@@ -231,22 +226,7 @@ const ScreenshotDetails = () => {
       </AdaptiveHeader>
       <div className="main-wrapper m-auto">
         <section id="gallery" className="mt-3 position-relative">
-          <Suspense
-            fallback={
-              <>
-                {("screenshots" in cityDetails) ? <PlaceholderGallery /> : (
-                  <img
-                    src={PlaceholderImg}
-                    alt=""
-                    className="w-100"
-                    style={{ aspectRatio: "16/9" }}
-                  />
-                )}
-              </>
-            }
-          >
-            <ScreenshotGallery page={page} city={cityDetails} />
-          </Suspense>
+          <ScreenshotGallery page={page} city={cityDetails} />
           {/* TODO: Move this button to the CityGallery component. Research React's useContext hook */}
           {!isLastPage && (
             <Button

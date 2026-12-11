@@ -1,5 +1,5 @@
 import { AdaptiveHeader } from "../../../components/navigation/AdaptiveHeader/AdaptiveHeader.tsx";
-import { Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Dropdown, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { MoreActionsBtn } from "../../../components/buttons/MoreActionsBtn/MoreActionsBtn.tsx";
 import {
@@ -13,9 +13,8 @@ import {
 } from "react-bootstrap-icons";
 import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { PlaceholderDetails } from "../../../features/screenshots/components/Details/PlaceholderDetails.tsx";
-import PlaceholderImg from "../../../assets/placeholder.svg";
 
-import CityGallery from "../../../features/screenshots/components/ScreenshotGallery/ScreenshotGallery.tsx";
+import { ScreenshotGallery } from "../../../features/screenshots/components/ScreenshotGallery/ScreenshotGallery.tsx";
 import { CreatorPreviewTrigger } from "../../../features/creator/components/CreatorPreview/CreatorPreviewTrigger.tsx";
 import {
   PlaceholderHeaderWithControls,
@@ -188,18 +187,7 @@ const RandomCity = () => {
       </AdaptiveHeader>
       <div className="main-wrapper m-auto">
         <section id="gallery" className="mt-3 position-relative">
-          <Suspense
-            fallback={
-              <img
-                src={PlaceholderImg}
-                alt=""
-                className="w-100"
-                style={{ aspectRatio: "16/9" }}
-              />
-            }
-          >
-            <CityGallery page={1} city={data} />
-          </Suspense>
+          <ScreenshotGallery page={1} city={data} />
         </section>
         <section
           id="details"

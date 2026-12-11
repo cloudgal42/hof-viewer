@@ -30,7 +30,7 @@ interface GalleryProps {
 
 export const DEFAULT_IMAGES_PER_PAGE = 12;
 
-const CityGallery = ({ city, page }: GalleryProps) => {
+export const ScreenshotGallery = ({ city, page }: GalleryProps) => {
   const galleryRef = useRef<ILightGallery>(null);
   const [isImageLoaded, setIsImageLoaded] = useState<boolean>(false);
 
@@ -151,5 +151,3 @@ const CityGallery = ({ city, page }: GalleryProps) => {
     </>
   );
 };
-
-export default CityGallery;

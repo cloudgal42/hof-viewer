@@ -13,13 +13,10 @@ import { useTranslation } from "../../../../hooks/useTranslation";
 import { NavLink } from "react-router";
 import Markdown from "react-markdown";
 import { isEmptyObject } from "../../../../utils/isEmptyObject";
-// import CityGallery from "../CityGallery/CityGallery";
-import { lazy, Suspense, useContext } from "react";
+import { useContext } from "react";
 
-import PlaceholderImg from "../../../../assets/placeholder.svg";
 import { Conditions } from "../Conditions/Conditions";
-
-const CityGallery = lazy(() => import("../ScreenshotGallery/ScreenshotGallery"));
+import { ScreenshotGallery } from "../ScreenshotGallery/ScreenshotGallery";
 
 const RANK_COLOR = [
   "goldenrod",
@@ -43,8 +40,8 @@ export const ScreenshotRankItem = (
     <AccordionItem
       as="li"
       eventKey={city.id}
-			className="rounded-0 border-start-0 border-end-0 border-top-0 mx-1"
-			style={{"--bs-accordion-inner-border-radius": 0} as object}
+      className="rounded-0 border-start-0 border-end-0 border-top-0 mx-1"
+      style={{ "--bs-accordion-inner-border-radius": 0 } as object}
     >
       <AccordionHeader>
         <div className="w-100 row align-items-center gy-3">
@@ -104,16 +101,12 @@ export const ScreenshotRankItem = (
             className="d-flex align-items-center w-100"
             style={{ aspectRatio: "16/9" }}
           >
-            <Suspense fallback={
-							<img src={PlaceholderImg} className="w-100 h-100" alt="" />
-						}>
-              {isOpen && (
-                <CityGallery
-                  city={city}
-                  page={1}
-                />
-              )}
-            </Suspense>
+            {isOpen && (
+              <ScreenshotGallery
+                city={city}
+                page={1}
+              />
+            )}
           </div>
 
           <CardBody>
