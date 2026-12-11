@@ -25,11 +25,13 @@ import { DefaultHelmet } from "../../../components/misc/DefaultHelmet/DefaultHel
 import { NavLink, useOutletContext } from "react-router";
 import type { ContextType } from "../../App.tsx";
 import { useTranslation } from "../../../hooks/useTranslation.ts";
-import { useUnmount } from "usehooks-ts";
+import { useEventListener, useUnmount } from "usehooks-ts";
 
 import { useRandomAlgoSettings } from "../../../features/settings/hooks/useRandomAlgoSettings.ts";
 import { useRandomScreenshot } from "../../../features/screenshots/api/getWeightedScreenshot.ts";
 import { CombinedDetails } from "../../layouts/CombinedDetails.tsx";
+
+const DEBOUNCE_TIME = 500;
 
 const RandomCity = () => {
   const { dynamicCityName, creatorName } = useTranslation();
@@ -52,15 +54,36 @@ const RandomCity = () => {
 
   useScrollToTop();
 
-  function handlesetRandomCityPage(page: number) {
+  function handleSetRandomCityPage(page: number) {
     if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
     setRandomCityPage(page);
     setControlsDebounced(true);
 
     debounceTimerRef.current = setTimeout(() => {
       setControlsDebounced(false);
-    }, 300);
+    }, DEBOUNCE_TIME);
   }
+
+  useEventListener("keyup", (e) => {
+    const key = e.key;
+    if (
+      document.activeElement?.tagName !== "BODY" || e.metaKey ||
+      e.shiftKey || e.ctrlKey || controlsDebounced
+    ) return;
+
+    if (["ArrowRight", "ArrowLeft"].includes(key)) {
+      setControlsDebounced(true);
+      setRandomCityPage(
+        key === "ArrowRight"
+          ? randomCityPage + 1
+          : Math.max(0, randomCityPage - 1),
+      );
+
+      debounceTimerRef.current = setTimeout(() => {
+        setControlsDebounced(false);
+      }, DEBOUNCE_TIME);
+    }
+  });
 
   if (!navigator.onLine) {
     return (
@@ -94,7 +117,7 @@ const RandomCity = () => {
       >
         <Button
           variant="link"
-          onClick={() => handlesetRandomCityPage(randomCityPage - 1)}
+          onClick={() => handleSetRandomCityPage(randomCityPage - 1)}
           disabled={randomCityPage === 0 || controlsDebounced}
         >
           <span className="visually-hidden">To previous city</span>
@@ -176,7 +199,7 @@ const RandomCity = () => {
         </div>
         <Button
           variant="link"
-          onClick={() => handlesetRandomCityPage(randomCityPage + 1)}
+          onClick={() => handleSetRandomCityPage(randomCityPage + 1)}
           disabled={controlsDebounced}
         >
           <span className="visually-hidden">To next city</span>
