@@ -16,11 +16,12 @@ import lgAutoplay from "lightgallery/plugins/autoplay";
 
 import { useCallback, useRef, useState } from "react";
 import type { InitDetail } from "lightgallery/lg-events";
-import type { Screenshot, City } from "../../../../types/City.ts";
+import type { City, Screenshot } from "../../../../types/City.ts";
 import { GalleryImg } from "./GalleryImg.tsx";
 import { Eye, Heart } from "react-bootstrap-icons";
 import { isEmptyObject } from "../../../../utils/isEmptyObject.ts";
 import { fromDecimalTime } from "../../helpers/timeFormat.ts";
+import { AnimatePresence } from "motion/react";
 
 interface GalleryProps {
   city: Screenshot | City;
@@ -112,26 +113,29 @@ export const ScreenshotGallery = ({ city, page }: GalleryProps) => {
           : {}}
         className={`w-100 d-flex gap-1 flex-row flex-wrap ${galleryClassName}`}
       >
-        {currImageUrls.map((entry, i) => (
-          <GalleryImg
-            url={entry.thumb}
-            height={currImageUrls.length > 6 ? "150" : ""}
-            key={i}
-            onLoad={() => setIsImageLoaded(true)}
-            onClick={() => handleOpenGallery(i)}
-            hoverCaptions={("cities" in city && city.imageUrlFHD.length > 1) &&
-              (
-                <>
-                  <span className="d-flex align-items-center gap-1">
-                    <Heart /> {entry.cityRef.favoritesCount.toLocaleString()}
-                  </span>
-                  <span className="d-flex align-items-center gap-1">
-                    <Eye /> {entry.cityRef.viewsCount.toLocaleString()}
-                  </span>
-                </>
-              )}
-          />
-        ))}
+        <AnimatePresence mode="popLayout">
+          {currImageUrls.map((entry, i) => (
+            <GalleryImg
+              url={entry.thumb}
+              height={currImageUrls.length > 6 ? "150" : ""}
+              key={entry.thumb}
+              onLoad={() => setIsImageLoaded(true)}
+              onClick={() => handleOpenGallery(i)}
+              hoverCaptions={("screenshots" in city &&
+                city.imageUrlFHD.length > 1) &&
+                (
+                  <>
+                    <span className="d-flex align-items-center gap-1">
+                      <Heart /> {entry.cityRef.favoritesCount.toLocaleString()}
+                    </span>
+                    <span className="d-flex align-items-center gap-1">
+                      <Eye /> {entry.cityRef.viewsCount.toLocaleString()}
+                    </span>
+                  </>
+                )}
+            />
+          ))}
+        </AnimatePresence>
       </div>
       <div className="App">
         <LightGallery
