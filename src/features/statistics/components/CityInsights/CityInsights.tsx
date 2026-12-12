@@ -70,15 +70,15 @@ export const CityInsights = (
             paginatedScreenshots={paginatedScreenshots}
             rankItemSlot={rankItemSlot}
           />
-          {!showAll && (
+          {!showAll && paginatedScreenshots.length !== screenshots.length && (
             <Button
               type="button"
               className="w-100"
               variant="outline-primary"
               onClick={() => setShowAll(true)}
             >
-              Show all entries ({screenshots.length - paginatedScreenshots.length}{" "}
-              to load)
+              Show all entries ({screenshots.length -
+                paginatedScreenshots.length} to load)
             </Button>
           )}
         </div>
