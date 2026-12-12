@@ -1,6 +1,6 @@
 import { useLocation } from "react-router";
 import { API } from "../../../lib/apiClient";
-import type { Screenshot, City } from "../../../types/City";
+import type { City, Screenshot } from "../../../types/City";
 
 import { useGroupedScreenshots } from "../../../hooks/useGroupedScreenshots";
 import { useQuery } from "@tanstack/react-query";
@@ -40,8 +40,7 @@ export const useScreenshotDetails = (
 
   const { error, data, isFetching } = useQuery<Screenshot | undefined>({
     queryKey: ["city", { id: cityParam }],
-		// TODO: Remove the favorites and views params once we begin using the new stats API
-    queryFn: () => cityParam ? getScreenshot(cityParam, {favorites: true, views: true}) : undefined,
+    queryFn: () => cityParam ? getScreenshot(cityParam) : undefined,
     refetchOnWindowFocus: false,
     staleTime: 1000 * 60 * 10, // 10 minutes
     enabled: Boolean(
