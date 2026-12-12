@@ -11,7 +11,7 @@ export const CreatorPreviewPopoverBody = (
     showLinks: boolean;
   },
 ) => {
-  const { data, error } = useCreator(creator.creatorName);
+  const { data, error } = useCreator(creator.id);
 
   if (data) {
     return (
