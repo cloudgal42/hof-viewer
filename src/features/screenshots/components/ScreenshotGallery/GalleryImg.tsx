@@ -5,6 +5,7 @@ import { type MouseEventHandler, type ReactNode, useState } from "react";
 import "./GalleryImg.css";
 import "react-lazy-load-image-component/src/effects/opacity.css";
 import { motion } from "motion/react";
+import { isImageAlreadyLoaded } from "../../../../utils/isImageAlreadyLoaded";
 
 interface GalleryItemProps {
   url: string;
@@ -18,10 +19,7 @@ export const GalleryImg = (
   { url, hoverCaptions, height, onLoad, onClick }: GalleryItemProps,
 ) => {
   const [isError, setIsError] = useState<boolean>(false);
-  const imgObj = new Image();
-
-  imgObj.src = url;
-  const isImageAlreadyLoaded = imgObj.complete;
+  const isAlreadyLoaded = isImageAlreadyLoaded(url);
 
   if (isError) {
     return (
@@ -47,13 +45,13 @@ export const GalleryImg = (
       <LazyLoadImage
         wrapperClassName={`curr-img w-100`}
         className="w-100"
-        effect={isImageAlreadyLoaded ? undefined : "opacity"}
+        effect={isAlreadyLoaded ? undefined : "opacity"}
         src={url}
         alt=""
         height={height}
         onLoad={onLoad}
         onError={() => setIsError(true)}
-        visibleByDefault={isImageAlreadyLoaded}
+        visibleByDefault={isAlreadyLoaded}
         placeholder={
           <img
             src={PlaceholderImg}
