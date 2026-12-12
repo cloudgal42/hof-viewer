@@ -104,7 +104,6 @@ export const ScreenshotRankItem = (
             {isOpen && (
               <ScreenshotGallery
                 city={city}
-                page={1}
               />
             )}
           </div>

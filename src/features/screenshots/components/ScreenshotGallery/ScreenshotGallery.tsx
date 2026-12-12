@@ -18,24 +18,35 @@ import { useCallback, useRef, useState } from "react";
 import type { InitDetail } from "lightgallery/lg-events";
 import type { City, Screenshot } from "../../../../types/City.ts";
 import { GalleryImg } from "./GalleryImg.tsx";
-import { Eye, Heart } from "react-bootstrap-icons";
+import { ChevronDown, Eye, Heart } from "react-bootstrap-icons";
 import { isEmptyObject } from "../../../../utils/isEmptyObject.ts";
 import { fromDecimalTime } from "../../helpers/timeFormat.ts";
 import { AnimatePresence } from "motion/react";
+import { Button } from "react-bootstrap";
 
 interface GalleryProps {
   city: Screenshot | City;
   // imageUrls: string[];
-  page: number;
+  // page: number;
+  onHoverOrFocusLoadMore?: (val: boolean) => void;
+  onLoadMore?: () => void;
 }
 
 export const DEFAULT_IMAGES_PER_PAGE = 12;
 
-export const ScreenshotGallery = ({ city, page }: GalleryProps) => {
+export const ScreenshotGallery = (
+  { city, onHoverOrFocusLoadMore, onLoadMore }: GalleryProps,
+) => {
   const galleryRef = useRef<ILightGallery>(null);
   const [isImageLoaded, setIsImageLoaded] = useState<boolean>(false);
+  const [page, setPage] = useState<number>(1);
 
-  const lightboxItems = ("screenshots" in city)
+  const isLastPage =
+    (Math.ceil(city.imageUrlFHD.length / DEFAULT_IMAGES_PER_PAGE) - page) === 0;
+
+  const isCity = "screenshots" in city;
+
+  const lightboxItems = isCity
     ? [...city.screenshots]
       .sort((a, b) => {
         const cityADate = new Date(a.createdAt).getTime();
@@ -111,7 +122,9 @@ export const ScreenshotGallery = ({ city, page }: GalleryProps) => {
         style={lightboxItems.length <= 6 && !isImageLoaded
           ? { aspectRatio: "16/9" }
           : {}}
-        className={`w-100 d-flex gap-1 flex-row flex-wrap ${galleryClassName}`}
+        className={`w-100 d-flex gap-1 flex-row flex-wrap ${galleryClassName} ${
+          (!isCity || isCity && isLastPage) && "mb-3"
+        }`}
       >
         <AnimatePresence mode="popLayout">
           {currImageUrls.map((entry, i) => (
@@ -121,7 +134,7 @@ export const ScreenshotGallery = ({ city, page }: GalleryProps) => {
               key={entry.thumb}
               onLoad={() => setIsImageLoaded(true)}
               onClick={() => handleOpenGallery(i)}
-              hoverCaptions={("screenshots" in city &&
+              hoverCaptions={(isCity &&
                 city.imageUrlFHD.length > 1) &&
                 (
                   <>
@@ -152,6 +165,25 @@ export const ScreenshotGallery = ({ city, page }: GalleryProps) => {
           licenseKey="0000-0000-000-000" // FIXME
         />
       </div>
+      {onHoverOrFocusLoadMore && !isLastPage && isCity && (
+        <Button
+          variant="outline"
+          style={{ border: "none", backgroundColor: "transparent" }}
+          className="p-0 d-flex justify-content-center position-relative m-auto mt-3 mb-3"
+          id="loadMoreBtn"
+          onClick={() => {
+            setPage(page + 1);
+            if (onLoadMore) onLoadMore();
+          }}
+          onFocus={() => onHoverOrFocusLoadMore(true)}
+          onBlur={() => onHoverOrFocusLoadMore(false)}
+          onMouseEnter={() => onHoverOrFocusLoadMore(true)}
+          onMouseLeave={() => onHoverOrFocusLoadMore(false)}
+        >
+          <p className="mb-0">Load More</p>
+          <ChevronDown width="24" height="24" />
+        </Button>
+      )}
     </>
   );
 };

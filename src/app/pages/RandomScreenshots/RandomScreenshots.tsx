@@ -210,7 +210,7 @@ const RandomCity = () => {
       </AdaptiveHeader>
       <div className="main-wrapper m-auto">
         <section id="gallery" className="mt-3 position-relative">
-          <ScreenshotGallery page={1} city={data} />
+          <ScreenshotGallery city={data} />
         </section>
         <section
           id="details"

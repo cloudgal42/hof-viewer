@@ -1,9 +1,8 @@
 import { Badge, Button, OverlayTrigger, Tooltip } from "react-bootstrap";
 import { NavLink, useParams, useSearchParams } from "react-router";
-import { ChevronDown, InfoCircle, Share } from "react-bootstrap-icons";
+import { InfoCircle, Share } from "react-bootstrap-icons";
 import { useState } from "react";
 import {
-  DEFAULT_IMAGES_PER_PAGE,
   ScreenshotGallery,
 } from "../../../features/screenshots/components/ScreenshotGallery/ScreenshotGallery.tsx";
 
@@ -31,7 +30,6 @@ import { useScreenshotDetails } from "../../../features/screenshots/api/getScree
 import { CombinedDetails } from "../../layouts/CombinedDetails.tsx";
 
 const ScreenshotDetails = () => {
-  const [page, setPage] = useState<number>(1);
   const [isLoadMoreHovered, setIsLoadMoreHovered] = useState<boolean>(false);
 
   const [searchParams] = useSearchParams();
@@ -110,8 +108,6 @@ const ScreenshotDetails = () => {
   const imageUrlFHD = !Array.isArray(cityDetails.imageUrlFHD)
     ? [cityDetails.imageUrlFHD]
     : cityDetails.imageUrlFHD;
-  const isLastPage =
-    (Math.ceil(imageUrlFHD.length / DEFAULT_IMAGES_PER_PAGE) - page) === 0;
   // Used for embeds via OpenGraph meta tags
   const bestImageUrls = ("screenshots" in cityDetails)
     ? cityDetails.screenshots
@@ -226,29 +222,16 @@ const ScreenshotDetails = () => {
       </AdaptiveHeader>
       <div className="main-wrapper m-auto">
         <section id="gallery" className="mt-3 position-relative">
-          <ScreenshotGallery page={page} city={cityDetails} />
-          {/* TODO: Move this button to the CityGallery component. Research React's useContext hook */}
-          {!isLastPage && (
-            <Button
-              variant="outline"
-              style={{ border: "none", backgroundColor: "transparent" }}
-              className="p-0 d-flex justify-content-center position-relative m-auto mt-3"
-              id="loadMoreBtn"
-              onClick={() => setPage(page + 1)}
-              onFocus={() => setIsLoadMoreHovered(true)}
-              onBlur={() => setIsLoadMoreHovered(false)}
-              onMouseEnter={() => setIsLoadMoreHovered(true)}
-              onMouseLeave={() => setIsLoadMoreHovered(false)}
-            >
-              <p className="mb-0">Load More</p>
-              <ChevronDown width="24" height="24" />
-            </Button>
-          )}
+          <ScreenshotGallery
+            city={cityDetails}
+            onHoverOrFocusLoadMore={setIsLoadMoreHovered}
+						onLoadMore={() => setIsLoadMoreHovered(false)}
+          />
         </section>
         <section
           id="details"
-          className={`mt-3 position-relative ${
-            (isLoadMoreHovered && !isLastPage) && "load-more-hovered"
+          className={` position-relative ${
+            isLoadMoreHovered && "load-more-hovered"
           }`}
         >
           <CombinedDetails
@@ -261,7 +244,7 @@ const ScreenshotDetails = () => {
         <section
           id="trends"
           className={`mt-3 position-relative ${
-            (isLoadMoreHovered && !isLastPage) && "load-more-hovered"
+            isLoadMoreHovered && "load-more-hovered"
           }`}
         >
           <CityTrends
@@ -275,7 +258,7 @@ const ScreenshotDetails = () => {
           <section
             id="insights"
             className={`mt-3 position-relative ${
-              (isLoadMoreHovered && !isLastPage) && "load-more-hovered"
+              isLoadMoreHovered && "load-more-hovered"
             }`}
           >
             <CityInsights
