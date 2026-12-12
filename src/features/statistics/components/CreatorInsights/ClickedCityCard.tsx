@@ -3,7 +3,7 @@ import {Card, CloseButton} from "react-bootstrap";
 import 'react-lazy-load-image-component/src/effects/black-and-white.css';
 import {ArrowUpRight, Eye, Heart, Person, SquareFill} from "react-bootstrap-icons";
 import type {PercentageStat} from "../../types/PercentageStat.ts";
-import {CardImg} from "../../../../components/misc/CardImg/CardImg.tsx";
+import {ControlledImg} from "../../../../components/misc/CardImg/ControlledImg.tsx";
 
 interface ClickedCityCardProps {
   data: PercentageStat;
@@ -15,7 +15,7 @@ export const ClickedCityCard = ({data, visibility, setVisibility}: ClickedCityCa
   if (visibility) {
     return (
       <Card className="mb-3 row flex-md-row gx-0 position-relative">
-        <CardImg
+        <ControlledImg
           key={data.details.imageUrlFHD}
           wrapperClassName="col-12 col-md-4 w-100 w-md-25"
           className="h-100 w-100 object-fit-cover"

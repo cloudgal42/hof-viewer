@@ -5,7 +5,7 @@ import type { Mod } from "../../../../types/Mod.ts";
 
 import pdxModsIcon from "../../assets/pdx-mods.webp";
 import skyveIcon from "../../assets/skyve.webp";
-import { CardImg } from "../../../../components/misc/CardImg/CardImg.tsx";
+import { ControlledImg } from "../../../../components/misc/CardImg/ControlledImg.tsx";
 import { SkyveCompatibility } from "../SkyveCompatibility/SkyveCompatibility.tsx";
 
 interface ModCardProps {
@@ -21,7 +21,7 @@ const formatter = new Intl.NumberFormat(undefined, {
 export const FeatModCard = ({ showcasedMod }: ModCardProps) => {
   return (
     <Card className="row flex-sm-row gx-0">
-      <CardImg
+      <ControlledImg
         wrapperClassName="col-12 col-sm-5 col-md-4 w-100 w-sm-33 w-md-25"
         className="h-100 w-100 object-fit-cover"
         src={showcasedMod?.thumbnailUrl}

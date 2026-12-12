@@ -7,7 +7,7 @@ import {
   CardBody,
 } from "react-bootstrap";
 import type { Screenshot } from "../../../../types/City";
-import { CardImg } from "../../../../components/misc/CardImg/CardImg";
+import { ControlledImg } from "../../../../components/misc/CardImg/ControlledImg";
 import { BoxArrowUpRight, Eye, Heart, People } from "react-bootstrap-icons";
 import { useTranslation } from "../../../../hooks/useTranslation";
 import { NavLink } from "react-router";
@@ -57,7 +57,7 @@ export const ScreenshotRankItem = (
             </small>
           </div>
           <div className="col-auto">
-            <CardImg
+            <ControlledImg
               src={city.imageUrlThumbnail}
               alt=""
               width="64"

@@ -5,7 +5,7 @@ import type {Mod} from "../../../../types/Mod.ts";
 import pdxModsIcon from "../../assets/pdx-mods.webp";
 import skyveIcon from "../../assets/skyve.webp";
 import 'react-lazy-load-image-component/src/effects/black-and-white.css';
-import {CardImg} from "../../../../components/misc/CardImg/CardImg.tsx";
+import {ControlledImg} from "../../../../components/misc/CardImg/ControlledImg.tsx";
 import {SkyveCompatibility} from "../SkyveCompatibility/SkyveCompatibility.tsx";
 
 interface ModListProps {
@@ -22,7 +22,7 @@ export const ModCard = ({mod, isCompactMode}: ModListProps) => {
   return (
     <Card>
       {!isCompactMode &&
-        <CardImg
+        <ControlledImg
           wrapperClassName="col-12 col-md-4 w-100"
           className="h-100 w-100 object-fit-cover"
           src={mod.thumbnailUrl}

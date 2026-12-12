@@ -1,5 +1,5 @@
 import { OverlayTrigger, Popover, PopoverBody } from "react-bootstrap";
-import { CardImg } from "../../../../components/misc/CardImg/CardImg.tsx";
+import { ControlledImg } from "../../../../components/misc/CardImg/ControlledImg.tsx";
 import { SkyveCompatibilityBadge } from "./SkyveCompatibilityBadge.tsx";
 import type { Mod } from "../../../../types/Mod.ts";
 import { useState } from "react";
@@ -41,7 +41,7 @@ export const SkyveCompatibility = (
           >
             <section className="d-flex gap-3 mb-3 align-items-center">
               <div>
-                <CardImg
+                <ControlledImg
                   width={64}
                   height={64}
                   style={{ aspectRatio: "1/1" }}

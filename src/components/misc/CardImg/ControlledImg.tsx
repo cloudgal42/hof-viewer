@@ -13,7 +13,7 @@ interface CardImgTopProps {
   effect: Effect | undefined;
 }
 
-export const CardImg = (props: CardImgTopProps) => {
+export const ControlledImg = (props: CardImgTopProps) => {
   const [isError, setIsError] = useState<boolean>(false);
 
   if (isError) return (

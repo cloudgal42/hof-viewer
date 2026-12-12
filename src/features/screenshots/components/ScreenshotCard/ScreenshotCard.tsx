@@ -7,7 +7,7 @@ import {
 } from "react-bootstrap-icons";
 import { NavLink } from "react-router";
 import type { Screenshot, City } from "../../../../types/City.ts";
-import { CardImg } from "../../../../components/misc/CardImg/CardImg.tsx";
+import { ControlledImg } from "../../../../components/misc/CardImg/ControlledImg.tsx";
 
 import "react-lazy-load-image-component/src/effects/black-and-white.css";
 import "./ScreenshotCard.css";
@@ -45,7 +45,7 @@ export const ScreenshotCard =	({ city }: ScreenshotCardProps) => {
         state={{placeholderData: city}}
       >
         <div className="position-relative overflow-hidden">
-          <CardImg
+          <ControlledImg
             wrapperClassName="d-inline"
             className="card-img-top"
             effect="black-and-white"
