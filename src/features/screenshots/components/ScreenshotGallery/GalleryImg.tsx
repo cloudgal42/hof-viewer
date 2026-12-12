@@ -39,7 +39,7 @@ export const GalleryImg = (
       style={{ backgroundColor: "#868e96" }}
       onClick={onClick}
       aria-label="Open image on lightbox"
-      exit={{ opacity: 0, zIndex: 9999 }}
+      exit={{ opacity: 0, zIndex: 2 }}
       transition={{ duration: 0.3 }}
     >
       <LazyLoadImage
