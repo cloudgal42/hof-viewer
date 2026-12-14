@@ -1,5 +1,5 @@
 import { Alert, Button, Card, Spinner } from "react-bootstrap";
-import type { Screenshot, City } from "../../../../types/City.ts";
+import type { City, Screenshot } from "../../../../types/City.ts";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { useIntersectionObserver } from "usehooks-ts";
 
@@ -79,10 +79,7 @@ export const CityTrends = (
 
   let trendsBody;
 
-  // FIXME: Remake this function
-  const chartName = `${formatActiveTrends(activeTrends)} per ${
-    groupPeriod === "halfyear" ? "6 months" : groupPeriod
-  }`;
+  const chartName = `${formatActiveTrends(activeTrends)} per ${groupPeriod}`;
 
   const requireLoadingStatus = isLoading || isFetching || isProcessing;
   const cityTimestamps = "screenshots" in city

@@ -1,11 +1,11 @@
 import type { Favorites, Views } from "../../../types/City.ts";
 
 // TODO: Remove "halfyear" from options
-export type GroupPeriod = "day" | "week" | "month" | "halfyear" | "year";
+export type GroupPeriod = "day" | "week" | "month" | "year";
 
 export interface WorkerParams {
   inputData: TrendsWorkerInput;
-  period: "day" | "week" | "month" | "halfyear" | "year";
+  period: GroupPeriod;
   type: string;
 }
 

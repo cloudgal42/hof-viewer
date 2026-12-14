@@ -56,9 +56,7 @@ export const CreatorTrends = (
 
   let trendsBody;
 
-  const chartName = `${formatActiveTrends(activeTrends)} per ${
-    groupPeriod === "halfyear" ? "6 months" : groupPeriod
-  }`;
+  const chartName = `${formatActiveTrends(activeTrends)} per ${groupPeriod}`;
 
   const requireManualFetch = false;
   const isProcessing = false;
