@@ -1,10 +1,4 @@
-import {
-  Alert,
-  Button,
-  FormCheck,
-  ProgressBar,
-  Spinner,
-} from "react-bootstrap";
+import { Alert, Button, FormCheck, Spinner } from "react-bootstrap";
 import { Bar } from "react-chartjs-2";
 import { useTheme } from "../../../../hooks/useTheme";
 import { CONFIG } from "../../../../config/Config";
@@ -48,8 +42,6 @@ export const TrendsChart = (
     isTrendsStale,
     requireLoadingStatus,
     refetch,
-    isProcessing,
-    progress,
     trendsData,
     activeTrends,
     chartName,
@@ -59,8 +51,6 @@ export const TrendsChart = (
     isTrendsStale?: boolean;
     requireLoadingStatus: boolean;
     refetch: () => void;
-    isProcessing: boolean;
-    progress: number;
     trendsData: TrendsHookData;
     activeTrends: ActiveTrends;
     groupPeriod: GroupPeriod;
@@ -231,35 +221,16 @@ export const TrendsChart = (
             requireLoadingStatus && "spinner-container-active"
           } position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center`}
         >
-          {isProcessing
-            ? (
-              <>
-                <ProgressBar
-                  className="w-100"
-                  id="trendProgress"
-                  now={progress}
-                />
-                <label
-                  htmlFor="trendProgress"
-                  className="mt-2 text-center"
-                  id="spinnerLabel"
-                >
-                  Processing stats... {Math.round(progress)}%
-                </label>
-              </>
-            )
-            : (
-              <>
-                <Spinner
-                  animation="border"
-                  aria-describedby="spinnerLabel"
-                  role="status"
-                />
-                <p className="mt-2 text-center" id="spinnerLabel">
-                  Fetching data...
-                </p>
-              </>
-            )}
+          <>
+            <Spinner
+              animation="border"
+              aria-describedby="spinnerLabel"
+              role="status"
+            />
+            <p className="mt-2 text-center" id="spinnerLabel">
+              Fetching data...
+            </p>
+          </>
         </div>
         <div
           className={`position-relative trends-chart-container ${

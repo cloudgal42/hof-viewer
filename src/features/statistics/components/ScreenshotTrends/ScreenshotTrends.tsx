@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Spinner } from "react-bootstrap";
+import { Card } from "react-bootstrap";
 import type { City, Screenshot } from "../../../../types/City.ts";
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { useIntersectionObserver } from "usehooks-ts";
@@ -72,60 +72,16 @@ export const CityTrends = (
     city,
   });
 
-  const requireManualFetch = false;
-  const isProcessing = false;
-  const workerError = null;
-  const progress = 100;
-
   let trendsBody;
 
   const chartName = `${formatActiveTrends(activeTrends)} per ${groupPeriod}`;
 
-  const requireLoadingStatus = isLoading || isFetching || isProcessing;
+  const requireLoadingStatus = isLoading || isFetching;
   const cityTimestamps = "screenshots" in city
     ? city.screenshots.map((c) => c.createdAt)
     : undefined;
 
-  if (requireManualFetch) {
-    trendsBody = (
-      <Alert variant="warning" className="my-3">
-        <p className="mb-2">
-          <strong>Warning:</strong> Loading trends for grouped screenshots{" "}
-          <strong>
-            will be performance intensive
-          </strong>{" "}
-          on the Hall of Fame server and potentially your browser,{" "}
-          <strong>
-            especially on popular accounts
-          </strong>. Do you want to continue?
-        </p>
-        <Button
-          variant="outline-warning"
-          className={context.theme === "light" ? "text-reset" : ""}
-          onClick={() =>
-            !trendsData.viewsData && !trendsData.favoritesData &&
-            !trendsData.uniqueViewsData && refetch()}
-          disabled={isFetching}
-        >
-          {isFetching
-            ? (
-              <>
-                Fetching data from HoF...
-                <Spinner
-                  animation="border"
-                  className="ms-2"
-                  role="status"
-                  size="sm"
-                >
-                  <span className="visually-hidden">Loading...</span>
-                </Spinner>
-              </>
-            )
-            : "Load trends"}
-        </Button>
-      </Alert>
-    );
-  } else if (
+  if (
     fetchError && !fetchError.message.includes("grouped screenshots") ||
     error && city && Array.isArray(city.imageUrlFHD)
   ) {
@@ -146,8 +102,6 @@ export const CityTrends = (
       <TrendsChart
         requireLoadingStatus={requireLoadingStatus}
         refetch={refetch}
-        isProcessing={isProcessing}
-        progress={progress}
         trendsData={trendsData}
         activeTrends={activeTrends}
         groupPeriod={groupPeriod}

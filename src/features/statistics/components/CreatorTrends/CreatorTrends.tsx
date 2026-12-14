@@ -1,4 +1,4 @@
-import { Alert, Button, Card, Spinner } from "react-bootstrap";
+import { Card } from "react-bootstrap";
 import { TrendTypeToggle } from "../ScreenshotTrends/TrendTypeToggle.tsx";
 import { GroupBySelect } from "../ScreenshotTrends/GroupBySelect.tsx";
 import { useIntersectionObserver } from "usehooks-ts";
@@ -58,55 +58,12 @@ export const CreatorTrends = (
 
   const chartName = `${formatActiveTrends(activeTrends)} per ${groupPeriod}`;
 
-  const requireManualFetch = false;
-  const isProcessing = false;
-  const progress = 100;
-
   const cityTimestamps = creatorCities
     ? creatorCities.map((c) => c.createdAt)
     : undefined;
   const requireLoadingStatus = isLoading || isFetching;
 
-  if (requireManualFetch) {
-    trendsBody = (
-      <Alert variant="warning" className="my-3">
-        <p className="mb-2">
-          <strong>Warning:</strong> Loading trends for creators{" "}
-          <strong>
-            will be performance intensive
-          </strong>{" "}
-          on the Hall of Fame server and potentially your browser,{" "}
-          <strong>
-            especially on popular accounts
-          </strong>. Do you want to continue?
-        </p>
-        <Button
-          variant="outline-warning"
-          className={context.theme === "light" ? "text-reset" : ""}
-          onClick={() =>
-            !trendsData.viewsData && !trendsData.uniqueViewsData &&
-            !trendsData.favoritesData && refetch()}
-          disabled={isFetching}
-        >
-          {isFetching
-            ? (
-              <>
-                Fetching data from HoF...
-                <Spinner
-                  animation="border"
-                  className="ms-2"
-                  role="status"
-                  size="sm"
-                >
-                  <span className="visually-hidden">Loading...</span>
-                </Spinner>
-              </>
-            )
-            : "Load trends"}
-        </Button>
-      </Alert>
-    );
-  } else if (fetchError) {
+  if (fetchError) {
     trendsBody = (
       <ErrorScreen
         errorSummary="Failed to get views/favorites data timestamps of this creator :("
@@ -124,8 +81,6 @@ export const CreatorTrends = (
       <TrendsChart
         requireLoadingStatus={requireLoadingStatus}
         refetch={refetch}
-        isProcessing={isProcessing}
-        progress={progress}
         trendsData={trendsData}
         activeTrends={activeTrends}
         chartName={chartName}
