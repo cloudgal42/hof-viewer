@@ -1,19 +1,23 @@
 import Form from "react-bootstrap/Form";
-import {handleSetSearchParams} from "../../../../../utils/searchParamHandlers.ts";
+import { handleSetSearchParams } from "../../../../../utils/searchParamHandlers.ts";
 
 interface SortDropdownProps {
   searchParams: URLSearchParams;
   setSearchParams: (searchParams: URLSearchParams) => void;
 }
 
-export const SortDropdown = ({searchParams, setSearchParams}: SortDropdownProps) => {
+export const SortDropdown = (
+  { searchParams, setSearchParams }: SortDropdownProps,
+) => {
   return (
     <Form.Select
       id="sortByDropdown"
       name="sortBy"
       aria-label="Sort By"
       onChange={(e) => {
-        setSearchParams(handleSetSearchParams(searchParams, "sortBy", e.currentTarget.value));
+        setSearchParams(
+          handleSetSearchParams(searchParams, "sortBy", e.currentTarget.value),
+        );
       }}
       defaultValue={searchParams.get("sortBy") || "date"}
     >
@@ -24,5 +28,5 @@ export const SortDropdown = ({searchParams, setSearchParams}: SortDropdownProps)
       <option value="name">Name (Latinized)</option>
       <option value="population">Population</option>
     </Form.Select>
-  )
-}
+  );
+};

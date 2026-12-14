@@ -4,14 +4,14 @@ import { Details } from "../../features/screenshots/components/Details/Details";
 import { FeatModCard } from "../../features/playset/components/FeatModCard/FeatModCard";
 import { PlaceholderFeatModCard } from "../../features/playset/components/FeatModCard/PlaceholderFeatModCard";
 import { Playset } from "../../features/playset/components/Playset/Playset";
-import type { Screenshot, City } from "../../types/City";
+import type { City, Screenshot } from "../../types/City";
 
 export const CombinedDetails = (
   { cityDetails, isFetching, error, hideRank }: {
     cityDetails: Screenshot | City;
     isFetching: boolean;
     error: Error | null;
-		hideRank?: boolean
+    hideRank?: boolean;
   },
 ) => {
   let featModSlot;
@@ -40,7 +40,7 @@ export const CombinedDetails = (
     <Details
       cityDetails={cityDetails}
       featModSlot={featModSlot}
-			hideRank={hideRank}
+      hideRank={hideRank}
     >
       <Playset city={cityDetails} />
     </Details>

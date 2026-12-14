@@ -1,9 +1,13 @@
 import { DropdownSetting } from "../SettingsComponents/DropdownSetting.tsx";
-import type {DisplayModes, TranslateOptions} from "../../../../types/TranslationSettings.ts";
-import {useTranslationSettings} from "../../hooks/useTranslationSettings.ts";
+import type {
+  DisplayModes,
+  TranslateOptions,
+} from "../../../../types/TranslationSettings.ts";
+import { useTranslationSettings } from "../../hooks/useTranslationSettings.ts";
 
 export const TranslationSection = () => {
-  const [translationSettings, setTranslationSettings, defaultSettings] = useTranslationSettings();
+  const [translationSettings, setTranslationSettings, defaultSettings] =
+    useTranslationSettings();
 
   return (
     <section id="translation">
@@ -14,15 +18,18 @@ export const TranslationSection = () => {
         name="displayCityNames"
         value={translationSettings.displayCityNames}
         ogValue={defaultSettings.displayCityNames}
-        onClickReset={() => setTranslationSettings({
-          ...translationSettings,
-          displayCityNames: defaultSettings.displayCityNames
-        })}
-        onChange={e => {
-          if (["both", "original", "translated"].includes(e.currentTarget.value)) {
+        onClickReset={() =>
+          setTranslationSettings({
+            ...translationSettings,
+            displayCityNames: defaultSettings.displayCityNames,
+          })}
+        onChange={(e) => {
+          if (
+            ["both", "original", "translated"].includes(e.currentTarget.value)
+          ) {
             setTranslationSettings({
               ...translationSettings,
-              displayCityNames: e.currentTarget.value as DisplayModes
+              displayCityNames: e.currentTarget.value as DisplayModes,
             });
           }
         }}
@@ -40,15 +47,20 @@ export const TranslationSection = () => {
         name="translateCityType"
         value={translationSettings.translateCityType}
         ogValue={defaultSettings.translateCityType}
-        onClickReset={() => setTranslationSettings({
-          ...translationSettings,
-          translateCityType: defaultSettings.translateCityType
-        })}
-        onChange={e => {
-          if (["none", "transliterate", "translate"].includes(e.currentTarget.value)) {
+        onClickReset={() =>
+          setTranslationSettings({
+            ...translationSettings,
+            translateCityType: defaultSettings.translateCityType,
+          })}
+        onChange={(e) => {
+          if (
+            ["none", "transliterate", "translate"].includes(
+              e.currentTarget.value,
+            )
+          ) {
             setTranslationSettings({
               ...translationSettings,
-              translateCityType: e.currentTarget.value as TranslateOptions
+              translateCityType: e.currentTarget.value as TranslateOptions,
             });
           }
         }}
@@ -64,15 +76,20 @@ export const TranslationSection = () => {
         name="translateCreatorType"
         value={translationSettings.translateCreatorType}
         ogValue={defaultSettings.translateCreatorType}
-        onClickReset={() => setTranslationSettings({
-          ...translationSettings,
-          translateCreatorType: defaultSettings.translateCreatorType
-        })}
-        onChange={e => {
-          if (["none", "transliterate", "translate"].includes(e.currentTarget.value)) {
+        onClickReset={() =>
+          setTranslationSettings({
+            ...translationSettings,
+            translateCreatorType: defaultSettings.translateCreatorType,
+          })}
+        onChange={(e) => {
+          if (
+            ["none", "transliterate", "translate"].includes(
+              e.currentTarget.value,
+            )
+          ) {
             setTranslationSettings({
               ...translationSettings,
-              translateCreatorType: e.currentTarget.value as TranslateOptions
+              translateCreatorType: e.currentTarget.value as TranslateOptions,
             });
           }
         }}

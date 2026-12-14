@@ -15,7 +15,8 @@ export const CreatorInsights = ({ cities }: { cities: City[] }) => {
     ...city,
     imageUrl4K: city.imageUrl4K[city.imageUrl4K.length - 1],
     imageUrlFHD: city.imageUrlFHD[city.imageUrlFHD.length - 1],
-    imageUrlThumbnail: city.imageUrlThumbnail[city.imageUrlThumbnail.length - 1],
+    imageUrlThumbnail:
+      city.imageUrlThumbnail[city.imageUrlThumbnail.length - 1],
     backgroundColor: getRandomColor(),
   }));
 
@@ -30,7 +31,8 @@ export const CreatorInsights = ({ cities }: { cities: City[] }) => {
         data: [100 * (entry.favoritesCount / totalFavorites)],
         backgroundColor: entry.backgroundColor,
         details: entry,
-        link: `/city/${entry.cityName}?groupStatus=on&creator=${entry.creator.creatorName}`
+        link:
+          `/city/${entry.cityName}?groupStatus=on&creator=${entry.creator.creatorName}`,
       };
     });
 
@@ -45,7 +47,8 @@ export const CreatorInsights = ({ cities }: { cities: City[] }) => {
         data: [100 * (entry.viewsCount / totalViews)],
         backgroundColor: entry.backgroundColor,
         details: entry,
-        link: `/city/${entry.cityName}?groupStatus=on&creator=${entry.creator.creatorName}`
+        link:
+          `/city/${entry.cityName}?groupStatus=on&creator=${entry.creator.creatorName}`,
       };
     });
 

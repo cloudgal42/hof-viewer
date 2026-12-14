@@ -1,6 +1,6 @@
 import "./SectionNav.scss";
-import {BackButton} from "../../../../components/buttons/BackButton/BackButton.tsx";
-import {Brush, Buildings, Dice3, Translate} from "react-bootstrap-icons";
+import { BackButton } from "../../../../components/buttons/BackButton/BackButton.tsx";
+import { Brush, Buildings, Dice3, Translate } from "react-bootstrap-icons";
 
 export const SectionNav = () => {
   return (
@@ -18,36 +18,36 @@ export const SectionNav = () => {
         {/*    }*/}
         {/*  }*/}
         {/*}}>*/}
-          <nav>
-            <ul className="nav nav-pills flex-lg-column">
-              <li className="nav-item">
-                <a className="nav-link link-body-emphasis" href="#appearance">
-                  <Brush className="me-2" />
-                  Appearance
-                </a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link link-body-emphasis" href="#groupedCities">
-                  <Buildings className="me-2" />
-                  Grouped Cities
-                </a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link link-body-emphasis" href="#translation">
-                  <Translate className="me-2" />
-                  Translation
-                </a>
-              </li>
-              <li className="nav-item">
-                <a className="nav-link link-body-emphasis" href="#algoSettings">
-                  <Dice3 className="me-2" />
-                  Random Algorithm
-                </a>
-              </li>
-            </ul>
-          </nav>
+        <nav>
+          <ul className="nav nav-pills flex-lg-column">
+            <li className="nav-item">
+              <a className="nav-link link-body-emphasis" href="#appearance">
+                <Brush className="me-2" />
+                Appearance
+              </a>
+            </li>
+            <li className="nav-item">
+              <a className="nav-link link-body-emphasis" href="#groupedCities">
+                <Buildings className="me-2" />
+                Grouped Cities
+              </a>
+            </li>
+            <li className="nav-item">
+              <a className="nav-link link-body-emphasis" href="#translation">
+                <Translate className="me-2" />
+                Translation
+              </a>
+            </li>
+            <li className="nav-item">
+              <a className="nav-link link-body-emphasis" href="#algoSettings">
+                <Dice3 className="me-2" />
+                Random Algorithm
+              </a>
+            </li>
+          </ul>
+        </nav>
         {/*</ScrollSpy>*/}
       </section>
     </div>
-  )
-}
+  );
+};

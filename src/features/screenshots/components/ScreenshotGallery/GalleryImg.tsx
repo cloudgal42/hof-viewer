@@ -56,7 +56,7 @@ export const GalleryImg = (
           <img
             src={PlaceholderImg}
             className="w-100"
-						height={height}
+            height={height}
             style={{ aspectRatio: "16/9" }}
             alt=""
           />

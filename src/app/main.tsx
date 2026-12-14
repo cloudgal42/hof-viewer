@@ -13,9 +13,13 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RandomScreenshotGcProvider } from "./providers/RandomScreenshotGcProvider.tsx";
 
 const Home = lazy(() => import("./pages/Home/Home.tsx"));
-const ScreenshotDetails = lazy(() => import("./pages/ScreenshotDetails/ScreenshotDetails.tsx"));
+const ScreenshotDetails = lazy(() =>
+  import("./pages/ScreenshotDetails/ScreenshotDetails.tsx")
+);
 const Creators = lazy(() => import("./pages/Creators/Creators.tsx"));
-const RandomScreenshot = lazy(() => import("./pages/RandomScreenshots/RandomScreenshots.tsx"));
+const RandomScreenshot = lazy(() =>
+  import("./pages/RandomScreenshots/RandomScreenshots.tsx")
+);
 const Settings = lazy(() => import("./pages/Settings/Settings.tsx"));
 const About = lazy(() => import("./pages/About/About.tsx"));
 
@@ -48,7 +52,10 @@ createRoot(document.getElementById("root")!).render(
                   <Routes>
                     <Route path="/" element={<App />}>
                       <Route index element={<Home />} />
-                      <Route path="city/:city" element={<ScreenshotDetails />} />
+                      <Route
+                        path="city/:city"
+                        element={<ScreenshotDetails />}
+                      />
                       <Route path="creators" element={<Creators />} />
                       <Route path="random" element={<RandomScreenshot />} />
                       <Route path="settings" element={<Settings />} />

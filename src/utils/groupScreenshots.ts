@@ -1,7 +1,7 @@
-import type { Screenshot, City } from "../types/City.ts";
+import type { City, Screenshot } from "../types/City.ts";
 import type { GroupedCityRowSetting } from "../types/GroupedCityRowSetting.ts";
-import type {CityNameProperties} from "../types/CityNameProperties.ts";
-import {getUniqueCityNameProperties} from "./uniqueCityNameProperties.ts";
+import type { CityNameProperties } from "../types/CityNameProperties.ts";
+import { getUniqueCityNameProperties } from "./uniqueCityNameProperties.ts";
 
 interface TotalScreenshotStats {
   combinedStats?: City;
@@ -21,7 +21,8 @@ export function groupScreenshots(
 ) {
   let groupedScreenshots: UncombinedScreenshots[][] = [];
   const groupedCities: City[] = [];
-  const hasSettingsForCityCreator = typeof customGroupedSettings !== "undefined";
+  const hasSettingsForCityCreator =
+    typeof customGroupedSettings !== "undefined";
 
   // 1. Get all distinct city names. Use Set() to filter down to only unique values
   // Reference: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set
@@ -45,13 +46,16 @@ export function groupScreenshots(
           parentName: setting.groupedCityName,
           parentNameTranslated: setting.translatedGroupedCityName,
           parentNameLatinized: setting.latinizedGroupedCityName,
-          isUsingModifiedSettings: setting.isModified
+          isUsingModifiedSettings: setting.isModified,
         }));
     });
   } else {
     uniqueCityNames.forEach((cityNameProperties) => {
       const cityScreenshots = screenshotsToGroup
-        .filter((city) => city.cityName.toLowerCase() === cityNameProperties.cityName.toLowerCase())
+        .filter((city) =>
+          city.cityName.toLowerCase() ===
+            cityNameProperties.cityName.toLowerCase()
+        )
         .map((city) => ({
           ...city,
           parentName: cityNameProperties.cityName,
@@ -85,9 +89,11 @@ export function groupScreenshots(
           : screenshotStat.combinedStats.uniqueViewsCount +
             screenshot.uniqueViewsCount,
         cityName: screenshot.parentName || screenshot.cityName,
-        cityNameLatinized: screenshot.parentNameLatinized || screenshot.cityNameLatinized,
+        cityNameLatinized: screenshot.parentNameLatinized ||
+          screenshot.cityNameLatinized,
         cityNameLocale: screenshot.cityNameLocale,
-        cityNameTranslated: screenshot.parentNameTranslated || screenshot.cityNameTranslated,
+        cityNameTranslated: screenshot.parentNameTranslated ||
+          screenshot.cityNameTranslated,
         cityMilestone: screenshot.cityMilestone,
         cityPopulation: screenshot.cityPopulation,
         renderSettings: screenshot.renderSettings,

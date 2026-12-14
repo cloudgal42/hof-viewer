@@ -1,5 +1,3 @@
-
-
 export interface RandomAlgoSettings {
   random: number;
   popular: number;

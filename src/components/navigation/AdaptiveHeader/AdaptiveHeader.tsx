@@ -1,20 +1,25 @@
-import {type ReactNode, useRef, useState} from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { motion } from "motion/react";
 
 import "./AdaptiveHeader.scss";
-import {useEventListener, useResizeObserver} from "usehooks-ts";
+import { useEventListener, useResizeObserver } from "usehooks-ts";
 
 export const AdaptiveHeader = (
-  {children, className, minY} : {children: ReactNode, className?: string, minY: number}
+  { children, className, minY }: {
+    children: ReactNode;
+    className?: string;
+    minY: number;
+  },
 ) => {
   const [headerCollapsed, setHeaderCollapsed] = useState(false);
-  
+
   const ogHeaderRef = useRef<HTMLDivElement>(null);
-  const {width = 0} = useResizeObserver({
+  const { width = 0 } = useResizeObserver({
     // @ts-expect-error ref See https://github.com/juliencrn/usehooks-ts/issues/681
-    ref: ogHeaderRef, box: "border-box"
+    ref: ogHeaderRef,
+    box: "border-box",
   });
-  
+
   useEventListener("scroll", () => {
     if (window.scrollY >= minY) {
       setHeaderCollapsed(true);
@@ -36,13 +41,16 @@ export const AdaptiveHeader = (
       </div>
       {headerCollapsed && (
         <motion.div
-          initial={{opacity: 0}}
-          animate={{opacity: 1}}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{
             duration: 0.25,
           }}
           className={`header-collapsed`}
-          style={{width: width + "px", height: headerCollapsed ? "auto" : "1px"}}
+          style={{
+            width: width + "px",
+            height: headerCollapsed ? "auto" : "1px",
+          }}
           aria-hidden={!headerCollapsed}
         >
           <div className={`main-wrapper m-auto ${className}`}>

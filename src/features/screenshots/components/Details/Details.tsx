@@ -1,6 +1,6 @@
 import type {
-  Screenshot,
   City,
+  Screenshot,
   ScreenshotRank,
 } from "../../../../types/City.ts";
 import { Card, OverlayTrigger, Tooltip } from "react-bootstrap";

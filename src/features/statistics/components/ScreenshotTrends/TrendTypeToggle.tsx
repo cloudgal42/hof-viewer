@@ -19,7 +19,7 @@ export const TrendTypeToggle = (
       type="checkbox"
       variant="outline-primary"
       checked={trendType["views"]}
-			onChange={() => setTrendType("views")}
+      onChange={() => setTrendType("views")}
     >
       Views
     </ToggleButton>
@@ -30,7 +30,7 @@ export const TrendTypeToggle = (
       type="checkbox"
       variant="outline-primary"
       checked={trendType["uniqueViews"]}
-			onChange={() => setTrendType("uniqueViews")}
+      onChange={() => setTrendType("uniqueViews")}
     >
       Views (Unique)
     </ToggleButton>
@@ -41,10 +41,9 @@ export const TrendTypeToggle = (
       type="checkbox"
       variant="outline-primary"
       checked={trendType["favorites"]}
-			onChange={() => setTrendType("favorites")}
+      onChange={() => setTrendType("favorites")}
     >
       Favorites
     </ToggleButton>
   </ButtonGroup>
 );
-

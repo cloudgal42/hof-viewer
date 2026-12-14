@@ -1,5 +1,7 @@
 .lg-toolbar {
-  button, a, .lg-counter {
+  button,
+  a,
+  .lg-counter {
     background: rgba(0, 0, 0, 0.5) !important;
   }
   .lg-counter {
@@ -14,7 +16,8 @@
     transition: border-color 0.25s;
   }
 
-  .lg-thumb-item:hover, .lg-thumb-item:active {
+  .lg-thumb-item:hover,
+  .lg-thumb-item:active {
     border: 2px solid rgb(169, 7, 7);
   }
 }
@@ -46,7 +49,8 @@
     position: absolute;
     top: 0px;
   }
-  &:hover, &:focus-visible {
+  &:hover,
+  &:focus-visible {
     p {
       transition: opacity 0.25s;
       opacity: 1;

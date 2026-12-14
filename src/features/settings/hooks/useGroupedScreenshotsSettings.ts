@@ -1,11 +1,11 @@
-import type {Screenshot} from "../../../types/City.ts";
-import type {GroupedCityRowSetting} from "../../../types/GroupedCityRowSetting.ts";
-import {useQuery} from "@tanstack/react-query";
-import {useContext} from "react";
-import {getUniqueCityNameProperties} from "../../../utils/uniqueCityNameProperties.ts";
-import type {CityNameProperties} from "../../../types/CityNameProperties.ts";
-import {GroupOverrideSettingsContext} from "../../../context/GroupOverridePresetSettingsContext.ts";
-import {useGroupOverridePresetGenSettings} from "../../../hooks/useGroupOverridePresetGenSettings.ts";
+import type { Screenshot } from "../../../types/City.ts";
+import type { GroupedCityRowSetting } from "../../../types/GroupedCityRowSetting.ts";
+import { useQuery } from "@tanstack/react-query";
+import { useContext } from "react";
+import { getUniqueCityNameProperties } from "../../../utils/uniqueCityNameProperties.ts";
+import type { CityNameProperties } from "../../../types/CityNameProperties.ts";
+import { GroupOverrideSettingsContext } from "../../../context/GroupOverridePresetSettingsContext.ts";
+import { useGroupOverridePresetGenSettings } from "../../../hooks/useGroupOverridePresetGenSettings.ts";
 
 function getSettingsFromQuery(data: Screenshot[]) {
   const cityNames: CityNameProperties[] = data.map((entry) => ({
@@ -20,7 +20,9 @@ function getSettingsFromQuery(data: Screenshot[]) {
     cityNameTranslated: entry.cityNameTranslated,
     cityNameLatinized: entry.cityNameLatinized,
   }));
-  const uniqueCityNamesIgnoreCase = getUniqueCityNameProperties(cityNamesNoCase);
+  const uniqueCityNamesIgnoreCase = getUniqueCityNameProperties(
+    cityNamesNoCase,
+  );
 
   const list: GroupedCityRowSetting[] = uniqueCityNamesIgnoreCase.map(
     (entry, i) => {
@@ -38,7 +40,7 @@ function getSettingsFromQuery(data: Screenshot[]) {
         latinizedGroupedCityName: uniqueCityNames[i].cityNameLatinized,
         isUserCreated: false,
         id: crypto.randomUUID(),
-        isModified: false
+        isModified: false,
       };
     },
   );
@@ -48,29 +50,31 @@ function getSettingsFromQuery(data: Screenshot[]) {
 
 export const useGroupedScreenshotsSettings = (
   creator: string,
-  fetchNewSettings?: boolean
+  fetchNewSettings?: boolean,
 ) => {
   const context = useContext(GroupOverrideSettingsContext);
-  
+
   if (!context) {
-    throw new Error("useGroupedCitiesSettings must be used within am GroupedCitiesOverrideSettingsProvider.");
+    throw new Error(
+      "useGroupedCitiesSettings must be used within am GroupedCitiesOverrideSettingsProvider.",
+    );
   }
-  
+
   const [groupedCitiesGenSettings] = useGroupOverridePresetGenSettings();
-  
+
   const {
     groupedCitiesOverrideSettings,
     defaultSettings,
     setGroupedCitiesOverrideSettings,
     setDefaultSettings,
   } = context;
-  
+
   const groupedCitiesRows = new Map<string, GroupedCityRowSetting[]>(
     groupedCitiesOverrideSettings,
   );
 
-	// TODO: Extract this query to be handled by the consumer instead
-	// The select logic will be placed behind a useEffect hook
+  // TODO: Extract this query to be handled by the consumer instead
+  // The select logic will be placed behind a useEffect hook
   const queryObjs = useQuery<GroupedCityRowSetting[]>({
     queryKey: ["groupedCityRowSetting", creator],
     queryFn: async () => {
@@ -92,7 +96,9 @@ export const useGroupedScreenshotsSettings = (
       let valToSet: GroupedCityRowSetting[] | null = null;
       // We don't want to reset to default if there is already data in local storage
       if (groupedCitiesRows.has(creator)) {
-        console.debug(`Creator ${creator} alr have a profile, checking for any new names...`)
+        console.debug(
+          `Creator ${creator} alr have a profile, checking for any new names...`,
+        );
         // 1. Get the current list of city names
         const existingData = groupedCitiesRows.get(creator);
         const existingCityNames = existingData?.map((cityName) =>
@@ -130,14 +136,16 @@ export const useGroupedScreenshotsSettings = (
         );
         copy.set(creator, valToSet);
       }
-      console.log(copy)
-      
+      console.log(copy);
+
       setGroupedCitiesOverrideSettings(Array.from(copy.entries()));
       return initialSettings;
     },
     staleTime: 30 * 60 * 1000,
     refetchOnWindowFocus: false,
-    enabled: creator && typeof fetchNewSettings !== "undefined" ? fetchNewSettings : false,
+    enabled: creator && typeof fetchNewSettings !== "undefined"
+      ? fetchNewSettings
+      : false,
     retry: false,
   });
 
@@ -148,7 +156,7 @@ export const useGroupedScreenshotsSettings = (
 
     return creatorEntries.some((entry) => entry.groupedCityName === name);
   }
-  
+
   function handleChangeSettings(newMap: Map<string, GroupedCityRowSetting[]>) {
     setGroupedCitiesOverrideSettings(Array.from(newMap.entries()));
   }
@@ -273,7 +281,7 @@ export const useGroupedScreenshotsSettings = (
 
     handleChangeSettings(copy);
   }
-  
+
   function getOriginFromGroupCandidateId(
     setting: GroupedCityRowSetting[] | undefined,
     id: string,
@@ -331,10 +339,10 @@ export const useGroupedScreenshotsSettings = (
     copy.set(creator, defaultSettings);
     handleChangeSettings(copy);
   }
-  
+
   function changeCreatorSettings(newSettings: GroupedCityRowSetting[]) {
     const copy = structuredClone(groupedCitiesRows);
-    
+
     copy.set(creator, newSettings);
     handleChangeSettings(copy);
   }
@@ -355,6 +363,6 @@ export const useGroupedScreenshotsSettings = (
     currCreatorSettings: groupedCitiesGenSettings.useDefault
       ? undefined
       : groupedCitiesRows.get(creator),
-    availableCreatorPresets: [...groupedCitiesRows.keys()]
+    availableCreatorPresets: [...groupedCitiesRows.keys()],
   };
 };

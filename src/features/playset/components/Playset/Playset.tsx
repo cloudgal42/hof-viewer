@@ -12,7 +12,7 @@ import "./Playset.scss";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { PlaceholderModCard } from "../ModCard/PlaceholderModCard.tsx";
 
-import type { Screenshot, City } from "../../../../types/City.ts";
+import type { City, Screenshot } from "../../../../types/City.ts";
 
 import { ErrorScreen } from "../../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 

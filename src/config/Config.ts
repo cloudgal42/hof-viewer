@@ -21,7 +21,7 @@ export const CONFIG = {
   ): ChartOptions<"bar"> => ({
     responsive: true,
     maintainAspectRatio: false,
-		parsing: false,
+    parsing: false,
     animation: {
       duration: 0,
     },

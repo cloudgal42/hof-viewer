@@ -34,8 +34,8 @@ export const ControlledImg = (props: CardImgTopProps) => {
     // to avoid brief layout shift when image is first mounted
     <LazyLoadImage
       {...props}
-			effect={isAlreadyLoaded ? undefined : props.effect}
-			visibleByDefault={isAlreadyLoaded}
+      effect={isAlreadyLoaded ? undefined : props.effect}
+      visibleByDefault={isAlreadyLoaded}
       onError={() => setIsError(true)}
       placeholder={
         <img
@@ -49,4 +49,3 @@ export const ControlledImg = (props: CardImgTopProps) => {
     />
   );
 };
-

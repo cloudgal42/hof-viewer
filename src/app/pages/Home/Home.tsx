@@ -14,7 +14,7 @@ import { NavLink, useSearchParams } from "react-router";
 import { handleSetSearchParams } from "../../../utils/searchParamHandlers.ts";
 import InfiniteScroll from "react-infinite-scroll-component";
 
-import type { Screenshot, City } from "../../../types/City.ts";
+import type { City, Screenshot } from "../../../types/City.ts";
 import { ErrorScreen } from "../../../components/errorscreen/ErrorScreen/ErrorScreen.tsx";
 import { useQueryClient } from "@tanstack/react-query";
 

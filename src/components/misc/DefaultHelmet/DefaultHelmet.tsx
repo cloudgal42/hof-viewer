@@ -1,4 +1,4 @@
-import {Helmet} from "@dr.pogodin/react-helmet";
+import { Helmet } from "@dr.pogodin/react-helmet";
 
 export const DefaultHelmet = () => (
   <Helmet>
@@ -14,4 +14,4 @@ export const DefaultHelmet = () => (
 
     <script>window.prerenderReady = true;</script>
   </Helmet>
-)
+);

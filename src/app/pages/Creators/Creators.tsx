@@ -102,7 +102,7 @@ const Creators = () => {
         creator={creatorDetails}
         isLoading={isFetching}
         fetchError={error}
-				creatorCities={creatorCities}
+        creatorCities={creatorCities}
       />
     );
   }

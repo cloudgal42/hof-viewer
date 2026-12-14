@@ -67,7 +67,9 @@ export const CreatorCard = ({ creator, showLink }: CreatorCardProps) => {
               <Heart />
               <span className="visually-hidden">Favorites</span>
               {`${creator.favoritesCount.toLocaleString()} (${
-                Math.round((creator.favoritesCount / creator.uniqueViewsCount) * 100)
+                Math.round(
+                  (creator.favoritesCount / creator.uniqueViewsCount) * 100,
+                )
               }% of unique views)`}
             </li>
           </ul>
@@ -82,4 +84,3 @@ export const CreatorCard = ({ creator, showLink }: CreatorCardProps) => {
     </Card>
   );
 };
-

@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { type ChangeEvent, useState } from "react";
 import type { Mod } from "../../../types/Mod";
 import { assetCategoryMatches } from "../helpers/pdxModsCategoryMatch";
 
@@ -8,7 +8,10 @@ interface ModTypes {
   prefab: boolean;
 }
 
-export const usePlaysetFilters = (data: Mod[] | undefined, onSelectFilters: () => void) => {
+export const usePlaysetFilters = (
+  data: Mod[] | undefined,
+  onSelectFilters: () => void,
+) => {
   const [packageType, setPackageType] = useState<ModTypes>({
     mod: false,
     map: false,
@@ -53,8 +56,8 @@ export const usePlaysetFilters = (data: Mod[] | undefined, onSelectFilters: () =
   const isPlaysetFiltered = Object.values(packageType).some((value) =>
     value === true
   );
-  
-	function handleSetType(e: ChangeEvent<HTMLInputElement>) {
+
+  function handleSetType(e: ChangeEvent<HTMLInputElement>) {
     const { name, checked } = e.currentTarget;
 
     setPackageType((a) => {
@@ -77,7 +80,7 @@ export const usePlaysetFilters = (data: Mod[] | undefined, onSelectFilters: () =
     setSelectedCategories(copy);
   }
 
-	const categoriesCount = [
+  const categoriesCount = [
     {
       categoryName: "Buildings",
       value: "buildings",
@@ -134,10 +137,10 @@ export const usePlaysetFilters = (data: Mod[] | undefined, onSelectFilters: () =
     filteredModList,
     isPlaysetFiltered,
     packageType,
-		pkgTypeAsList,
+    pkgTypeAsList,
     selectedCategories,
-		categoriesCount,
-		handleSetType,
-		handleSetCategory
+    categoriesCount,
+    handleSetType,
+    handleSetCategory,
   };
 };

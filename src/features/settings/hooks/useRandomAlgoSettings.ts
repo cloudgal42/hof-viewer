@@ -1,5 +1,5 @@
-import {useLocalStorage} from "usehooks-ts";
-import type {Dispatch, SetStateAction} from "react";
+import { useLocalStorage } from "usehooks-ts";
+import type { Dispatch, SetStateAction } from "react";
 import type { RandomAlgoSettings } from "../../../types/RandomAlgoSettings";
 
 type useRandomAlgoSettingsReturnType = [
@@ -19,8 +19,9 @@ export const useRandomAlgoSettings = (): useRandomAlgoSettingsReturnType => {
     viewMaxAge: 60,
   };
 
-  const [randomAlgoSettings, setRandomAlgoSettings]
-    = useLocalStorage<RandomAlgoSettings>("randomAlgoSettings", defaultSettings);
+  const [randomAlgoSettings, setRandomAlgoSettings] = useLocalStorage<
+    RandomAlgoSettings
+  >("randomAlgoSettings", defaultSettings);
 
   return [randomAlgoSettings, setRandomAlgoSettings, defaultSettings];
-}
+};

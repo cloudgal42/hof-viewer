@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { API } from "../../../lib/apiClient";
-import type { Screenshot, City } from "../../../types/City";
+import type { City, Screenshot } from "../../../types/City";
 import type { GroupPeriod, HofTrendsRes } from "../types/TrendsData";
 
 import { toTrendsData } from "../helpers/toTrendsData";

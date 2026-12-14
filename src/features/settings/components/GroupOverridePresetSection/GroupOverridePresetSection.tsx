@@ -1,10 +1,4 @@
-import {
-  Alert,
-  Button,
-  Form,
-  Modal,
-  Spinner,
-} from "react-bootstrap";
+import { Alert, Button, Form, Modal, Spinner } from "react-bootstrap";
 import { CityNameContainer } from "./CityNameContainer.tsx";
 import { AddGroup } from "./AddGroup.tsx";
 import { useState } from "react";
@@ -27,7 +21,7 @@ import {
 } from "react-bootstrap-icons";
 import { DatalistControl } from "./DatalistControl.tsx";
 import { useGroupOverridePresetGenSettings } from "../../../../hooks/useGroupOverridePresetGenSettings.ts";
-import {CandidatelessGroupAccordion} from "./CandidatelessGroupAccordion.tsx";
+import { CandidatelessGroupAccordion } from "./CandidatelessGroupAccordion.tsx";
 
 export const GroupingOverrideSection = () => {
   const [creator, setCreator] = useState<string>("");
@@ -83,9 +77,16 @@ export const GroupingOverrideSection = () => {
 
     const copy = [...currCreatorSettings];
     const origin = getOriginFromGroupCandidateId(copy, sourceId?.toString());
-    const target = currCreatorSettings.find((entry) => entry.id === targetRowId);
+    const target = currCreatorSettings.find((entry) =>
+      entry.id === targetRowId
+    );
 
-    console.debug("Origin (dragged item)", origin, "Destination/Target", target)
+    console.debug(
+      "Origin (dragged item)",
+      origin,
+      "Destination/Target",
+      target,
+    );
 
     // Check if the name is moved to another section
     if (origin && target && sourceId && targetRowId) {
@@ -94,7 +95,7 @@ export const GroupingOverrideSection = () => {
       );
 
       if (objToMove) {
-        console.debug("Action: Move to new city row/city name group")
+        console.debug("Action: Move to new city row/city name group");
 
         origin.groupCandidates = origin.groupCandidates.filter((entry) =>
           entry.id !== sourceId
@@ -120,7 +121,9 @@ export const GroupingOverrideSection = () => {
       }
 
       if (objToMove && !isInvalid) {
-        console.debug("Action: Create new group with the name of the Origin (dragged item)")
+        console.debug(
+          "Action: Create new group with the name of the Origin (dragged item)",
+        );
 
         origin.groupCandidates = origin.groupCandidates.filter((entry) =>
           entry.id !== sourceId
@@ -153,7 +156,7 @@ export const GroupingOverrideSection = () => {
     setSettingsError("");
     setCurrDraggedGroupedCandidate(null);
   }
-  
+
   const creatorEntries = currCreatorSettings;
 
   const creatorEntriesWithGroupCandidates = creatorEntries &&
@@ -214,10 +217,15 @@ export const GroupingOverrideSection = () => {
           />
           <div className="mt-3">
             {creatorEntriesWithGroupCandidates.map((groupedCitiesRow) => (
-              <CityNameContainer key={groupedCitiesRow.id} {...groupedCitiesRow} />
+              <CityNameContainer
+                key={groupedCitiesRow.id}
+                {...groupedCitiesRow}
+              />
             ))}
             {creatorEntriesWithoutGroupCandidates.length > 0 && (
-              <CandidatelessGroupAccordion creatorEntriesWithoutGroupCandidates={creatorEntriesWithoutGroupCandidates}/>
+              <CandidatelessGroupAccordion
+                creatorEntriesWithoutGroupCandidates={creatorEntriesWithoutGroupCandidates}
+              />
             )}
           </div>
           <AddGroup

@@ -225,7 +225,7 @@ const ScreenshotDetails = () => {
           <ScreenshotGallery
             city={cityDetails}
             onHoverOrFocusLoadMore={setIsLoadMoreHovered}
-						onLoadMore={() => setIsLoadMoreHovered(false)}
+            onLoadMore={() => setIsLoadMoreHovered(false)}
           />
         </section>
         <section

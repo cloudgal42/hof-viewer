@@ -1,5 +1,5 @@
 import Form from "react-bootstrap/Form";
-import type {ChangeEventHandler} from "react";
+import type { ChangeEventHandler } from "react";
 
 export const ToggleSetting = ({
   label,

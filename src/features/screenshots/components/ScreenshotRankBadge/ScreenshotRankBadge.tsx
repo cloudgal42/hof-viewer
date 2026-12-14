@@ -9,12 +9,14 @@ export const ScreenshotRankBadge = (
     {rank === "diamond"
       ? <Gem size={size} color={getRankColor(rank)} />
       : rank === null
-      ? <Question
+      ? (
+        <Question
           color="gray"
           className="border border-2 rounded-circle"
           title="No rank"
           size={size}
         />
+      )
       : (
         <StarFill
           size={size}
@@ -27,7 +29,8 @@ export const ScreenshotRankBadge = (
             borderColor: getRankColor(rank),
           }}
           color={getRankColor(rank)}
-          title={"Rank: " + rank.charAt(0).toUpperCase() + rank.slice(1, rank.length)}
+          title={"Rank: " + rank.charAt(0).toUpperCase() +
+            rank.slice(1, rank.length)}
         />
       )}
   </>

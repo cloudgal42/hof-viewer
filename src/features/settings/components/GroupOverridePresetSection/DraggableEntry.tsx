@@ -55,7 +55,8 @@ export const DraggableEntry = ({
         ? (
           <div
             className="input-actions"
-            ref={ref}>
+            ref={ref}
+          >
             <InputGroup className={`draggable-entry-field`}>
               <Button
                 className="p-1 border-start border-top border-bottom border-1 bg-body-secondary text-body-secondary"
@@ -78,7 +79,7 @@ export const DraggableEntry = ({
                 className={`${isInvalid && "is-invalid"}`}
                 ref={inputRef}
                 name="groupCandidateName"
-                style={{height: "40px"}}
+                style={{ height: "40px" }}
                 onBlur={(e) =>
                   handleUpdate(
                     ownerId,
@@ -89,7 +90,8 @@ export const DraggableEntry = ({
               />
               <Button
                 variant="outline-danger"
-                onClick={() => onRemoveGroupCandidate(ownerId, groupCandidate.id)}
+                onClick={() =>
+                  onRemoveGroupCandidate(ownerId, groupCandidate.id)}
               >
                 <Trash />
                 <span className="visually-hidden">Delete</span>
@@ -104,8 +106,7 @@ export const DraggableEntry = ({
                 preset.
               </Form.Control.Feedback>
             )}
-          </div
-          >
+          </div>
         )
         : (
           <div

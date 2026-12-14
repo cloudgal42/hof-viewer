@@ -1,7 +1,7 @@
-import {type ReactElement, useState} from "react";
-import {CreatorPreviewPopoverBody} from "./CreatorPreviewPopoverBody.tsx";
-import {OverlayTrigger, Popover} from "react-bootstrap";
-import type {Creator} from "../../../../types/Creator.ts";
+import { type ReactElement, useState } from "react";
+import { CreatorPreviewPopoverBody } from "./CreatorPreviewPopoverBody.tsx";
+import { OverlayTrigger, Popover } from "react-bootstrap";
+import type { Creator } from "../../../../types/Creator.ts";
 
 export const CreatorPreviewTrigger = (
   {
@@ -9,12 +9,12 @@ export const CreatorPreviewTrigger = (
     creatorName,
     children,
     showLinks,
-  } : {
-    creator: Creator,
-    creatorName: string,
-    children: ReactElement,
-    showLinks: boolean,
-  }
+  }: {
+    creator: Creator;
+    creatorName: string;
+    children: ReactElement;
+    showLinks: boolean;
+  },
 ) => {
   const [show, setShow] = useState(false);
   const [showType, setShowType] = useState<"hover" | "click">("hover");
@@ -41,7 +41,11 @@ export const CreatorPreviewTrigger = (
           onMouseEnter={() => handleShowHover(true)}
           onMouseLeave={() => handleShowHover(false)}
         >
-          <CreatorPreviewPopoverBody creator={creator} creatorName={creatorName} showLinks={showLinks} />
+          <CreatorPreviewPopoverBody
+            creator={creator}
+            creatorName={creatorName}
+            showLinks={showLinks}
+          />
         </Popover>
       }
       placement="auto"
@@ -56,5 +60,5 @@ export const CreatorPreviewTrigger = (
         {children}
       </span>
     </OverlayTrigger>
-  )
-}
+  );
+};

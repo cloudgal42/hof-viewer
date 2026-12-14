@@ -1,12 +1,7 @@
 import { Badge, Card, OverlayTrigger, Tooltip } from "react-bootstrap";
-import {
-  Eye,
-  Heart,
-  Images,
-  Person,
-} from "react-bootstrap-icons";
+import { Eye, Heart, Images, Person } from "react-bootstrap-icons";
 import { NavLink } from "react-router";
-import type { Screenshot, City } from "../../../../types/City.ts";
+import type { City, Screenshot } from "../../../../types/City.ts";
 import { ControlledImg } from "../../../../components/misc/CardImg/ControlledImg.tsx";
 
 import "react-lazy-load-image-component/src/effects/black-and-white.css";
@@ -18,7 +13,7 @@ interface ScreenshotCardProps {
   city: Screenshot | City;
 }
 
-export const ScreenshotCard =	({ city }: ScreenshotCardProps) => {
+export const ScreenshotCard = ({ city }: ScreenshotCardProps) => {
   const {
     titleCityName,
     subCityName,
@@ -42,7 +37,7 @@ export const ScreenshotCard =	({ city }: ScreenshotCardProps) => {
         to={isCitiesGrouped
           ? `/city/${city.cityName}?groupStatus=on&creator=${city.creator.creatorName}`
           : `/city/${city.id}?groupStatus=off`}
-        state={{placeholderData: city}}
+        state={{ placeholderData: city }}
       >
         <div className="position-relative overflow-hidden">
           <ControlledImg

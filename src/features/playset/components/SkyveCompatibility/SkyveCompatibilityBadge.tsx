@@ -83,7 +83,9 @@ export const SkyveCompatibilityBadge = (
       {icon}
       <span className="ms-1">
         {formattedStability}
-        {compatibilityInfo.stability === "stable" && compatibilityInfo.note ? "*" : ""}
+        {compatibilityInfo.stability === "stable" && compatibilityInfo.note
+          ? "*"
+          : ""}
       </span>
     </Badge>
   );

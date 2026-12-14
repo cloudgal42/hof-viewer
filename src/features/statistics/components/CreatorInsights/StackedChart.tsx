@@ -1,21 +1,23 @@
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
   BarElement,
+  CategoryScale,
+  Chart as ChartJS,
+  type ChartEvent,
+  defaults,
+  Legend,
+  LinearScale,
   Title,
   Tooltip,
-  Legend, type ChartEvent, defaults,
-} from 'chart.js';
-import {Bar} from 'react-chartjs-2';
-import {useMemo, useRef, useState} from "react";
-import {ClickedCityCard} from "./ClickedCityCard.tsx";
-import zoomPlugin from 'chartjs-plugin-zoom';
-import {Button} from "react-bootstrap";
+} from "chart.js";
+import { Bar } from "react-chartjs-2";
+import { useMemo, useRef, useState } from "react";
+import { ClickedCityCard } from "./ClickedCityCard.tsx";
+import zoomPlugin from "chartjs-plugin-zoom";
+import { Button } from "react-bootstrap";
 
 import "../../css/StackedChart.scss";
-import {ZoomIn, ZoomOut} from "react-bootstrap-icons";
-import type {PercentageStat} from "../../types/PercentageStat.ts";
+import { ZoomIn, ZoomOut } from "react-bootstrap-icons";
+import type { PercentageStat } from "../../types/PercentageStat.ts";
 
 ChartJS.register(
   CategoryScale,
@@ -27,11 +29,12 @@ ChartJS.register(
   zoomPlugin,
 );
 
-defaults.font.family = "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\"," +
-  " \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", " +
-  "\"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+defaults.font.family =
+  'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",' +
+  ' "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", ' +
+  '"Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"';
 
-export const StackedChart = ({stats} : {stats: PercentageStat[]}) => {
+export const StackedChart = ({ stats }: { stats: PercentageStat[] }) => {
   const chartRef = useRef<ChartJS<"bar">>(null);
   const [clickedBar, setClickedBar] = useState<PercentageStat>();
 
@@ -41,28 +44,28 @@ export const StackedChart = ({stats} : {stats: PercentageStat[]}) => {
   // options is memonized to prevent zoom level being reset whenever user clicks on the graph
   const options = useMemo(() => ({
     plugins: {
-      title: {display: false},
-      legend: {display: false},
+      title: { display: false },
+      legend: { display: false },
       zoom: {
         zoom: {
-          wheel: {enabled: true},
-          pinch: {enabled: true},
-          mode: 'x' as const,
+          wheel: { enabled: true },
+          pinch: { enabled: true },
+          mode: "x" as const,
           onZoomComplete: () => {
             const chart = chartRef.current;
             if (!chart) return;
-            
+
             setCanZoomOut(chart.getZoomLevel() > 1.01);
-          }
+          },
         },
         pan: {
           enabled: true,
-          mode: 'x' as const,
+          mode: "x" as const,
         },
         limits: {
-          y: {min: "original", max: "original"},
-          x: {min: 1, max: 100},
-        }
+          y: { min: "original", max: "original" },
+          x: { min: 1, max: 100 },
+        },
       },
     },
     indexAxis: "y" as const,
@@ -70,16 +73,16 @@ export const StackedChart = ({stats} : {stats: PercentageStat[]}) => {
     maintainAspectRatio: false,
     scales: {
       x: {
-        ticks: {display: false},
+        ticks: { display: false },
         max: 100,
         stacked: true,
         display: false,
-        grid: {display: false}
+        grid: { display: false },
       },
       y: {
-        ticks: {display: false},
+        ticks: { display: false },
         stacked: true,
-        grid: {display: false}
+        grid: { display: false },
       },
     },
     onClick: (e: ChartEvent) => {
@@ -87,11 +90,13 @@ export const StackedChart = ({stats} : {stats: PercentageStat[]}) => {
       if (!chart) return;
 
       // @ts-expect-error because Mismatched event types, FIXME
-      const points = chart.getElementsAtEventForMode(e, "nearest", {intersect: true}, true);
+      const points = chart.getElementsAtEventForMode(e, "nearest", {
+        intersect: true,
+      }, true);
       setClickedBar(stats[points[0].datasetIndex]);
       setVisibility(true);
     },
-  }), [stats])
+  }), [stats]);
 
   const data = {
     labels: [""],
@@ -111,7 +116,7 @@ export const StackedChart = ({stats} : {stats: PercentageStat[]}) => {
     <>
       <section className="w-100 chart-container">
         {/* @ts-expect-error There appears to be type mismatches Yet Again. */}
-        <Bar ref={chartRef} options={options} data={data}/>
+        <Bar ref={chartRef} options={options} data={data} />
       </section>
       <section className="mb-3">
         <p className="mb-2 text-muted">
@@ -156,5 +161,5 @@ export const StackedChart = ({stats} : {stats: PercentageStat[]}) => {
         )}
       </section>
     </>
-  )
-}
+  );
+};

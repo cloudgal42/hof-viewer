@@ -89,7 +89,11 @@ export const CityNameContainer = ({
                 />
               ))
               : (
-                <div className={`${!isDropTarget && "text-muted"} w-100 text-center py-2`}>
+                <div
+                  className={`${
+                    !isDropTarget && "text-muted"
+                  } w-100 text-center py-2`}
+                >
                   Drag group candidates here
                 </div>
               )}

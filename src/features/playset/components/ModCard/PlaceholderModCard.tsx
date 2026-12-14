@@ -1,4 +1,4 @@
-import {Card, Placeholder} from "react-bootstrap";
+import { Card, Placeholder } from "react-bootstrap";
 import PlaceholderImg from "../../../../assets/placeholder.svg";
 
 export const PlaceholderModCard = () => {
@@ -7,7 +7,7 @@ export const PlaceholderModCard = () => {
       <img
         className="h-100 w-100 object-fit-cover"
         src={PlaceholderImg}
-        style={{aspectRatio: "1/1"}}
+        style={{ aspectRatio: "1/1" }}
         alt=""
       />
       <Card.Body className="d-flex flex-column justify-content-between">
@@ -31,5 +31,5 @@ export const PlaceholderModCard = () => {
         </Placeholder>
       </Card.Body>
     </Card>
-  )
-}
+  );
+};

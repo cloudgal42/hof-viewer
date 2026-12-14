@@ -1,35 +1,43 @@
-import {CloudHail, CloudRain, Clouds, Moon, Snow, Sun, Thunderbolt} from "react-bootstrap-icons";
-import type {RenderConditions} from "../../../../types/City.ts";
-import {fromDecimalTime} from "../../helpers/timeFormat.ts";
-import {isEmptyObject} from "../../../../utils/isEmptyObject.ts";
+import {
+  CloudHail,
+  CloudRain,
+  Clouds,
+  Moon,
+  Snow,
+  Sun,
+  Thunderbolt,
+} from "react-bootstrap-icons";
+import type { RenderConditions } from "../../../../types/City.ts";
+import { fromDecimalTime } from "../../helpers/timeFormat.ts";
+import { isEmptyObject } from "../../../../utils/isEmptyObject.ts";
 
 export const Conditions = (
-  {renderConditions}: { renderConditions: RenderConditions }
+  { renderConditions }: { renderConditions: RenderConditions },
 ) => {
   if (isEmptyObject(renderConditions)) return <p>No conditions found.</p>;
-  
+
   return (
     <div className="d-flex align-items-center gap-2">
       {renderConditions["climate.weather"] === "Clear"
         ? renderConditions["light.dayPhase"] ===
-        "Night"
-          ? <Moon size={24}/>
-          : <Sun size={24}/>
+            "Night"
+          ? <Moon size={24} />
+          : <Sun size={24} />
         : ["Few", "Scattered"].includes(
-          renderConditions["climate.weather"],
-        )
-          ? <Clouds size={24}/>
-          : renderConditions["climate.isSnowing"]
-            ? <Snow size={24}/>
-            : renderConditions["climate.isRaining"]
-              ? renderConditions["climate.weather"] ===
-              "Storm"
-                ? <Thunderbolt size={24}/>
-                : renderConditions["climate.weather"] ===
-                "Hail"
-                  ? <CloudHail size={24}/>
-                  : <CloudRain size={24}/>
-              : ""}
+            renderConditions["climate.weather"],
+          )
+        ? <Clouds size={24} />
+        : renderConditions["climate.isSnowing"]
+        ? <Snow size={24} />
+        : renderConditions["climate.isRaining"]
+        ? renderConditions["climate.weather"] ===
+            "Storm"
+          ? <Thunderbolt size={24} />
+          : renderConditions["climate.weather"] ===
+              "Hail"
+          ? <CloudHail size={24} />
+          : <CloudRain size={24} />
+        : ""}
       <div>
         <h4 className="fs-6 mb-1">
           {renderConditions["climate.season"].replace(
@@ -51,6 +59,5 @@ export const Conditions = (
         </small>
       </div>
     </div>
-  
-  )
-}
+  );
+};

@@ -3,11 +3,11 @@ import Fuse from "fuse.js";
 
 export const useFuse = <T = unknown>(
   list: T[],
-	search: string,
+  search: string,
   opts: IFuseOptions<T>,
 ) => {
-	const fuse = new Fuse<T>(list, opts);
+  const fuse = new Fuse<T>(list, opts);
 
-	const result = search ? fuse.search(search).map(e => e.item) : list;
-	return result;
+  const result = search ? fuse.search(search).map((e) => e.item) : list;
+  return result;
 };

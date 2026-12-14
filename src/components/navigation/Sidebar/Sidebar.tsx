@@ -1,14 +1,16 @@
 import {
   BoxArrowUpRight,
   Dice3,
-  Gear, InfoCircle, Journal,
+  Gear,
+  InfoCircle,
+  Journal,
   PersonCircle,
   Search,
 } from "react-bootstrap-icons";
-import {CloseButton, Offcanvas} from "react-bootstrap";
+import { CloseButton, Offcanvas } from "react-bootstrap";
 import { NavLink } from "react-router";
-import {ThemeDropdownBtn} from "../../buttons/ThemeDropdownBtn/ThemeDropdownBtn.tsx";
-import {CONFIG} from "../../../config/Config.ts";
+import { ThemeDropdownBtn } from "../../buttons/ThemeDropdownBtn/ThemeDropdownBtn.tsx";
+import { CONFIG } from "../../../config/Config.ts";
 
 import "./Sidebar.css";
 
@@ -111,7 +113,7 @@ export const Sidebar = ({ isOpened, setIsOpened }: SidebarProps) => {
         <hr />
         <div className="d-flex align-items-center justify-content-between">
           <span className="text-body-secondary">{CONFIG.appVersion}</span>
-          <ThemeDropdownBtn size="sm" drop="up" align={{sm: "start"}} />
+          <ThemeDropdownBtn size="sm" drop="up" align={{ sm: "start" }} />
         </div>
       </Offcanvas>
     </aside>

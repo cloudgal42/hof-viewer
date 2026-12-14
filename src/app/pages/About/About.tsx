@@ -1,5 +1,5 @@
 import { BoxArrowUpRight } from "react-bootstrap-icons";
-import {CONFIG} from "../../../config/Config.ts";
+import { CONFIG } from "../../../config/Config.ts";
 
 const About = () => {
   return (
@@ -49,7 +49,10 @@ const About = () => {
       <h3>License</h3>
       <p>
         Licensed under GPLv3. Read more{" "}
-        <a href="https://github.com/cloudgal42/hof-viewer/blob/master/LICENSE" target="_blank">
+        <a
+          href="https://github.com/cloudgal42/hof-viewer/blob/master/LICENSE"
+          target="_blank"
+        >
           here <BoxArrowUpRight className="ms-1 mb-1" />
         </a>
       </p>

@@ -37,8 +37,8 @@ export const useCreatorTrends = (
     refetchOnWindowFocus: false,
     retry: false,
   });
-  
-	return {
+
+  return {
     trendsData: data ?? {
       labels: [],
       viewsData: [],

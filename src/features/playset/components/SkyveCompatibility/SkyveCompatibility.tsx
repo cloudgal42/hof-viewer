@@ -69,7 +69,8 @@ export const SkyveCompatibility = (
                     </p>
                   </>
                 )
-                : !compatibilityInfo || compatibilityInfo.stability === "notEnoughInformation"
+                : !compatibilityInfo ||
+                    compatibilityInfo.stability === "notEnoughInformation"
                 ? (
                   <p className="mb-2">
                     <i>

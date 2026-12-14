@@ -1,12 +1,12 @@
 import { ToggleSetting } from "../../../features/settings/components/SettingsComponents/ToggleSetting.tsx";
 import { SectionNav } from "../../../features/settings/components/SectionNav/SectionNav.tsx";
-import {TranslationSection} from "../../../features/settings/components/TranslationSection/TranslationSection.tsx";
-import {RandomAlgoSection} from "../../../features/settings/components/RandomAlgoSection/RandomAlgoSection.tsx";
-import {GroupingOverrideSection} from "../../../features/settings/components/GroupOverridePresetSection/GroupOverridePresetSection.tsx";
-import {useEffect} from "react";
+import { TranslationSection } from "../../../features/settings/components/TranslationSection/TranslationSection.tsx";
+import { RandomAlgoSection } from "../../../features/settings/components/RandomAlgoSection/RandomAlgoSection.tsx";
+import { GroupingOverrideSection } from "../../../features/settings/components/GroupOverridePresetSection/GroupOverridePresetSection.tsx";
+import { useEffect } from "react";
 
 import "./Settings.css";
-import {useTheme} from "../../../hooks/useTheme.ts";
+import { useTheme } from "../../../hooks/useTheme.ts";
 
 const Settings = () => {
   const context = useTheme();
@@ -17,14 +17,12 @@ const Settings = () => {
 
     const element = document.querySelector(hash);
     if (element) {
-      element.scrollIntoView({behavior: "smooth"});
+      element.scrollIntoView({ behavior: "smooth" });
     }
-  }, [])
+  }, []);
 
   return (
-    <div
-      className="position-relative w-xl-70px ms-4 ms-sm-5 ms-lg-4 ms-xl-5 me-4 me-sm-5 flex-grow-1 d-flex flex-column flex-lg-row justify-content-center"
-    >
+    <div className="position-relative w-xl-70px ms-4 ms-sm-5 ms-lg-4 ms-xl-5 me-4 me-sm-5 flex-grow-1 d-flex flex-column flex-lg-row justify-content-center">
       <SectionNav />
       <div className="settings-wrapper flex-grow-1">
         <section id="appearance">

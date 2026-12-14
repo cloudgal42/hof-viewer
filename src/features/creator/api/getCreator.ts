@@ -24,4 +24,4 @@ export const useCreator = (creator: string | null, enabled: boolean = true) => {
     retry: false,
     enabled: enabled && Boolean(creator),
   });
-}
+};

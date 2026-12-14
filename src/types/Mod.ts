@@ -1,4 +1,4 @@
-import type {SkyveCompatibility} from "./SkyveCompatibility.ts";
+import type { SkyveCompatibility } from "./SkyveCompatibility.ts";
 
 export interface Mod {
   id: string;

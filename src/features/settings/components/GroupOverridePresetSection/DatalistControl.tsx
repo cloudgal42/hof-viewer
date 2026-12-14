@@ -7,10 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  Dropdown,
-  Form,
-} from "react-bootstrap";
+import { Dropdown, Form } from "react-bootstrap";
 import { type MouseEvent } from "react";
 import Fuse from "fuse.js";
 import { ChevronDown, Lightbulb } from "react-bootstrap-icons";

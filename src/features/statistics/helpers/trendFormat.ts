@@ -16,7 +16,7 @@ export function formatActiveTrends(activeTrends: ActiveTrends) {
   return Object.entries(activeTrends)
     .filter(([_k, v]) => v)
     .map(([v]) => getFormattedTrendType(v))
-		.join(", ");
+    .join(", ");
 }
 
 export function formatDatesLabel(start: Date, period: GroupPeriod) {
@@ -43,7 +43,7 @@ export function formatDatesLabel(start: Date, period: GroupPeriod) {
 }
 
 export function formatDateLabels(timestamps: string[], period: GroupPeriod) {
-	return timestamps.map(t => formatDatesLabel(new Date(t), period));
+  return timestamps.map((t) => formatDatesLabel(new Date(t), period));
 }
 
 // export function formatChartLabels(entries: TrendsData | null, period: number) {

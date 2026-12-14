@@ -1,7 +1,7 @@
-import {Button, OverlayTrigger, Tooltip} from "react-bootstrap";
-import {ChevronLeft} from "react-bootstrap-icons";
+import { Button, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { ChevronLeft } from "react-bootstrap-icons";
 import * as React from "react";
-import {useNavigate} from "react-router";
+import { useNavigate } from "react-router";
 
 export const BackButton = () => {
   const navigate = useNavigate();
@@ -14,12 +14,13 @@ export const BackButton = () => {
             variant="outline"
             className="ps-0"
             aria-label="Back"
-            onClick={() => navigate(-1)}
+            onClick={() =>
+              navigate(-1)}
           >
-            <ChevronLeft width="24" height="24"/>
+            <ChevronLeft width="24" height="24" />
           </Button>
         </OverlayTrigger>
       )}
     </>
-  )
-}
+  );
+};

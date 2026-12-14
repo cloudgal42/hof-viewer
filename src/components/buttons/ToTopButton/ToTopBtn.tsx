@@ -1,8 +1,8 @@
-import {Button, OverlayTrigger, Tooltip} from "react-bootstrap";
-import {ChevronUp} from "react-bootstrap-icons";
-import {useEffect, useState} from "react";
+import { Button, OverlayTrigger, Tooltip } from "react-bootstrap";
+import { ChevronUp } from "react-bootstrap-icons";
+import { useEffect, useState } from "react";
 
-import "./ToTopBtn.scss"
+import "./ToTopBtn.scss";
 
 export const ToTopBtn = () => {
   const [isVisible, setIsVisible] = useState<boolean>(false);
@@ -27,19 +27,21 @@ export const ToTopBtn = () => {
 
     return () => {
       window.removeEventListener("scroll", toggleVisibility);
-    }
+    };
   }, []);
 
   return (
     <OverlayTrigger overlay={<Tooltip>Back to Top</Tooltip>}>
       <Button
         variant="primary"
-        className={`${isVisible ? "visible" : ""} to-top-btn d-flex align-items-center position-fixed p-0`}
+        className={`${
+          isVisible ? "visible" : ""
+        } to-top-btn d-flex align-items-center position-fixed p-0`}
         onClick={goToTop}
       >
         <span className="visually-hidden">Back to Top</span>
         <ChevronUp className="w-100" />
       </Button>
     </OverlayTrigger>
-  )
-}
+  );
+};

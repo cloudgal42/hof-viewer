@@ -17,7 +17,8 @@
 }
 
 @media all and (min-width: 992px) {
-  #translation, #groupedCities {
+  #translation,
+  #groupedCities {
     scroll-margin-top: 10px;
   }
 }

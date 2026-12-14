@@ -1,5 +1,5 @@
 import { useVirtualizer, Virtualizer } from "@tanstack/react-virtual";
-import { useRef, type ReactNode } from "react";
+import { type ReactNode, useRef } from "react";
 import { Accordion } from "react-bootstrap";
 import type { InsightData } from "../../types/InsightData";
 
@@ -31,7 +31,7 @@ export const InsightListContainer = (
         ref={virtualizer.containerRef}
         as="ul"
         className="list-unstyled position-relative"
-				flush
+        flush
       >
         {rankItemSlot(paginatedScreenshots, virtualizer)}
       </Accordion>
