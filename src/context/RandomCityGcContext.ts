@@ -2,7 +2,10 @@ import { createContext } from "react";
 
 interface RandomCityGcContextType {
   startGc: () => void;
-  gcCount: number;
+  needsGcCleanup: boolean;
+  onPostGcCleanup: () => void;
 }
 
-export const RandomCityGcContext = createContext<RandomCityGcContextType | null>(null);
+export const RandomCityGcContext = createContext<
+  RandomCityGcContextType | null
+>(null);

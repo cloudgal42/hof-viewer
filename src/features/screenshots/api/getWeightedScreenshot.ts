@@ -32,7 +32,7 @@ export const useRandomScreenshot = (
     throw new Error("useRandomCity must be used within RandomCityGcProvider");
   }
 
-  const { startGc, gcCount } = context;
+  const { startGc, needsGcCleanup, onPostGcCleanup } = context;
   const queryClient = useQueryClient();
 
   const convertedOptions = Object.fromEntries(
@@ -49,8 +49,11 @@ export const useRandomScreenshot = (
 
   useEffect(() => {
     // Since page is not a derived value from gcCount, this is fine?
-    if (gcCount > 0) onGcCleanup();
-  }, [gcCount, onGcCleanup]);
+    if (needsGcCleanup) {
+      onGcCleanup();
+      onPostGcCleanup();
+    }
+  }, [needsGcCleanup, onGcCleanup, onPostGcCleanup]);
 
   const { data, isFetching, error } = useQuery<Screenshot>({
     ...getQueryOpts(convertedOptions, randomCityPage),

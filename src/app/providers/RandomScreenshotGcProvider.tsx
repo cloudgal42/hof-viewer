@@ -1,21 +1,27 @@
-import { useState, type ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { useRandomScreenshotGc } from "../../hooks/useRandomCityGc";
 import { useQueryClient } from "@tanstack/react-query";
 import { RandomCityGcContext } from "../../context/RandomCityGcContext";
 
 export const RandomScreenshotGcProvider = (
-	{children} : {children: ReactNode}
+  { children }: { children: ReactNode },
 ) => {
-	const queryClient = useQueryClient();
+  const queryClient = useQueryClient();
 
-  const [gcCount, setGcCount] = useState<number>(0);
+  const [needsGcCleanup, setNeedsGcCleanup] = useState<boolean>(false);
   const { startGc } = useRandomScreenshotGc(queryClient, () => {
-    setGcCount((c) => c + 1);
+    setNeedsGcCleanup(true);
   });
 
-	return (
-		<RandomCityGcContext value={{gcCount, startGc}}>
-			{children}
-		</RandomCityGcContext>
-	)
+  function onPostGcCleanup() {
+    setNeedsGcCleanup(false);
+  }
+
+  return (
+    <RandomCityGcContext
+      value={{ needsGcCleanup: needsGcCleanup, startGc, onPostGcCleanup }}
+    >
+      {children}
+    </RandomCityGcContext>
+  );
 };
